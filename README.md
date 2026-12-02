@@ -39,6 +39,14 @@ An online coach with 20–40 clients cannot ask every one of them, every day, wh
 
 The bot only answers numbers listed in the sheet, and it never changes the plan.
 
+## Coach dashboard
+
+A single page served by n8n from the `Daily` and `WorkoutLog` tabs (shown here with demo data).
+
+| All clients | One client |
+|---|---|
+| ![All clients](dashboard/screenshots/all-clients.png) | ![One client](dashboard/screenshots/one-client.png) |
+
 ## Architecture
 
 ![Architecture](assets/diagrams/1-architecture.png)

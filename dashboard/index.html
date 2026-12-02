@@ -362,7 +362,7 @@ function render() {
   if (has) state.view === 'all' ? renderAll(rows) : renderOne(rows);
   const last = data.reduce((m, r) => r.date > m ? r.date : m, '');
   $('foot').textContent = data.length
-    ? `البيانات من تاب Daily في الشيت، وبتتحدث كل يوم الساعة 11 بالليل. آخر يوم موجود: ${last}.`
+    ? `البيانات من تاب Daily في الشيت، وبتتحدث كل يوم الساعة 11:55 بالليل. آخر يوم موجود: ${last}.`
     : 'مفيش بيانات لسه في تاب Daily.';
 }
 function setView(v) {
