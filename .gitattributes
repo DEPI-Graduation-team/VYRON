@@ -1,0 +1,5 @@
+* text=auto
+
+# Language stats on GitHub: count the n8n workflows, not the helper scripts
+workflows/*.json linguist-detectable
+tools/** linguist-documentation
