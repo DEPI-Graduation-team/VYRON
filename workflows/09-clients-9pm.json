@@ -1,0 +1,569 @@
+{
+  "name": "Clients 9PM",
+  "nodes": [
+    {
+      "id": "7c27752a-2828-4744-987f-d92916082926",
+      "name": "Every day 9 PM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        208
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 21
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "f0367459-c81a-4b59-a6e4-16a60ccdf54c",
+      "name": "Get plan",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        304
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "MealPlan"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "be54628b-5e5f-4656-a304-27b146eb641c",
+      "name": "Plan list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        464,
+        304
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "plan",
+        "options": {}
+      }
+    },
+    {
+      "id": "c1629940-1f4d-45cd-ba0c-faa4d9b11d62",
+      "name": "Get food today",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        304
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "FoodLog"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "date",
+              "lookupValue": "={{ $now.toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "c0982c01-744d-4a6b-9beb-9ae09b4d5ec6",
+      "name": "Food list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        912,
+        304
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "food",
+        "options": {}
+      }
+    },
+    {
+      "id": "6293a74b-45c7-41e7-867e-afb9b590a8d2",
+      "name": "Get workouts",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        304
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "WorkoutLog"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "d28a0804-2614-4d8e-b1ff-ac33dc0cf214",
+      "name": "Workout list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        304
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "wlog",
+        "options": {}
+      }
+    },
+    {
+      "id": "75726eea-a634-4641-ba39-40d66d62aa3f",
+      "name": "Get measurements",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1568,
+        304
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Measurements"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "2105eaaa-0543-4dd8-99c3-92aa20bc4174",
+      "name": "Measure list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1792,
+        304
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "mlog",
+        "options": {}
+      }
+    },
+    {
+      "id": "23be23a8-b501-4d11-9e9a-15a8754bd0cf",
+      "name": "Get clients",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2000,
+        304
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Clients"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "963acba2-c3a9-4fae-aa09-db0ff02b5bd7",
+      "name": "Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2224,
+        304
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c-phone",
+              "name": "phone",
+              "value": "={{ String($json.phone) }}",
+              "type": "string"
+            },
+            {
+              "id": "c-name",
+              "name": "name",
+              "value": "={{ String($json.name || '').split(' ')[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "c-meals",
+              "name": "missing_meals",
+              "type": "array",
+              "value": "={{ (() => { const ph = String($json.phone); const today = $now.toFormat('yyyy-MM-dd'); const plan = $('Plan list').first().json.plan.filter(p => String(p.phone) === ph && String(p.meal_no || '') !== ''); const food = $('Food list').first().json.food.filter(r => String(r.phone) === ph && String(r.date) === today); const meals = []; plan.forEach(p => { if (!meals.some(m => String(m.no) === String(p.meal_no))) meals.push({ no: p.meal_no, name: p.meal_name }); }); return meals.filter(m => !food.some(r => String(r.meal_no) === String(m.no))).map(m => m.name); })() }}"
+            },
+            {
+              "id": "c-left",
+              "name": "workouts_left",
+              "type": "number",
+              "value": "={{ (() => { const ph = String($json.phone); const ws = $now.minus(($now.weekday + 1) % 7, 'days').toFormat('yyyy-MM-dd'); const days = [...new Set($('Workout list').first().json.wlog.filter(r => String(r.phone) === ph && String(r.date || '') >= ws).map(r => String(r.date)))]; return Math.max(0, (Number($json.days_per_week) || 0) - days.length); })() }}"
+            },
+            {
+              "id": "c-today",
+              "name": "trained_today",
+              "type": "boolean",
+              "value": "={{ $('Workout list').first().json.wlog.some(r => String(r.phone) === String($json.phone) && String(r.date) === $now.toFormat('yyyy-MM-dd')) }}"
+            },
+            {
+              "id": "c-days",
+              "name": "days_left_in_week",
+              "type": "number",
+              "value": "={{ 7 - (($now.weekday + 1) % 7) }}"
+            },
+            {
+              "id": "c-weight",
+              "name": "need_weight",
+              "type": "boolean",
+              "value": "={{ $now.weekday === 5 && !$('Measure list').first().json.mlog.some(r => String(r.phone) === String($json.phone) && String(r.date || '') >= $now.minus(6, 'days').toFormat('yyyy-MM-dd')) }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "6e88fd8d-ea91-4572-bb73-101b191487a1",
+      "name": "Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2448,
+        304
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "m-wk",
+              "name": "need_workout",
+              "type": "boolean",
+              "value": "={{ !$json.trained_today && $json.workouts_left > 0 && $json.workouts_left >= $json.days_left_in_week }}"
+            },
+            {
+              "id": "m-msg",
+              "name": "message",
+              "type": "string",
+              "value": "={{ (() => { const lines = []; if ($json.missing_meals.length) lines.push('🍽️ لسه متسجلش: ' + $json.missing_meals.join('، ') + '. ابعتلي أكلت إيه.'); if (!$json.trained_today && $json.workouts_left > 0 && $json.workouts_left >= $json.days_left_in_week) lines.push('💪 فاضلك ' + $json.workouts_left + ' تمرين الأسبوع ده، والنهارده فرصتك. سجله من هنا:\\nhttps://YOUR-DOMAIN.ngrok-free.dev/webhook/link/vyron-workout?phone=' + $json.phone); if ($json.need_weight) lines.push('⚖️ النهارده يوم الوزن الأسبوعي. سجل وزنك من هنا:\\nhttps://YOUR-DOMAIN.ngrok-free.dev/webhook/link/vyron-measure?phone=' + $json.phone); return lines.length ? 'مساء الخير يا ' + $json.name + ' 👋\\n\\n' + lines.join('\\n\\n') : ''; })() }}"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "4ccec451-011b-41b8-8bf6-3f86f6129514",
+      "name": "Something missing?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        2672,
+        304
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f1",
+              "leftValue": "={{ $json.message }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "12e1d135-b8a6-4502-9175-736e059aa2b4",
+      "name": "Send reminder",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        2880,
+        304
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "YOUR_INSTANCE",
+        "remoteJid": "={{ $json.phone }}",
+        "messageText": "={{ $json.message }}",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "6df6d46a-1922-4898-922f-40cdb9568ca8",
+      "name": "Test run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        400
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Every day 9 PM": {
+      "main": [
+        [
+          {
+            "node": "Get plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get plan": {
+      "main": [
+        [
+          {
+            "node": "Plan list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan list": {
+      "main": [
+        [
+          {
+            "node": "Get food today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get food today": {
+      "main": [
+        [
+          {
+            "node": "Food list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Food list": {
+      "main": [
+        [
+          {
+            "node": "Get workouts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get workouts": {
+      "main": [
+        [
+          {
+            "node": "Workout list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workout list": {
+      "main": [
+        [
+          {
+            "node": "Get measurements",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get measurements": {
+      "main": [
+        [
+          {
+            "node": "Measure list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Measure list": {
+      "main": [
+        [
+          {
+            "node": "Get clients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get clients": {
+      "main": [
+        [
+          {
+            "node": "Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check": {
+      "main": [
+        [
+          {
+            "node": "Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message": {
+      "main": [
+        [
+          {
+            "node": "Something missing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Something missing?": {
+      "main": [
+        [
+          {
+            "node": "Send reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test run": {
+      "main": [
+        [
+          {
+            "node": "Get plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

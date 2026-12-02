@@ -1,0 +1,508 @@
+{
+  "name": "WhatsApp input",
+  "nodes": [
+    {
+      "id": "b6aff6b6-5021-47e8-9eff-263ec5c3f791",
+      "name": "WhatsApp input",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -272,
+        512
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "df055164-54de-46ba-bb5f-cd0722509c70",
+      "name": "Message Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -48,
+        496
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "voice-exists",
+                    "leftValue": "={{ $json.data.message.audioMessage?.mimetype }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Voice"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "text-exists",
+                    "leftValue": "={{ $json.data.message.conversation ?? $json.data.message.extendedTextMessage?.text }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "image-exists",
+                    "leftValue": "={{ $json.data.message.imageMessage?.mimetype }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Image"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "cacf25cc-c854-439e-a5f1-808819421d73",
+      "name": "Text",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        176,
+        512
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "channel",
+              "name": "Channel",
+              "value": "WhatsApp",
+              "type": "string"
+            },
+            {
+              "id": "message-type",
+              "name": "Message type",
+              "value": "Text",
+              "type": "string"
+            },
+            {
+              "id": "output",
+              "name": "Output",
+              "value": "={{ $json.data.message.conversation ?? $json.data.message.extendedTextMessage?.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d6922b31-55bd-4712-a08d-d346975d5400",
+      "name": "Download Recording",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        176,
+        320
+      ],
+      "parameters": {
+        "resource": "chat-api",
+        "operation": "get-media-base64",
+        "instanceName": "={{ $json.instance }}",
+        "messageId": "={{ $json.data.key.id }}"
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      }
+    },
+    {
+      "id": "ee22e837-cf88-4225-be0c-83387f3bd2b3",
+      "name": "Recording to File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        400,
+        320
+      ],
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "data.base64",
+        "options": {
+          "fileName": "audio",
+          "mimeType": "={{ $json.data.mimetype.split(';')[0] }}"
+        }
+      }
+    },
+    {
+      "id": "34037110-c052-44fb-902f-1973368ee180",
+      "name": "Download Image",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        176,
+        704
+      ],
+      "parameters": {
+        "resource": "chat-api",
+        "operation": "get-media-base64",
+        "instanceName": "={{ $json.instance }}",
+        "messageId": "={{ $json.data.key.id }}"
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      }
+    },
+    {
+      "id": "ef7796dc-a375-40ab-bdeb-2d98fa45547a",
+      "name": "Image to File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        400,
+        704
+      ],
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "data.base64",
+        "options": {
+          "fileName": "image",
+          "mimeType": "={{ $json.data.mimetype.split(';')[0] }}"
+        }
+      }
+    },
+    {
+      "id": "932414b8-1993-4afe-848f-d6dd5b924275",
+      "name": "Image result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        976,
+        704
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "channel",
+              "name": "Channel",
+              "value": "WhatsApp",
+              "type": "string"
+            },
+            {
+              "id": "message-type",
+              "name": "Message type",
+              "value": "Image",
+              "type": "string"
+            },
+            {
+              "id": "output",
+              "name": "Output",
+              "value": "={{ $json.text || $json.content?.parts?.[0]?.text || '(العميل بعت صورة ومقدرناش نوصفها)' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c8d899e8-8b34-4c9e-8832-1ca093377acc",
+      "name": "Transcribe (paid)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        688,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://openrouter.ai/api/v1/audio/transcriptions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openRouterApi",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "model",
+              "value": "elevenlabs/scribe-v2"
+            },
+            {
+              "name": "language",
+              "value": "ar"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "k3sIgBqDk23AkWo8",
+          "name": "Paid"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "1083029a-a5e9-4b5a-b91b-71c0a1925b8d",
+      "name": "Describe Image (paid)",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        624,
+        704
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "اكتب النص الموجود فى الصورة ان وجد واوصف الصورة بدقة\nولا تكتب كميات او اعداد الا لو واثق منها 100%",
+        "messages": {
+          "messageValues": [
+            {
+              "type": "HumanMessagePromptTemplate",
+              "messageType": "imageBinary"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "ee78d1f7-bcc0-4cc2-8389-fea43d5702c5",
+      "name": "deepseek",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        624,
+        880
+      ],
+      "parameters": {
+        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "options": {
+          "maxTokens": 2000,
+          "temperature": 0.2,
+          "timeout": 25000
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "k3sIgBqDk23AkWo8",
+          "name": "Paid"
+        }
+      }
+    },
+    {
+      "id": "1ffff222-0bcf-43b5-85de-e606904c1c61",
+      "name": "Voice result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        976,
+        320
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "channel",
+              "name": "Channel",
+              "value": "WhatsApp",
+              "type": "string"
+            },
+            {
+              "id": "message-type",
+              "name": "Message type",
+              "value": "Voice",
+              "type": "string"
+            },
+            {
+              "id": "output",
+              "name": "Output",
+              "value": "={{ $json.text || $json.content?.parts?.[0]?.audioTranscription?.text || $json.content?.parts?.[0]?.text || '(العميل بعت فويس ومقدرناش نفرّغه)' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "WhatsApp input": {
+      "main": [
+        [
+          {
+            "node": "Message Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message Type": {
+      "main": [
+        [
+          {
+            "node": "Download Recording",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Recording": {
+      "main": [
+        [
+          {
+            "node": "Recording to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recording to File": {
+      "main": [
+        [
+          {
+            "node": "Transcribe (paid)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Image": {
+      "main": [
+        [
+          {
+            "node": "Image to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image to File": {
+      "main": [
+        [
+          {
+            "node": "Describe Image (paid)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "deepseek": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Describe Image (paid)",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe Image (paid)": {
+      "main": [
+        [
+          {
+            "node": "Image result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe (paid)": {
+      "main": [
+        [
+          {
+            "node": "Voice result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}

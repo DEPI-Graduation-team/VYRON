@@ -1,0 +1,1485 @@
+{
+  "name": "Measure form",
+  "nodes": [
+    {
+      "id": "ef633e65-dcc2-4b0a-8352-f26f204b2977",
+      "name": "Form start",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        192
+      ],
+      "parameters": {
+        "formTitle": "تسجيل المقاسات",
+        "formDescription": "دوس ابدأ وسجل وزنك ومقاساتك",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "hiddenField",
+              "fieldName": "phone"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "ابدأ",
+          "path": "vyron-measure",
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-body:14px;--font-size-label:14px;--font-size-input:16px;--font-size-header:22px;--font-size-paragraph:14px;--font-size-html-h3:20px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--color-label:#C9CFCB;--color-input-border:#2F3532;--color-input-text:#F2F2F2;--color-input-bg:#1C201E;--color-focus-border:#4ADE80;--color-submit-btn-bg:#4ADE80;--color-submit-btn-text:#0B1A10;--color-error:#F87171;--color-required:#4ADE80;--color-html-text:#C9CFCB;--color-html-link:#4ADE80;--border-radius-card:16px;--border-radius-input:10px;--padding-card:20px;--submit-btn-height:52px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;color-scheme:dark;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,.form-group,label,p,h1,h3,h4{text-align:right}\n.form-header h1{font-weight:600}\nform label{text-align:right;font-weight:500}\n.inputs-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}\n.inputs-wrapper>*{grid-column:1/-1;min-width:0}\n.inputs-wrapper>.form-group:has(>input[type=number]){grid-column:auto}\n.form-group.html h3{color:#F2F2F2;font-size:20px;font-weight:600;margin-bottom:2px}\n.form-group.html h4{color:#9AA19D;font-size:13px;font-weight:500;border-top:1px solid #262B28;padding-top:10px;margin-top:4px}\n.form-group.html p{color:#9AA19D;line-height:1.7}\n.form-group.html a{color:#4ADE80;text-decoration:none}\n.form-group.html>div:first-child{display:flex;gap:4px;height:6px;margin:0 0 14px}\n.form-group.html>div:first-child>b,.form-group.html>div:first-child>i{flex:1;border-radius:3px;background:#2A2E2C}\n.form-group.html>div:first-child>b{background:#4ADE80}\n.multiselect{display:flex;flex-wrap:wrap;gap:8px;width:100%}\n.multiselect-option{flex:1 1 0;min-width:30%;position:relative;margin:0}\n.multiselect-option input{position:absolute;opacity:0;pointer-events:none}\nform .multiselect-option label{display:block;text-align:center;padding:12px 14px;border:1px solid #2F3532;border-radius:10px;background:#1C201E;color:#F2F2F2;cursor:pointer;font-weight:500}\nform .multiselect-option input:checked+label{background:#13321F;border-color:#4ADE80;color:#4ADE80}\nform textarea.form-input{min-height:80px}\n#submit-btn{border-radius:12px;font-weight:600;font-size:16px;font-family:var(--font-family)}\n.n8n-link{display:none}\nform p.error-hidden:not(.error-show){display:none}\nform .form-group{margin-bottom:0}\nform .multiselect-option input:checked+label{pointer-events:none}\nform p.error-show{font-size:0}\nform p.error-show::after{content:'الخانة دي مطلوبة';font-size:12px}\nform input[type=file]::file-selector-button{background:#13321F;color:#4ADE80;border:1px solid #4ADE80;border-radius:8px;padding:8px 12px;margin-inline-end:8px;font-family:var(--font-family);cursor:pointer}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "b4b04015-1185-473f-8cf5-bf6aa8e00e87"
+    },
+    {
+      "id": "e1ef2af6-e330-4860-993b-49ea9fee9a65",
+      "name": "Get client",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        192
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Clients"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "af3e638b-747e-4527-a91f-e0cd8ec9f43c",
+      "name": "Known?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        192
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "k1",
+              "leftValue": "={{ String($('Form start').first().json.phone || '') !== '' && String($json.phone) === String($('Form start').first().json.phone) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "5889c1e4-477b-4c58-ac7a-676d931a6193",
+      "name": "Get history",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        96
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Measurements"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Form start').first().json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "f6a15c45-5204-4a41-bb10-379c46e91ddb",
+      "name": "History list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        896,
+        96
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "rows",
+        "options": {}
+      }
+    },
+    {
+      "id": "5af192ea-a837-40b7-8cf6-d5aed4c8f579",
+      "name": "Mine",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        96
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "m-phone",
+              "name": "phone",
+              "value": "={{ $('Form start').first().json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "m-today",
+              "name": "today",
+              "value": "={{ $now.toFormat('yyyy-MM-dd') }}",
+              "type": "string"
+            },
+            {
+              "id": "m-rows",
+              "name": "mine",
+              "value": "={{ $json.rows.filter(r => String(r.phone) === String($('Form start').first().json.phone)) }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "54fe7f73-10c9-4886-8650-aa94fa62d5fc",
+      "name": "Info",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1344,
+        96
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "i-done",
+              "name": "done_today",
+              "value": "={{ $json.mine.some(r => String(r.date) === $json.today) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "i-h",
+              "name": "height",
+              "value": "={{ String(($json.mine.find(r => Number(r.height_cm) > 0) || {}).height_cm || '') }}",
+              "type": "string"
+            },
+            {
+              "id": "i-no",
+              "name": "next_no",
+              "value": "={{ Math.max(0, ...$json.mine.map(r => Number(r.photo_no) || 0)) + 1 }}",
+              "type": "number"
+            },
+            {
+              "id": "i-lw",
+              "name": "last_weight",
+              "value": "={{ String(($json.mine.filter(r => Number(r.weight_kg) > 0).slice(-1)[0] || {}).weight_kg || '') }}",
+              "type": "string"
+            },
+            {
+              "id": "i-fid",
+              "name": "first_id",
+              "value": "={{ (() => { const p = $json.mine.filter(r => String(r.photo_link || '').includes('/d/')).sort((a, b) => Number(a.photo_no) - Number(b.photo_no))[0]; return p ? String(p.photo_link).split('/d/')[1].split('/')[0] : ''; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "i-fd",
+              "name": "first_date",
+              "value": "={{ (() => { const p = $json.mine.filter(r => String(r.photo_link || '').includes('/d/')).sort((a, b) => Number(a.photo_no) - Number(b.photo_no))[0]; return p ? String(p.date) : ''; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "i-fw",
+              "name": "first_weight",
+              "value": "={{ (() => { const p = $json.mine.filter(r => String(r.photo_link || '').includes('/d/')).sort((a, b) => Number(a.photo_no) - Number(b.photo_no))[0]; return p ? String(p.weight_kg) : ''; })() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "b7a258d2-d1d7-4bcb-9391-e6c5ac2be776",
+      "name": "Done today?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1568,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "d1",
+              "leftValue": "={{ $json.done_today }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "1b2b817e-d9a1-48d1-96eb-33b81a89144c",
+      "name": "Already logged",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1792,
+        0
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "متسجل قبل كده ✅",
+        "completionMessage": "انت سجلت مقاساتك النهارده. تقدر تسجل تاني بكره.",
+        "options": {
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-header:22px;--font-size-paragraph:14px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--border-radius-card:16px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,p,h1{text-align:right}\n.form-header h1{font-weight:600}\n.n8n-link{display:none}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "ca14d8d3-f5aa-42fd-b18a-5f014d100d6e"
+    },
+    {
+      "id": "f4eaffc5-917a-4ef2-a712-4209cde58d6e",
+      "name": "Page fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1792,
+        192
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pf",
+              "name": "fields",
+              "type": "array",
+              "value": "={{ (() => { const f = [{ fieldType: 'html', html: '<p>اكتب وزنك الصبح على الريق لو تقدر. باقي المقاسات اختياري.</p>' + ($json.last_weight ? '<p>آخر وزن متسجل: ' + $json.last_weight + ' كجم</p>' : '') }, { fieldLabel: 'الوزن (كجم)', fieldName: 'weight_kg', fieldType: 'number', requiredField: true }]; if (!$json.height) f.push({ fieldLabel: 'الطول (سم)', fieldName: 'height_cm', fieldType: 'number', requiredField: true }); f.push({ fieldLabel: 'الوسط (سم) - اختياري', fieldName: 'waist_cm', fieldType: 'number' }); f.push({ fieldLabel: 'الصدر (سم) - اختياري', fieldName: 'chest_cm', fieldType: 'number' }); f.push({ fieldLabel: 'الدراع (سم) - اختياري', fieldName: 'arm_cm', fieldType: 'number' }); f.push({ fieldLabel: 'الفخدة (سم) - اختياري', fieldName: 'thigh_cm', fieldType: 'number' }); f.push({ fieldType: 'html', html: '<p>📸 صورة من قدام: صورها في نفس المكان ونفس الإضاءة كل مرة عشان المقارنة تبقى مظبوطة.</p>' }); f.push({ fieldLabel: 'صورة من قدام (اختياري)', fieldName: 'photo', fieldType: 'file', multipleFiles: false, acceptFileTypes: '.jpg,.jpeg,.png' }); return f; })() }}"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "beff185c-7497-4191-a0bb-c0458a285b90",
+      "name": "Measure page",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        2016,
+        192
+      ],
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ $json.fields }}",
+        "options": {
+          "formTitle": "تسجيل المقاسات",
+          "buttonLabel": "حفظ",
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-body:14px;--font-size-label:14px;--font-size-input:16px;--font-size-header:22px;--font-size-paragraph:14px;--font-size-html-h3:20px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--color-label:#C9CFCB;--color-input-border:#2F3532;--color-input-text:#F2F2F2;--color-input-bg:#1C201E;--color-focus-border:#4ADE80;--color-submit-btn-bg:#4ADE80;--color-submit-btn-text:#0B1A10;--color-error:#F87171;--color-required:#4ADE80;--color-html-text:#C9CFCB;--color-html-link:#4ADE80;--border-radius-card:16px;--border-radius-input:10px;--padding-card:20px;--submit-btn-height:52px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;color-scheme:dark;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,.form-group,label,p,h1,h3,h4{text-align:right}\n.form-header h1{font-weight:600}\nform label{text-align:right;font-weight:500}\n.inputs-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}\n.inputs-wrapper>*{grid-column:1/-1;min-width:0}\n.inputs-wrapper>.form-group:has(>input[type=number]){grid-column:auto}\n.form-group.html h3{color:#F2F2F2;font-size:20px;font-weight:600;margin-bottom:2px}\n.form-group.html h4{color:#9AA19D;font-size:13px;font-weight:500;border-top:1px solid #262B28;padding-top:10px;margin-top:4px}\n.form-group.html p{color:#9AA19D;line-height:1.7}\n.form-group.html a{color:#4ADE80;text-decoration:none}\n.form-group.html>div:first-child{display:flex;gap:4px;height:6px;margin:0 0 14px}\n.form-group.html>div:first-child>b,.form-group.html>div:first-child>i{flex:1;border-radius:3px;background:#2A2E2C}\n.form-group.html>div:first-child>b{background:#4ADE80}\n.multiselect{display:flex;flex-wrap:wrap;gap:8px;width:100%}\n.multiselect-option{flex:1 1 0;min-width:30%;position:relative;margin:0}\n.multiselect-option input{position:absolute;opacity:0;pointer-events:none}\nform .multiselect-option label{display:block;text-align:center;padding:12px 14px;border:1px solid #2F3532;border-radius:10px;background:#1C201E;color:#F2F2F2;cursor:pointer;font-weight:500}\nform .multiselect-option input:checked+label{background:#13321F;border-color:#4ADE80;color:#4ADE80}\nform textarea.form-input{min-height:80px}\n#submit-btn{border-radius:12px;font-weight:600;font-size:16px;font-family:var(--font-family)}\n.n8n-link{display:none}\nform p.error-hidden:not(.error-show){display:none}\nform .form-group{margin-bottom:0}\nform .multiselect-option input:checked+label{pointer-events:none}\nform p.error-show{font-size:0}\nform p.error-show::after{content:'الخانة دي مطلوبة';font-size:12px}\nform input[type=file]::file-selector-button{background:#13321F;color:#4ADE80;border:1px solid #4ADE80;border-radius:8px;padding:8px 12px;margin-inline-end:8px;font-family:var(--font-family);cursor:pointer}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "ed82886a-2801-4e08-844f-e6409e73a995"
+    },
+    {
+      "id": "a14e0344-3246-4985-b8c4-f9368fb31c63",
+      "name": "Has photo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2240,
+        192
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "h1",
+              "leftValue": "={{ Object.keys($binary || {}).length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "9fcac066-c5c3-4625-b00b-f00f1b240a81",
+      "name": "Upload photo",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2464,
+        96
+      ],
+      "parameters": {
+        "inputDataFieldName": "={{ Object.keys($binary)[0] }}",
+        "name": "={{ $('Info').first().json.phone + '_' + $('Info').first().json.next_no + '_' + $('Info').first().json.today + '.' + ($binary[Object.keys($binary)[0]].fileExtension || 'jpg') }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_DRIVE_FOLDER_ID"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "x8UBOUFQeq6TexHW",
+          "name": "Reminder Depi"
+        }
+      }
+    },
+    {
+      "id": "2de1c340-2331-4b6d-a11c-a13fc1266be3",
+      "name": "With photo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2688,
+        96
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "wp-no",
+              "name": "photo_no",
+              "value": "={{ $('Info').first().json.next_no }}",
+              "type": "string"
+            },
+            {
+              "id": "wp-link",
+              "name": "photo_link",
+              "value": "={{ 'https://drive.google.com/file/d/' + $json.id + '/view' }}",
+              "type": "string"
+            },
+            {
+              "id": "wp-id",
+              "name": "photo_id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b97dc884-59df-4193-a04c-953b196279d2",
+      "name": "Write row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3584,
+        96
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Measurements"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $('Info').first().json.phone }}",
+            "photo_no": "={{ $json.photo_no === '' ? '' : Number($json.photo_no) }}",
+            "date": "={{ $('Info').first().json.today }}",
+            "weight_kg": "={{ Number($('Measure page').first().json.weight_kg) }}",
+            "height_cm": "={{ $('Info').first().json.height ? Number($('Info').first().json.height) : Number($('Measure page').first().json.height_cm) }}",
+            "waist_cm": "={{ Number($('Measure page').first().json.waist_cm) > 0 ? Number($('Measure page').first().json.waist_cm) : '' }}",
+            "chest_cm": "={{ Number($('Measure page').first().json.chest_cm) > 0 ? Number($('Measure page').first().json.chest_cm) : '' }}",
+            "arm_cm": "={{ Number($('Measure page').first().json.arm_cm) > 0 ? Number($('Measure page').first().json.arm_cm) : '' }}",
+            "thigh_cm": "={{ Number($('Measure page').first().json.thigh_cm) > 0 ? Number($('Measure page').first().json.thigh_cm) : '' }}",
+            "photo_link": "={{ $json.photo_link }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "photo_no",
+              "displayName": "photo_no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "weight_kg",
+              "displayName": "weight_kg",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "height_cm",
+              "displayName": "height_cm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "waist_cm",
+              "displayName": "waist_cm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chest_cm",
+              "displayName": "chest_cm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "arm_cm",
+              "displayName": "arm_cm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "thigh_cm",
+              "displayName": "thigh_cm",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "photo_link",
+              "displayName": "photo_link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "5447457f-43f8-4e27-b3b0-ed3bc73fe70b",
+      "name": "No photo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2688,
+        288
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "np-no",
+              "name": "photo_no",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "np-link",
+              "name": "photo_link",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "np-id",
+              "name": "photo_id",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7733978a-f630-40f3-bb60-09f388e8008e",
+      "name": "Bad link",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        672,
+        288
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "اللينك ده مش شغال",
+        "completionMessage": "اطلب من البوت لينك جديد لتسجيل المقاسات.",
+        "options": {
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-header:22px;--font-size-paragraph:14px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--border-radius-card:16px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,p,h1{text-align:right}\n.form-header h1{font-weight:600}\n.n8n-link{display:none}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "c6dd2a93-a3ad-437e-837e-80a18af396fc"
+    },
+    {
+      "id": "b8fced27-bd5a-49d7-9528-3106a899c298",
+      "name": "Progress?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3808,
+        96
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "p1",
+              "leftValue": "={{ $('With photo').isExecuted && $('Info').first().json.first_id !== '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "50e0f74b-19df-4cca-a4c4-d365a454a0f8",
+      "name": "Get first photo",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        4032,
+        32
+      ],
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Info').first().json.first_id }}"
+        },
+        "options": {
+          "binaryPropertyName": "before"
+        }
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "x8UBOUFQeq6TexHW",
+          "name": "Reminder Depi"
+        }
+      }
+    },
+    {
+      "id": "cbeba23a-e54a-423e-9c99-e9962518c4c3",
+      "name": "Get new photo",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        4256,
+        32
+      ],
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('With photo').first().json.photo_id }}"
+        },
+        "options": {
+          "binaryPropertyName": "after"
+        }
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "x8UBOUFQeq6TexHW",
+          "name": "Reminder Depi"
+        }
+      }
+    },
+    {
+      "id": "8f44769d-abff-428d-b5a3-cde10b374ed5",
+      "name": "Fit first photo",
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        4704,
+        32
+      ],
+      "parameters": {
+        "operation": "multiStep",
+        "dataPropertyName": "before",
+        "operations": {
+          "operations": [
+            {
+              "operation": "rotate",
+              "rotate": "={{ ({RightTop: 90, BottomRight: 180, LeftBottom: 270})[$json.Orientation] || 0 }}",
+              "backgroundColor": "#111111"
+            },
+            {
+              "operation": "resize",
+              "width": 540,
+              "height": 720,
+              "resizeOption": "minimumArea"
+            },
+            {
+              "operation": "crop",
+              "width": 540,
+              "height": 720,
+              "positionX": "={{ (() => { const d = ({RightTop: 90, BottomRight: 180, LeftBottom: 270})[$json.Orientation] || 0; const r = d === 90 || d === 270; const w = r ? $json.size.height : $json.size.width; const h = r ? $json.size.width : $json.size.height; const s = Math.max(540 / w, 720 / h); return Math.max(0, Math.round((w * s - 540) / 2)); })() }}",
+              "positionY": "={{ (() => { const d = ({RightTop: 90, BottomRight: 180, LeftBottom: 270})[$json.Orientation] || 0; const r = d === 90 || d === 270; const w = r ? $json.size.height : $json.size.width; const h = r ? $json.size.width : $json.size.height; const s = Math.max(540 / w, 720 / h); return Math.max(0, Math.round((h * s - 720) / 2)); })() }}"
+            }
+          ]
+        },
+        "options": {
+          "destinationKey": "before",
+          "format": "jpeg",
+          "quality": 90
+        }
+      }
+    },
+    {
+      "id": "ab732d0c-9ca8-4ac5-95b0-acb656e1f1fc",
+      "name": "Fit new photo",
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        5152,
+        32
+      ],
+      "parameters": {
+        "operation": "multiStep",
+        "dataPropertyName": "after",
+        "operations": {
+          "operations": [
+            {
+              "operation": "rotate",
+              "rotate": "={{ ({RightTop: 90, BottomRight: 180, LeftBottom: 270})[$json.Orientation] || 0 }}",
+              "backgroundColor": "#111111"
+            },
+            {
+              "operation": "resize",
+              "width": 540,
+              "height": 720,
+              "resizeOption": "minimumArea"
+            },
+            {
+              "operation": "crop",
+              "width": 540,
+              "height": 720,
+              "positionX": "={{ (() => { const d = ({RightTop: 90, BottomRight: 180, LeftBottom: 270})[$json.Orientation] || 0; const r = d === 90 || d === 270; const w = r ? $json.size.height : $json.size.width; const h = r ? $json.size.width : $json.size.height; const s = Math.max(540 / w, 720 / h); return Math.max(0, Math.round((w * s - 540) / 2)); })() }}",
+              "positionY": "={{ (() => { const d = ({RightTop: 90, BottomRight: 180, LeftBottom: 270})[$json.Orientation] || 0; const r = d === 90 || d === 270; const w = r ? $json.size.height : $json.size.width; const h = r ? $json.size.width : $json.size.height; const s = Math.max(540 / w, 720 / h); return Math.max(0, Math.round((h * s - 720) / 2)); })() }}"
+            }
+          ]
+        },
+        "options": {
+          "destinationKey": "after",
+          "format": "jpeg",
+          "quality": 90
+        }
+      }
+    },
+    {
+      "id": "7c8477b4-cfbc-4d1e-b8fe-563cbc0a20b2",
+      "name": "Progress card",
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        5376,
+        32
+      ],
+      "parameters": {
+        "operation": "multiStep",
+        "dataPropertyName": "before",
+        "operations": {
+          "operations": [
+            {
+              "operation": "create",
+              "backgroundColor": "#111111",
+              "width": 1080,
+              "height": 960
+            },
+            {
+              "operation": "composite",
+              "dataPropertyNameComposite": "before",
+              "positionY": 100
+            },
+            {
+              "operation": "composite",
+              "dataPropertyNameComposite": "after",
+              "positionX": 540,
+              "positionY": 100
+            },
+            {
+              "operation": "draw",
+              "color": "#111111",
+              "startPositionX": 537,
+              "startPositionY": 100,
+              "endPositionX": 543,
+              "endPositionY": 820
+            },
+            {
+              "operation": "text",
+              "text": "VYRON PROGRESS",
+              "fontSize": 44,
+              "fontColor": "#ffffff",
+              "positionX": 30,
+              "positionY": 68,
+              "font": "/usr/share/fonts/truetype/msttcorefonts/Arial_Bold.ttf"
+            },
+            {
+              "operation": "text",
+              "text": "={{ ((Number($('Measure page').first().json.weight_kg) - Number($('Info').first().json.first_weight)) > 0 ? '+' : '') + (Number($('Measure page').first().json.weight_kg) - Number($('Info').first().json.first_weight)).toFixed(1) + ' kg' }}",
+              "fontSize": 44,
+              "fontColor": "={{ (Number($('Measure page').first().json.weight_kg) - Number($('Info').first().json.first_weight)) <= 0 ? '#4ade80' : '#fbbf24' }}",
+              "positionX": 860,
+              "positionY": 68,
+              "font": "/usr/share/fonts/truetype/msttcorefonts/Arial_Bold.ttf"
+            },
+            {
+              "operation": "text",
+              "text": "={{ 'BEFORE  ' + $('Info').first().json.first_date }}",
+              "fontSize": 28,
+              "fontColor": "#bbbbbb",
+              "positionX": 30,
+              "positionY": 870,
+              "font": "/usr/share/fonts/truetype/msttcorefonts/Arial.ttf"
+            },
+            {
+              "operation": "text",
+              "text": "={{ $('Info').first().json.first_weight + ' kg' }}",
+              "fontSize": 40,
+              "fontColor": "#ffffff",
+              "positionX": 30,
+              "positionY": 925,
+              "font": "/usr/share/fonts/truetype/msttcorefonts/Arial_Bold.ttf"
+            },
+            {
+              "operation": "text",
+              "text": "={{ 'NOW  ' + $('Info').first().json.today }}",
+              "fontSize": 28,
+              "fontColor": "#bbbbbb",
+              "positionX": 570,
+              "positionY": 870,
+              "font": "/usr/share/fonts/truetype/msttcorefonts/Arial.ttf"
+            },
+            {
+              "operation": "text",
+              "text": "={{ Number($('Measure page').first().json.weight_kg) + ' kg' }}",
+              "fontSize": 40,
+              "fontColor": "#ffffff",
+              "positionX": 570,
+              "positionY": 925,
+              "font": "/usr/share/fonts/truetype/msttcorefonts/Arial_Bold.ttf"
+            }
+          ]
+        },
+        "options": {
+          "destinationKey": "card",
+          "fileName": "progress.jpg",
+          "format": "jpeg",
+          "quality": 85
+        }
+      }
+    },
+    {
+      "id": "6965e6b3-c83f-435e-9969-7f5d54221da0",
+      "name": "Card to text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        5600,
+        32
+      ],
+      "parameters": {
+        "operation": "binaryToPropery",
+        "binaryPropertyName": "card",
+        "destinationKey": "b64",
+        "options": {}
+      }
+    },
+    {
+      "id": "36b04f20-bcbb-4202-9fa4-511e54710aca",
+      "name": "Send progress",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        5824,
+        32
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "operation": "send-image",
+        "instanceName": "YOUR_INSTANCE",
+        "remoteJid": "={{ $('Info').first().json.phone }}",
+        "media": "={{ $json.b64 }}",
+        "caption": "={{ 'صورة تقدمك 💪\\nمن ' + $('Info').first().json.first_date + ' لحد النهارده: ' + ((Number($('Measure page').first().json.weight_kg) - Number($('Info').first().json.first_weight)) > 0 ? '+' : '') + (Number($('Measure page').first().json.weight_kg) - Number($('Info').first().json.first_weight)).toFixed(1) + ' كجم' }}",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      }
+    },
+    {
+      "id": "54fd2c9d-aead-48ae-a4a5-f4263892e24b",
+      "name": "Finish",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        6048,
+        96
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "اتسجل ✅",
+        "completionMessage": "={{ (() => { const w = Number($('Measure page').first().json.weight_kg); const last = $('Info').first().json.last_weight; const d = last !== '' ? w - Number(last) : null; let m = 'سجلنا وزنك ' + w + ' كجم'; if (d !== null) m += ' (' + (d > 0 ? '+' : '') + d.toFixed(1) + ' عن آخر مرة)'; m += '.'; if ($('Send progress').isExecuted) m += ' صورة التقدم هتوصلك على واتساب دلوقتي 💪'; else if ($('With photo').isExecuted) m += ' دي أول صورة ليك، المرة الجاية هتوصلك صورة قبل وبعد 💪'; else if (last === '') m += ' دي نقطة البداية بتاعتك 💪'; return m; })() }}",
+        "options": {
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-header:22px;--font-size-paragraph:14px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--border-radius-card:16px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,p,h1{text-align:right}\n.form-header h1{font-weight:600}\n.n8n-link{display:none}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "770f7675-14ac-462c-b6e5-7efd1b9ce859",
+      "executeOnce": true
+    },
+    {
+      "id": "fa621880-d50d-4dc0-9645-563a4abd6bac",
+      "name": "Size first photo",
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        4480,
+        32
+      ],
+      "parameters": {
+        "operation": "information",
+        "dataPropertyName": "before"
+      }
+    },
+    {
+      "id": "8de1bf88-7e55-4433-952b-a5044398a1db",
+      "name": "Size new photo",
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        4928,
+        32
+      ],
+      "parameters": {
+        "operation": "information",
+        "dataPropertyName": "after"
+      }
+    },
+    {
+      "id": "ed65c7af-0b6c-4ebb-9cdd-a8b2f0ca2375",
+      "name": "Recheck history",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2912,
+        192
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Measurements"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Info').first().json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "6b518682-9221-4fbc-aebc-c02c6defdd4b",
+      "name": "Still OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3136,
+        192
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ok-dup",
+              "leftValue": "={{ !$('Recheck history').all().some(r => String(r.json.date) === $('Info').first().json.today && String(r.json.phone) === String($('Info').first().json.phone)) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "ok-age",
+              "leftValue": "={{ $now.diff(DateTime.fromISO($('Form start').first().json.submittedAt || $now.toISO()), 'hours').hours <= 24 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "a4d1d1b1-aebe-4b89-a85c-cd4fb0628e7c",
+      "name": "Row data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3360,
+        96
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ JSON.stringify($('With photo').isExecuted ? $('With photo').first().json : $('No photo').first().json) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "da57b108-38b6-4934-a632-aa09d39cc6e4",
+      "name": "Not saved",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        3360,
+        288
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "=مسجلناش المقاسات دي",
+        "completionMessage": "={{ $now.diff(DateTime.fromISO($('Form start').first().json.submittedAt || $now.toISO()), 'hours').hours > 24 ? 'اللينك ده اتفتح من أكتر من يوم. اطلب لينك جديد من البوت وسجل تاني.' : 'انت سجلت مقاساتك النهارده قبل كده (غالباً من صفحة تانية)، فمش هنسجلها مرتين.' }}",
+        "options": {
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-header:22px;--font-size-paragraph:14px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--border-radius-card:16px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,p,h1{text-align:right}\n.form-header h1{font-weight:600}\n.n8n-link{display:none}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "d02bffc2-d910-46e9-bf0b-7254493c9bd6"
+    }
+  ],
+  "connections": {
+    "Form start": {
+      "main": [
+        [
+          {
+            "node": "Get client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get client": {
+      "main": [
+        [
+          {
+            "node": "Known?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Known?": {
+      "main": [
+        [
+          {
+            "node": "Get history",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bad link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get history": {
+      "main": [
+        [
+          {
+            "node": "History list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "History list": {
+      "main": [
+        [
+          {
+            "node": "Mine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mine": {
+      "main": [
+        [
+          {
+            "node": "Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Info": {
+      "main": [
+        [
+          {
+            "node": "Done today?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Done today?": {
+      "main": [
+        [
+          {
+            "node": "Already logged",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Page fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Page fields": {
+      "main": [
+        [
+          {
+            "node": "Measure page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Measure page": {
+      "main": [
+        [
+          {
+            "node": "Has photo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has photo?": {
+      "main": [
+        [
+          {
+            "node": "Upload photo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload photo": {
+      "main": [
+        [
+          {
+            "node": "With photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write row": {
+      "main": [
+        [
+          {
+            "node": "Progress?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Progress?": {
+      "main": [
+        [
+          {
+            "node": "Get first photo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Finish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get first photo": {
+      "main": [
+        [
+          {
+            "node": "Get new photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fit new photo": {
+      "main": [
+        [
+          {
+            "node": "Progress card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Progress card": {
+      "main": [
+        [
+          {
+            "node": "Card to text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Card to text": {
+      "main": [
+        [
+          {
+            "node": "Send progress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send progress": {
+      "main": [
+        [
+          {
+            "node": "Finish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get new photo": {
+      "main": [
+        [
+          {
+            "node": "Size first photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Size first photo": {
+      "main": [
+        [
+          {
+            "node": "Fit first photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fit first photo": {
+      "main": [
+        [
+          {
+            "node": "Size new photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Size new photo": {
+      "main": [
+        [
+          {
+            "node": "Fit new photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "With photo": {
+      "main": [
+        [
+          {
+            "node": "Recheck history",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No photo": {
+      "main": [
+        [
+          {
+            "node": "Recheck history",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recheck history": {
+      "main": [
+        [
+          {
+            "node": "Still OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still OK?": {
+      "main": [
+        [
+          {
+            "node": "Row data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Row data": {
+      "main": [
+        [
+          {
+            "node": "Write row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

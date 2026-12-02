@@ -1,0 +1,114 @@
+{
+  "name": "VYRON public pages",
+  "nodes": [
+    {
+      "id": "758c0999-ca71-4be3-93a6-bcf9c2fc338e",
+      "name": "Home page",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "path": "vyron",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "63f62ee2-9b99-4103-8872-7118b9377854"
+    },
+    {
+      "id": "480ba174-295a-49cc-aecf-6b46739a4614",
+      "name": "Home HTML",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>VYRON</title><style>body{font-family:system-ui,Tahoma,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.8;background:#111;color:#eee}h1{color:#4ade80}a{color:#4ade80}</style></head><body><h1>VYRON</h1><p>VYRON مساعد على واتساب بيساعد مدرب الجيم يتابع عملاءه: الأكل، والتمرين، والوزن. العميل بيسجل أكله في الشات، وتمرينه ووزنه من فورم، والمدرب بيوصله تقرير كل يوم.</p><p>VYRON is a WhatsApp assistant that helps a gym coach follow up with clients on food, workouts and weight.</p><p>مشروع تخرج. <a href=\"/webhook/vyron-privacy\">سياسة الخصوصية / Privacy policy</a></p></body></html>",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "e803778f-060b-4ad5-a692-44619d2c614f",
+      "name": "Privacy page",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        224
+      ],
+      "parameters": {
+        "path": "vyron-privacy",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "05b5ece4-9905-4ced-9cc6-92920c19e88b"
+    },
+    {
+      "id": "c10ed17d-36e8-47ab-a674-dba312fadaa0",
+      "name": "Privacy HTML",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        224,
+        224
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>VYRON - سياسة الخصوصية</title><style>body{font-family:system-ui,Tahoma,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.8;background:#111;color:#eee}h1,h2{color:#4ade80}</style></head><body><h1>سياسة الخصوصية</h1><h2>بنجمع إيه</h2><p>رقم الواتساب، والاسم، والأكل اللي العميل بيسجله، والتمارين (الأوزان والعدات)، والوزن والمقاسات، وصور التقدم لو العميل رفعها بنفسه.</p><h2>بتتحفظ فين</h2><p>البيانات بتتحفظ في Google Sheet خاص بالمدرب، والصور في فولدر خاص على Google Drive. مفيش حد بيشوفها غير المدرب.</p><h2>بنستخدمها في إيه</h2><p>المتابعة بس: حساب السعرات، والتذكير، وتقرير المدرب. البيانات مش بتتباع ومش بتتشارك مع أي جهة. الرسايل بتتبعت لنموذج ذكاء اصطناعي عشان يفهم الكلام ويرد.</p><h2>المسح</h2><p>العميل يقدر يطلب من المدرب يمسح كل بياناته في أي وقت.</p><hr><h2>Privacy policy (English)</h2><p>VYRON stores the client phone number, name, food logs, workouts, weight, measurements and progress photos the client chooses to upload. Data is kept in the coach's private Google Sheet and Google Drive folder, is used only for follow-up and coach reports, and is never sold or shared. Messages are processed by an AI model to understand and reply. Clients can ask the coach to delete their data at any time.</p></body></html>",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Home page": {
+      "main": [
+        [
+          {
+            "node": "Home HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Privacy page": {
+      "main": [
+        [
+          {
+            "node": "Privacy HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "name": "Dashboard",
+  "nodes": [
+    {
+      "id": "9cb3f058-dfe5-469b-b57d-10c7a92ca2b0",
+      "name": "Open dashboard",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -160,
+        208
+      ],
+      "parameters": {
+        "path": "vyron-dashboard",
+        "authentication": "basicAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "5buNBGXJUF7Il7cZ",
+          "name": "Dashboard login"
+        }
+      },
+      "webhookId": "3fda6855-bbca-40ca-9d18-9f233a55c2b4"
+    },
+    {
+      "id": "755d361c-d9b9-459a-a1a6-b5e2e57865d1",
+      "name": "Get daily",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        208
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Daily"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "e6edbf36-6bac-4509-b993-f9a7cf8d7e36",
+      "name": "All rows",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        512,
+        208
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "rows",
+        "options": {}
+      }
+    },
+    {
+      "id": "3b30e332-5ace-427b-90f5-7d65fccebacc",
+      "name": "Read page",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1184,
+        208
+      ],
+      "parameters": {
+        "fileSelector": "/home/node/.n8n-files/vyron-dashboard.html",
+        "options": {}
+      }
+    },
+    {
+      "id": "0c4567ac-7553-40ad-992e-4f569921e495",
+      "name": "Page text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        1408,
+        208
+      ],
+      "parameters": {
+        "operation": "text",
+        "destinationKey": "html",
+        "options": {}
+      }
+    },
+    {
+      "id": "eea99c49-f864-48cd-b2f6-b0ce07368b26",
+      "name": "Send page",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1632,
+        208
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.html.replace('/*DATA*/[]/*END*/', JSON.stringify($('All rows').first().json.rows.filter(r => r.date)).replace(/</g, '\\\\u003c')).replace('/*WORKOUTS*/[]/*END*/', JSON.stringify(($('All workouts').first().json.wlog || []).filter(r => r.date && r.exercise).map(r => [String(r.date), String(r.phone), String(r.exercise), Number(r.set_no) || 0, Number(r.reps) || 0, Number(r.weight_kg) || 0, String(r.workout || '')])).replace(/</g, '\\\\u003c')) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "1ae769f4-c375-4129-a8d7-153f20794248",
+      "name": "Get workouts",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        208
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "WorkoutLog"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "de82ef58-d106-4d52-97cd-ec8650d181d6",
+      "name": "All workouts",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        960,
+        208
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "wlog",
+        "options": {}
+      }
+    },
+    {
+      "id": "587fcfeb-f9f5-478b-97b0-5759120678fb",
+      "name": "Skip DEMO",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        288,
+        384
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1b580f0e-9e61-4682-b6cc-5d1be5a03665",
+              "leftValue": "={{ $json.source }}",
+              "rightValue": "=DEMO",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Open dashboard": {
+      "main": [
+        [
+          {
+            "node": "Get daily",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get daily": {
+      "main": [
+        [
+          {
+            "node": "All rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read page": {
+      "main": [
+        [
+          {
+            "node": "Page text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Page text": {
+      "main": [
+        [
+          {
+            "node": "Send page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All rows": {
+      "main": [
+        [
+          {
+            "node": "Get workouts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get workouts": {
+      "main": [
+        [
+          {
+            "node": "All workouts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All workouts": {
+      "main": [
+        [
+          {
+            "node": "Read page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "name": "VYRON links",
+  "nodes": [
+    {
+      "id": "a9db2d31-a790-4cce-831c-59d5bd1df8d8",
+      "name": "Workout link",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "link/vyron-workout",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "4c94ccdd-d8d1-4494-89bc-4fcb0622e059"
+    },
+    {
+      "id": "08684679-8967-439b-b155-3a5592f2752a",
+      "name": "Page",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ (() => {\n  const base = 'https://YOUR-DOMAIN.ngrok-free.dev';\n  const m = $('Measure link').isExecuted;\n  const phone = String($json.query.phone || '').replace(/\\D/g, '');\n  const to = base + '/form/' + (m ? 'vyron-measure' : 'vyron-workout') + '?phone=' + phone;\n  const title = m ? 'تسجيل المقاسات' : 'تسجيل التمرين';\n  const desc = m ? 'دوس وسجل وزنك ومقاساتك' : 'دوس وسجل تمرين النهارده';\n  const img = base + '/webhook/vyron-og';\n  return '<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\">'\n    + '<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">'\n    + '<title>' + title + '</title>'\n    + '<meta property=\"og:title\" content=\"' + title + '\">'\n    + '<meta property=\"og:description\" content=\"' + desc + '\">'\n    + '<meta property=\"og:type\" content=\"website\">'\n    + '<meta property=\"og:image\" content=\"' + img + '\">'\n    + '<meta property=\"og:image:type\" content=\"image/jpeg\">'\n    + '<meta property=\"og:image:width\" content=\"1200\"><meta property=\"og:image:height\" content=\"630\">'\n    + '<meta name=\"twitter:card\" content=\"summary_large_image\">'\n    + '<meta http-equiv=\"refresh\" content=\"0;url=' + to + '\">'\n    + '</head><body style=\"background:#0B0C0B;color:#9AA19D;font-family:sans-serif;text-align:center;padding-top:40vh\">'\n    + '<a href=\"' + to + '\" style=\"color:#4ADE80\">افتح الفورم</a>'\n    + '<script>location.replace(' + JSON.stringify(to) + ')</script>'\n    + '</body></html>';\n})() }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "9f2d7983-f070-4fd2-b9c2-ffcd03b6c354",
+      "name": "Measure link",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        192
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "link/vyron-measure",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "56c8b97f-8966-4323-a1a3-1de8deeda566"
+    },
+    {
+      "id": "0e6c063d-b11f-42dc-b418-fb64f4b5f2e3",
+      "name": "Image link",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        416
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "vyron-og",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "e768f602-e765-47d2-b4e4-8a0b270ba4bd"
+    },
+    {
+      "id": "aa649b1a-770c-44a1-918e-eb1070079da9",
+      "name": "Get link image",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        224,
+        416
+      ],
+      "parameters": {
+        "resource": "file",
+        "operation": "download",
+        "authentication": "oAuth2",
+        "fileId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://drive.google.com/file/d/YOUR_LINK_IMAGE_FILE_ID/view"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "x8UBOUFQeq6TexHW",
+          "name": "Reminder Depi"
+        }
+      }
+    },
+    {
+      "id": "a377019f-f8aa-4139-8e4e-b5f79643f12a",
+      "name": "Image",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        416
+      ],
+      "parameters": {
+        "respondWith": "binary",
+        "responseDataSource": "automatically",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "public, max-age=600"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Workout link": {
+      "main": [
+        [
+          {
+            "node": "Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Measure link": {
+      "main": [
+        [
+          {
+            "node": "Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image link": {
+      "main": [
+        [
+          {
+            "node": "Get link image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get link image": {
+      "main": [
+        [
+          {
+            "node": "Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

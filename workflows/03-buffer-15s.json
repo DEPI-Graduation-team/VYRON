@@ -1,0 +1,358 @@
+{
+  "name": "Buffer 15s",
+  "nodes": [
+    {
+      "id": "0718ba61-3102-4900-bd9a-f6f47ea97c39",
+      "name": "Insert row",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2208,
+        896
+      ],
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "Vm6RhU3NF5Er8qbA",
+          "mode": "list",
+          "cachedResultName": "Data Table",
+          "cachedResultUrl": "/projects/p5QIZ2AzgLcgoCNr/datatables/Vm6RhU3NF5Er8qbA"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $json.phone }}",
+            "msg_id": "={{ $json.msg_id }}",
+            "text": "={{ $json.text }}",
+            "ts": "={{ $json.ts }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "msg_id",
+              "displayName": "msg_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ts",
+              "displayName": "ts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "48f74680-0620-4bef-8dda-1c51e931b8ce",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2432,
+        896
+      ],
+      "parameters": {
+        "amount": 15
+      },
+      "webhookId": "f55845d1-6af9-4ea6-93a9-c3b9953e541a"
+    },
+    {
+      "id": "43936a78-e5ec-4870-acc1-4bc1bfa4e6aa",
+      "name": "Get row(s)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2656,
+        896
+      ],
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "Vm6RhU3NF5Er8qbA",
+          "mode": "list",
+          "cachedResultName": "Data Table",
+          "cachedResultUrl": "/projects/p5QIZ2AzgLcgoCNr/datatables/Vm6RhU3NF5Er8qbA"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "phone",
+              "condition": "eq",
+              "keyValue": "={{ $('Start').first().json.phone }}"
+            }
+          ]
+        },
+        "returnAll": true,
+        "orderBy": true,
+        "orderByColumn": "ts",
+        "orderByDirection": "ASC"
+      }
+    },
+    {
+      "id": "1ad2a87e-0d8e-4f72-aa4a-cf61d426ef3e",
+      "name": "Delete row(s)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3328,
+        880
+      ],
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "Vm6RhU3NF5Er8qbA",
+          "mode": "list",
+          "cachedResultName": "Data Table",
+          "cachedResultUrl": "/projects/p5QIZ2AzgLcgoCNr/datatables/Vm6RhU3NF5Er8qbA"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "phone",
+              "condition": "eq",
+              "keyValue": "={{ $('Start').first().json.phone }}"
+            },
+            {
+              "keyName": "ts",
+              "condition": "lte",
+              "keyValue": "={{ $json.ts.last() }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "67ac4735-942e-4007-a9da-6fc565cdc78f",
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        2000,
+        896
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "b3761d3e-9d29-4c15-965f-5fd847897f17",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2880,
+        896
+      ],
+      "parameters": {
+        "aggregate": "aggregateIndividualFields",
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "msg_id"
+            },
+            {
+              "fieldToAggregate": "text"
+            },
+            {
+              "fieldToAggregate": "ts"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "766be7c3-df46-4378-b475-06e6cbeebabd",
+      "name": "Is latest?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3104,
+        896
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a1b2c3d4-0001-4000-8000-000000000001",
+              "leftValue": "={{ $json.msg_id.last() }}",
+              "rightValue": "={{ $('Start').first().json.msg_id }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "df164264-3260-47bd-8b13-8e7cd866bd5e",
+      "name": "Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3552,
+        880
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r-phone",
+              "name": "phone",
+              "value": "={{ $('Start').first().json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "r-text",
+              "name": "text",
+              "value": "={{ $('Aggregate').first().json.text.join('\\n') }}",
+              "type": "string"
+            },
+            {
+              "id": "r-ready",
+              "name": "ready",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s)": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Is latest?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is latest?": {
+      "main": [
+        [
+          {
+            "node": "Delete row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete row(s)": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}

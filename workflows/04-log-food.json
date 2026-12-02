@@ -1,0 +1,1575 @@
+{
+  "name": "log_food",
+  "nodes": [
+    {
+      "id": "89b51c9b-c9bc-4b55-ad27-75900bdc7b07",
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        336
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "phone"
+            },
+            {
+              "name": "meal_no",
+              "type": "number"
+            },
+            {
+              "name": "items",
+              "type": "array"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "49a7f0c2-9271-410c-8a0f-333375c8cbb7",
+      "name": "Get foods",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        336
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Foods"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "b970038b-77d3-423f-8321-537fba8ce772",
+      "name": "Food table",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        448,
+        336
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "foods",
+        "options": {}
+      }
+    },
+    {
+      "id": "7b437f09-7eb9-4c36-b88d-91aa840e7540",
+      "name": "Get plan meal",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        336
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "MealPlan"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Start').first().json.phone }}"
+            },
+            {
+              "lookupColumn": "meal_no",
+              "lookupValue": "={{ $('Start').first().json.meal_no }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "0a1ff3af-d2c2-4c32-87d1-38670e4c3a36",
+      "name": "Plan + food",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        896,
+        336
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pf-info",
+              "name": "info",
+              "value": "={{ $('Food table').first().json.foods.find(f => f.food === $json.food) ?? {} }}",
+              "type": "object"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "17d2286b-54a6-4382-bef4-509a5ba0272b",
+      "name": "Plan macros",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        336
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pm-kcal",
+              "name": "kcal",
+              "value": "={{ Math.round(($json.qty || 0) * ($json.info.kcal_per_unit || 0) * 10) / 10 }}",
+              "type": "number"
+            },
+            {
+              "id": "pm-p",
+              "name": "protein_g",
+              "value": "={{ Math.round(($json.qty || 0) * ($json.info.protein_g || 0) * 10) / 10 }}",
+              "type": "number"
+            },
+            {
+              "id": "pm-c",
+              "name": "carbs_g",
+              "value": "={{ Math.round(($json.qty || 0) * ($json.info.carbs_g || 0) * 10) / 10 }}",
+              "type": "number"
+            },
+            {
+              "id": "pm-f",
+              "name": "fat_g",
+              "value": "={{ Math.round(($json.qty || 0) * ($json.info.fat_g || 0) * 10) / 10 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "4a8fa879-e2ab-4112-a939-53cc0f769d97",
+      "name": "Summarize plan",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        1344,
+        336
+      ],
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "sum",
+              "field": "kcal"
+            },
+            {
+              "aggregation": "sum",
+              "field": "protein_g"
+            },
+            {
+              "aggregation": "sum",
+              "field": "carbs_g"
+            },
+            {
+              "aggregation": "sum",
+              "field": "fat_g"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "cbfe41c7-1fad-4b80-a4ba-a7cb3098c45d",
+      "name": "Eaten list",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1792,
+        336
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "el-items",
+              "name": "items",
+              "value": "={{ $('Start').first().json.items.map(i => ({ food: i.food, qty: i.qty, old: false })).concat($('Get meal log').all().filter(r => r.json.food).map(r => ({ food: r.json.food, qty: r.json.qty, old: true }))) }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "b062468e-3b4f-44fe-8f03-7e241a3bd004",
+      "name": "Split eaten",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2016,
+        336
+      ],
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      }
+    },
+    {
+      "id": "6bfce35e-efc4-40c2-8dc2-4ad8872cc4c1",
+      "name": "Eaten + food",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2240,
+        336
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ef-info",
+              "name": "info",
+              "value": "={{ $('Food table').first().json.foods.find(f => f.food === $json.food) ?? {} }}",
+              "type": "object"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "cb8473ec-c2d8-4fde-ab46-a15d738905a1",
+      "name": "Eaten macros",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2464,
+        336
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "em-kcal",
+              "name": "kcal",
+              "value": "={{ Math.round(($json.qty || 0) * ($json.info.kcal_per_unit || 0) * 10) / 10 }}",
+              "type": "number"
+            },
+            {
+              "id": "em-p",
+              "name": "protein_g",
+              "value": "={{ Math.round(($json.qty || 0) * ($json.info.protein_g || 0) * 10) / 10 }}",
+              "type": "number"
+            },
+            {
+              "id": "em-c",
+              "name": "carbs_g",
+              "value": "={{ Math.round(($json.qty || 0) * ($json.info.carbs_g || 0) * 10) / 10 }}",
+              "type": "number"
+            },
+            {
+              "id": "em-f",
+              "name": "fat_g",
+              "value": "={{ Math.round(($json.qty || 0) * ($json.info.fat_g || 0) * 10) / 10 }}",
+              "type": "number"
+            },
+            {
+              "id": "em-bad",
+              "name": "bad",
+              "value": "={{ ($json.info.kcal_per_unit === undefined || !($json.qty > 0)) ? 1 : 0 }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "40208350-95e1-4e86-8838-bc89ebbb580a",
+      "name": "Summarize eaten",
+      "type": "n8n-nodes-base.summarize",
+      "typeVersion": 1.1,
+      "position": [
+        2688,
+        336
+      ],
+      "parameters": {
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "aggregation": "sum",
+              "field": "kcal"
+            },
+            {
+              "aggregation": "sum",
+              "field": "protein_g"
+            },
+            {
+              "aggregation": "sum",
+              "field": "carbs_g"
+            },
+            {
+              "aggregation": "sum",
+              "field": "fat_g"
+            },
+            {
+              "aggregation": "sum",
+              "field": "bad"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d1a6c4f7-4f8c-4878-be3d-089f7aa1f7ae",
+      "name": "OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2912,
+        336
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ok-bad",
+              "leftValue": "={{ $json.sum_bad }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "ok-plan",
+              "leftValue": "={{ $('Summarize plan').first().json.sum_kcal }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "6b050422-162c-4f92-bc57-85ff1aea32c8",
+      "name": "Compare",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3136,
+        176
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c-meal",
+              "name": "meal_no",
+              "value": "={{ $('Start').first().json.meal_no }}",
+              "type": "number"
+            },
+            {
+              "id": "c-pk",
+              "name": "plan_kcal",
+              "value": "={{ $('Summarize plan').first().json.sum_kcal }}",
+              "type": "number"
+            },
+            {
+              "id": "c-ek",
+              "name": "eaten_kcal",
+              "value": "={{ $json.sum_kcal }}",
+              "type": "number"
+            },
+            {
+              "id": "c-dk",
+              "name": "diff_kcal",
+              "value": "={{ Math.round($json.sum_kcal - $('Summarize plan').first().json.sum_kcal) }}",
+              "type": "number"
+            },
+            {
+              "id": "c-dp",
+              "name": "diff_protein_g",
+              "value": "={{ Math.round(($json.sum_protein_g - $('Summarize plan').first().json.sum_protein_g) * 10) / 10 }}",
+              "type": "number"
+            },
+            {
+              "id": "c-dc",
+              "name": "diff_carbs_g",
+              "value": "={{ Math.round(($json.sum_carbs_g - $('Summarize plan').first().json.sum_carbs_g) * 10) / 10 }}",
+              "type": "number"
+            },
+            {
+              "id": "c-df",
+              "name": "diff_fat_g",
+              "value": "={{ Math.round(($json.sum_fat_g - $('Summarize plan').first().json.sum_fat_g) * 10) / 10 }}",
+              "type": "number"
+            },
+            {
+              "id": "c-close",
+              "name": "close",
+              "value": "={{ ['kcal','protein_g','carbs_g','fat_g'].every(k => Math.abs($json['sum_' + k] - $('Summarize plan').first().json['sum_' + k]) <= Math.max($('Summarize plan').first().json['sum_' + k] * 0.10, 1)) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "c-same",
+              "name": "same_foods",
+              "value": "={{ [...new Set($('Plan macros').all().map(i => i.json.food))].sort().join('|') === [...new Set($('Eaten macros').all().map(i => i.json.food))].sort().join('|') }}",
+              "type": "boolean"
+            },
+            {
+              "id": "c-pf",
+              "name": "plan_foods",
+              "value": "={{ $('Plan macros').all().map(i => i.json.food + ' ' + i.json.qty).join('، ') }}",
+              "type": "string"
+            },
+            {
+              "id": "c-ef",
+              "name": "eaten_foods",
+              "value": "={{ $('Eaten macros').all().map(i => i.json.food + ' ' + i.json.qty).join('، ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "77a5dbce-5da4-4f2b-97c3-ebd741448203",
+      "name": "Decide",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3360,
+        176
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d-status",
+              "name": "status",
+              "value": "={{ $json.close ? 'close' : ($json.diff_kcal < 0 ? 'less' : 'more') }}",
+              "type": "string"
+            },
+            {
+              "id": "d-nt",
+              "name": "note_type",
+              "value": "={{ !$json.close && $json.diff_kcal >= 0 ? 'surplus' : ($json.close && !$json.same_foods ? 'swap' : '') }}",
+              "type": "string"
+            },
+            {
+              "id": "d-note",
+              "name": "note_text",
+              "value": "={{ !$json.close && $json.diff_kcal >= 0 ? 'الوجبة ' + $json.meal_no + ': زيادة ' + $json.diff_kcal + ' سعر و' + $json.diff_protein_g + 'ج بروتين. أكل: ' + $json.eaten_foods : ($json.close && !$json.same_foods ? 'الوجبة ' + $json.meal_no + ': أكل ' + $json.eaten_foods + ' بدل ' + $json.plan_foods + '. الفرق ' + $json.diff_kcal + ' سعر و' + $json.diff_protein_g + 'ج بروتين' : '') }}",
+              "type": "string"
+            },
+            {
+              "id": "d-rows",
+              "name": "rows",
+              "value": "={{ $('Eaten macros').all().filter(i => !i.json.old).map(i => i.json) }}",
+              "type": "array"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "b176cfa7-2531-4e7f-8cda-7c81d616a00f",
+      "name": "Split rows",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        3584,
+        176
+      ],
+      "parameters": {
+        "fieldToSplitOut": "rows",
+        "options": {}
+      }
+    },
+    {
+      "id": "c9479723-1f82-44a3-808b-a56a91402d1e",
+      "name": "Write FoodLog",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3808,
+        176
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "FoodLog"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "phone": "={{ $('Start').first().json.phone }}",
+            "meal_no": "={{ $('Start').first().json.meal_no }}",
+            "food": "={{ $json.food }}",
+            "qty": "={{ $json.qty }}",
+            "kcal": "={{ $json.kcal }}",
+            "protein_g": "={{ $json.protein_g }}",
+            "carbs_g": "={{ $json.carbs_g }}",
+            "fat_g": "={{ $json.fat_g }}",
+            "type": "={{ $('Plan macros').all().some(p => p.json.food === $json.food) ? 'planned' : ($('Decide').first().json.status === 'close' ? 'swap' : 'extra') }}",
+            "note": ""
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "meal_no",
+              "displayName": "meal_no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "food",
+              "displayName": "food",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "qty",
+              "displayName": "qty",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "kcal",
+              "displayName": "kcal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "protein_g",
+              "displayName": "protein_g",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "carbs_g",
+              "displayName": "carbs_g",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fat_g",
+              "displayName": "fat_g",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "6d51ffdb-d550-4bbf-8037-9fedcc405f72",
+      "name": "Note?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4032,
+        176
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "n-has",
+              "leftValue": "={{ $('Decide').first().json.note_text }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "0a82eca1-6de9-4a2e-ab32-97aaad5ae3f6",
+      "name": "Write note",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4256,
+        80
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Notes"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "phone": "={{ $('Start').first().json.phone }}",
+            "type": "={{ $('Decide').first().json.note_type }}",
+            "note": "={{ $('Decide').first().json.note_text }}",
+            "level": "info"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "level",
+              "displayName": "level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "913428b7-64b8-46f1-bf23-99e0c1ff9b0e",
+      "name": "Return result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4928,
+        192
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r-status",
+              "name": "status",
+              "value": "={{ $('Decide').first().json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "r-meal",
+              "name": "meal_no",
+              "value": "={{ $('Decide').first().json.meal_no }}",
+              "type": "number"
+            },
+            {
+              "id": "r-pk",
+              "name": "plan_kcal",
+              "value": "={{ $('Decide').first().json.plan_kcal }}",
+              "type": "number"
+            },
+            {
+              "id": "r-ek",
+              "name": "eaten_kcal",
+              "value": "={{ $('Decide').first().json.eaten_kcal }}",
+              "type": "number"
+            },
+            {
+              "id": "r-dk",
+              "name": "diff_kcal",
+              "value": "={{ $('Decide').first().json.diff_kcal }}",
+              "type": "number"
+            },
+            {
+              "id": "r-dp",
+              "name": "diff_protein_g",
+              "value": "={{ $('Decide').first().json.diff_protein_g }}",
+              "type": "number"
+            },
+            {
+              "id": "r-dc",
+              "name": "diff_carbs_g",
+              "value": "={{ $('Decide').first().json.diff_carbs_g }}",
+              "type": "number"
+            },
+            {
+              "id": "r-df",
+              "name": "diff_fat_g",
+              "value": "={{ $('Decide').first().json.diff_fat_g }}",
+              "type": "number"
+            },
+            {
+              "id": "r-pf",
+              "name": "plan_foods",
+              "value": "={{ $('Decide').first().json.plan_foods }}",
+              "type": "string"
+            },
+            {
+              "id": "r-ef",
+              "name": "eaten_foods",
+              "value": "={{ $('Decide').first().json.eaten_foods }}",
+              "type": "string"
+            },
+            {
+              "id": "r-nw",
+              "name": "note_written",
+              "value": "={{ $('Decide').first().json.note_text !== '' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "r-dpk",
+              "name": "day_plan_kcal",
+              "value": "={{ Math.round($('Get day plan').all().reduce((s, r) => s + (Number(r.json.kcal_auto) || 0), 0)) }}",
+              "type": "number"
+            },
+            {
+              "id": "r-dek",
+              "name": "day_eaten_kcal",
+              "value": "={{ Math.round($('Get day log').all().filter(r => r.json.food).reduce((s, r) => s + (Number(r.json.kcal) || 0), 0)) }}",
+              "type": "number"
+            },
+            {
+              "id": "r-dlk",
+              "name": "day_left_kcal",
+              "value": "={{ Math.max(0, Math.round($('Get day plan').all().reduce((s, r) => s + (Number(r.json.kcal_auto) || 0), 0) - $('Get day log').all().filter(r => r.json.food).reduce((s, r) => s + (Number(r.json.kcal) || 0), 0))) }}",
+              "type": "number"
+            },
+            {
+              "id": "r-dlp",
+              "name": "day_left_protein_g",
+              "value": "={{ Math.max(0, Math.round($('Get day plan').all().reduce((s, r) => { const f = $('Food table').first().json.foods.find(x => x.food === r.json.food); return s + (f ? Number(f.protein_g) * Number(r.json.qty) : 0); }, 0) - $('Get day log').all().filter(r => r.json.food).reduce((s, r) => s + (Number(r.json.protein_g) || 0), 0))) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "3e68062c-fe00-45e3-9945-0c79ca646892",
+      "name": "Error info",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3136,
+        432
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e-unk",
+              "name": "unknown_foods",
+              "value": "={{ $('Eaten macros').all().filter(i => i.json.info.kcal_per_unit === undefined).map(i => i.json.food).join('، ') }}",
+              "type": "string"
+            },
+            {
+              "id": "e-qty",
+              "name": "missing_qty",
+              "value": "={{ $('Eaten macros').all().filter(i => !(i.json.qty > 0)).map(i => i.json.food).join('، ') }}",
+              "type": "string"
+            },
+            {
+              "id": "e-plan",
+              "name": "plan_found",
+              "value": "={{ $('Summarize plan').first().json.sum_kcal > 0 }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "26bed673-3c12-4cc2-acc6-862373ad40e3",
+      "name": "Unknown food?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3360,
+        432
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "u-has",
+              "leftValue": "={{ $json.unknown_foods }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "8d16b251-ca8e-4641-9be9-4750e229e294",
+      "name": "Note missing food",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3584,
+        336
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Notes"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "phone": "={{ $('Start').first().json.phone }}",
+            "type": "missing_food",
+            "note": "={{ 'أكل حاجة مش في Foods: ' + $json.unknown_foods + ' - مستني المدرب يضيفها' }}",
+            "level": "yellow"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "level",
+              "displayName": "level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "797012ff-7fd0-4d22-90ca-1447c1a795e8",
+      "name": "Return error",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3824,
+        448
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "x-status",
+              "name": "status",
+              "value": "error",
+              "type": "string"
+            },
+            {
+              "id": "x-unk",
+              "name": "unknown_foods",
+              "value": "={{ $('Error info').first().json.unknown_foods }}",
+              "type": "string"
+            },
+            {
+              "id": "x-qty",
+              "name": "missing_qty",
+              "value": "={{ $('Error info').first().json.missing_qty }}",
+              "type": "string"
+            },
+            {
+              "id": "x-plan",
+              "name": "plan_found",
+              "value": "={{ $('Error info').first().json.plan_found }}",
+              "type": "boolean"
+            },
+            {
+              "id": "x-msg",
+              "name": "message",
+              "value": "={{ [ $('Error info').first().json.unknown_foods ? 'مش في Foods (اتسجلت ملاحظة للمدرب يضيفها): ' + $('Error info').first().json.unknown_foods : '', $('Error info').first().json.missing_qty ? 'الكمية ناقصة لـ: ' + $('Error info').first().json.missing_qty : '', $('Error info').first().json.plan_found ? '' : 'رقم الوجبة ده مش في خطة العميل' ].filter(x => x).join(' | ') + ' - متسجلش حاجة' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "252e9e0e-621e-49c0-9cb5-39ca422ceb60",
+      "name": "Get meal log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1568,
+        336
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "FoodLog"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Start').first().json.phone }}"
+            },
+            {
+              "lookupColumn": "date",
+              "lookupValue": "={{ $now.toFormat('yyyy-MM-dd') }}"
+            },
+            {
+              "lookupColumn": "meal_no",
+              "lookupValue": "={{ $('Start').first().json.meal_no }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "006091c5-fc5f-456f-b75e-989c39baa6ae",
+      "name": "Get day plan",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4480,
+        192
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "MealPlan"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Start').first().json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "bc0db0d3-480e-444c-a4b7-c067682515f5",
+      "name": "Get day log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4704,
+        192
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "FoodLog"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Start').first().json.phone }}"
+            },
+            {
+              "lookupColumn": "date",
+              "lookupValue": "={{ $now.toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Get foods",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get foods": {
+      "main": [
+        [
+          {
+            "node": "Food table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Food table": {
+      "main": [
+        [
+          {
+            "node": "Get plan meal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get plan meal": {
+      "main": [
+        [
+          {
+            "node": "Plan + food",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan + food": {
+      "main": [
+        [
+          {
+            "node": "Plan macros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan macros": {
+      "main": [
+        [
+          {
+            "node": "Summarize plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eaten list": {
+      "main": [
+        [
+          {
+            "node": "Split eaten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split eaten": {
+      "main": [
+        [
+          {
+            "node": "Eaten + food",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eaten + food": {
+      "main": [
+        [
+          {
+            "node": "Eaten macros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eaten macros": {
+      "main": [
+        [
+          {
+            "node": "Summarize eaten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize eaten": {
+      "main": [
+        [
+          {
+            "node": "OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OK?": {
+      "main": [
+        [
+          {
+            "node": "Compare",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare": {
+      "main": [
+        [
+          {
+            "node": "Decide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide": {
+      "main": [
+        [
+          {
+            "node": "Split rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split rows": {
+      "main": [
+        [
+          {
+            "node": "Write FoodLog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write FoodLog": {
+      "main": [
+        [
+          {
+            "node": "Note?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note?": {
+      "main": [
+        [
+          {
+            "node": "Write note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get day plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error info": {
+      "main": [
+        [
+          {
+            "node": "Unknown food?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unknown food?": {
+      "main": [
+        [
+          {
+            "node": "Note missing food",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note missing food": {
+      "main": [
+        [
+          {
+            "node": "Return error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize plan": {
+      "main": [
+        [
+          {
+            "node": "Get meal log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get meal log": {
+      "main": [
+        [
+          {
+            "node": "Eaten list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write note": {
+      "main": [
+        [
+          {
+            "node": "Get day plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get day plan": {
+      "main": [
+        [
+          {
+            "node": "Get day log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get day log": {
+      "main": [
+        [
+          {
+            "node": "Return result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

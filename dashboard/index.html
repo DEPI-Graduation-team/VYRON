@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRON لوحة المدرب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* Layout: top bar with filters, two tabs (all clients / one client), cards grid below */
+:root{
+  --bg:#F4F5F1; --surface:#FFFFFF; --fg:#17211C; --muted:#5B6660; --line:#DCE0D9;
+  --accent:#1E6B50; --accent-soft:#E1EEE7;
+  --good:#1E7B4F; --good-bg:#DDF1E5; --mid:#9A6A00; --mid-bg:#FBEFCF; --bad:#B42318; --bad-bg:#FBE1DE;
+  --plan:#C27A1A;
+  --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#111613; --surface:#18201C; --fg:#E6ECE8; --muted:#97A39C; --line:#2A352F;
+  --accent:#5CC197; --accent-soft:#1D3229;
+  --good:#6FD39F; --good-bg:#183526; --mid:#F0C35A; --mid-bg:#3A3014; --bad:#F2877C; --bad-bg:#3D1C19;
+  --plan:#F0A54A; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(16px,3vw) 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{font-family:var(--f-display);font-size:1.6rem;margin:0}
+h1 small{font-family:var(--f-body);font-size:.85rem;color:var(--muted);font-weight:400;margin-inline-start:8px}
+h2{font-family:var(--f-display);font-size:1.05rem;margin:0}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:6px 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters label{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
+select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.kpi span{font-size:.85rem;color:var(--muted)}
+.kpi b{font-family:var(--f-display);font-size:2rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi i{font-style:normal;font-size:.78rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p.hint{margin:0;font-size:.8rem;color:var(--muted)}
+.chart{position:relative;height:260px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.8rem;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:var(--accent-soft)}
+.pill{display:inline-block;min-width:64px;text-align:center;border-radius:6px;padding:2px 8px;font-weight:600}
+.good{color:var(--good);background:var(--good-bg)} .mid{color:var(--mid);background:var(--mid-bg)} .bad{color:var(--bad);background:var(--bad-bg)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.legend .l-good::before{background:var(--good)} .legend .l-mid::before{background:var(--mid)} .legend .l-bad::before{background:var(--bad)}
+footer{font-size:.8rem;color:var(--muted)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+[hidden]{display:none!important}
+.grid2.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+#lifts td:last-child{white-space:normal}
+.kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:12px}
+.who b{font-family:var(--f-display);font-size:1.35rem}
+.who span{color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.row-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+label.inline{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
+@media (max-width:860px){.kpis,.kpis.five{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.grid2.even,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>VYRON <small>لوحة المدرب</small></h1>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-all" aria-selected="true">كل العملاء</button>
+      <button role="tab" id="tab-one" aria-selected="false">عميل واحد</button>
+    </div>
+  </header>
+
+  <div class="filters">
+    <label for="f-source">البيانات
+      <select id="f-source">
+        <option value="DEMO">ديمو</option>
+        <option value="REAL">عملاء حقيقيين</option>
+        <option value="ALL">الكل</option>
+      </select>
+    </label>
+    <label for="f-period">الفترة
+      <select id="f-period">
+        <option value="all">كل الفترة</option>
+        <option value="28">آخر 4 أسابيع</option>
+        <option value="7">آخر أسبوع</option>
+      </select>
+    </label>
+    <label for="f-client" id="client-wrap" hidden>العميل
+      <select id="f-client"></select>
+    </label>
+  </div>
+
+  <!-- ALL CLIENTS -->
+  <section id="view-all">
+    <div class="kpis five" id="kpis-all"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card">
+        <h2>العملاء</h2>
+        <div class="legend"><span class="l-good">90 أو أكتر</span><span class="l-mid">70 – 89</span><span class="l-bad">أقل من 70</span></div>
+        <div class="tbl"><table>
+          <thead><tr><th>العميل</th><th>الالتزام بالأكل (من 100)</th><th>البروتين</th><th>التمارين</th><th>تسجيل الوجبات</th><th>أيام محتاجة متابعة</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table></div>
+        <p class="hint">اضغط على أي عميل عشان تفتح صفحته.</p>
+      </div>
+      <div class="card">
+        <h2>مين محتاج متابعة أكتر</h2>
+        <div class="chart"><canvas id="c-attention"></canvas></div>
+        <p class="hint">عدد الأيام اللي العميل كان فيها ناقص وجبات أو بعيد عن خطته بأكتر من 10%.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONE CLIENT -->
+  <section id="view-one" hidden>
+    <div class="who" id="who"></div>
+    <div class="kpis five" id="kpis-one"></div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="card"><h2>الوزن (كجم)</h2><div class="chart"><canvas id="c-weight"></canvas></div></div>
+      <div class="card"><h2>الأكل قصاد الخطة (متوسط اليوم في الأسبوع)</h2><div class="chart"><canvas id="c-kcal"></canvas></div></div>
+      <div class="card"><h2>البروتين قصاد الخطة (جم في اليوم)</h2><div class="chart"><canvas id="c-protein"></canvas></div></div>
+    </div>
+    <div class="grid2 even" style="margin-top:12px">
+      <div class="card">
+        <div class="row-head"><h2>تطور الأوزان في التمرين</h2>
+          <label for="f-exercise" class="inline">التمرين <select id="f-exercise"></select></label></div>
+        <div class="chart"><canvas id="c-lift"></canvas></div>
+        <p class="hint">أعلى وزن اتشال في كل تمرينة.</p>
+      </div>
+      <div class="card">
+        <h2>حالة كل تمرين</h2>
+        <div class="tbl"><table>
+          <thead><tr><th>التمرين</th><th>آخر وزن</th><th>من أول الفترة</th><th>الحالة</th></tr></thead>
+          <tbody id="lifts"></tbody>
+        </table></div>
+        <p class="hint">📈 الوزن بيزيد · ⏫ جاهز يزوّد: نفس الوزن آخر 3 مرات وبيعمل 10 عدات أو أكتر · ➖ ثابت · 📉 أقل من أعلى وزن شاله قبل كده.</p>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <div class="card"><h2>التمارين في الأسبوع</h2><div class="chart"><canvas id="c-workouts"></canvas></div></div>
+    </div>
+    <p class="hint" style="font-size:.8rem;color:var(--muted)">الأسبوع بيبدأ السبت، زي البوت.</p>
+  </section>
+
+  <div class="empty" id="empty" hidden>مفيش بيانات للفلتر ده.</div>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+const ROWS = /*DATA*/[]/*END*/;
+// WorkoutLog rows: [date, phone, exercise, set_no, reps, weight_kg, workout]
+const WORKOUTS = /*WORKOUTS*/[]/*END*/;
+
+// ---------- data prep ----------
+const num = v => { const n = Number(String(v ?? '').replace(/[^\d.\-]/g, '')); return isFinite(n) ? n : 0; };
+function isoDate(v) {
+  const s = String(v ?? '').trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); // M/D/YYYY (US locale)
+  if (m) return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+  return '';
+}
+const data = ROWS.map(r => ({
+  date: isoDate(r.date), phone: String(r.phone ?? '').replace(/^'/, ''), name: String(r.name ?? ''),
+  source: String(r.source ?? '').toUpperCase(),
+  plan: num(r.plan_kcal), eaten: num(r.eaten_kcal), pct: num(r.kcal_pct),
+  planP: num(r.plan_protein), eatenP: num(r.eaten_protein),
+  planned: num(r.meals_planned), logged: num(r.meals_logged),
+  done: num(r.workout_done), target: num(r.week_target),
+  weight: String(r.weight_kg ?? '').trim() === '' ? null : num(r.weight_kg),
+  attention: num(r.attention)
+})).filter(r => r.date);
+
+// food score: 100 = ate exactly the plan, minus 1 point per 1% over or under; no log = 0
+const foodScore = r => r.pct <= 0 ? 0 : Math.max(0, 100 - Math.abs(r.pct - 100));
+const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0,10); };
+const weekStart = d => { const t = new Date(d + 'T00:00:00Z'); return addDays(d, -((t.getUTCDay() + 1) % 7)); }; // Saturday
+const fmtDay = d => { const [y,m,dd] = d.split('-'); return `${+dd}/${+m}`; };
+
+function summarize(rows) {
+  const days = rows.length;
+  const food = days ? rows.reduce((s, r) => s + foodScore(r), 0) / days : 0;
+  const expected = rows.reduce((s, r) => s + r.target / 7, 0);
+  const done = rows.reduce((s, r) => s + r.done, 0);
+  const workout = expected > 0 ? Math.min(1, done / expected) : 0; // capped at 100%
+  const planned = rows.reduce((s, r) => s + r.planned, 0);
+  const logging = planned > 0 ? rows.reduce((s, r) => s + r.logged, 0) / planned : 0;
+  const attention = rows.reduce((s, r) => s + r.attention, 0);
+  // protein: grams eaten / grams planned over the period (days with a plan)
+  const pRows = rows.filter(r => r.planP > 0);
+  const planP = pRows.reduce((s, r) => s + r.planP, 0);
+  const protein = planP > 0 ? pRows.reduce((s, r) => s + r.eatenP, 0) / planP : 0;
+  return { days, food, workout, logging, attention, done, expected, protein };
+}
+const lifts = WORKOUTS.map(a => ({ date: isoDate(a[0]), phone: String(a[1]).replace(/^'/, ''), exercise: a[2], set: num(a[3]), reps: num(a[4]), weight: num(a[5]) }))
+  .filter(l => l.date && l.exercise);
+// per exercise: one point per session = heaviest set that day (+ average reps of that session)
+function liftSessions(phone, from) {
+  const m = new Map();
+  lifts.filter(l => l.phone === phone && (!from || l.date >= from)).forEach(l => {
+    if (!m.has(l.exercise)) m.set(l.exercise, new Map());
+    const days = m.get(l.exercise);
+    if (!days.has(l.date)) days.set(l.date, { date: l.date, top: 0, reps: [] });
+    const d = days.get(l.date); d.top = Math.max(d.top, l.weight); d.reps.push(l.reps);
+  });
+  return new Map([...m.entries()].map(([ex, days]) => [ex, [...days.values()].sort((a, b) => a.date.localeCompare(b.date))]));
+}
+function liftStatus(ss) {
+  if (ss.length < 2) return { icon: '—', text: 'بيانات قليلة' };
+  const last = ss[ss.length - 1], back = ss[Math.max(0, ss.length - 3)];
+  const peak = Math.max(...ss.map(x => x.top));
+  if (last.top > back.top) return { icon: '📈', text: 'الوزن بيزيد' };
+  if (last.top < peak) return { icon: '📉', text: `أقل من أعلى وزن (${peak})` };
+  const avgReps = last.reps.reduce((s, r) => s + r, 0) / last.reps.length;
+  return ss.length >= 3 && avgReps >= 10 ? { icon: '⏫', text: 'جاهز يزوّد' } : { icon: '➖', text: 'ثابت' };
+}
+const band = v => v >= 90 ? 'good' : v >= 70 ? 'mid' : 'bad';
+
+// ---------- state ----------
+const $ = id => document.getElementById(id);
+const state = { view: 'all', source: 'DEMO', period: 'all', client: '', exercise: '' };
+if (!data.some(r => r.source === 'DEMO')) state.source = 'ALL';
+$('f-source').value = state.source;
+
+function filtered() {
+  let rows = data.filter(r => state.source === 'ALL' || r.source === state.source);
+  if (state.period !== 'all' && rows.length) {
+    const last = rows.reduce((m, r) => r.date > m ? r.date : m, '');
+    const from = addDays(last, -(Number(state.period) - 1));
+    rows = rows.filter(r => r.date >= from);
+  }
+  return rows;
+}
+// name = from the client's latest row (older rows may hold a shorter name)
+const byClient = rows => { const m = new Map(); rows.forEach(r => { if (!m.has(r.phone)) m.set(r.phone, { name: r.name, last: '', rows: [] }); const c = m.get(r.phone); c.rows.push(r); if (r.date >= c.last && r.name) { c.last = r.date; c.name = r.name; } }); return m; };
+
+// ---------- charts ----------
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const charts = {};
+function draw(id, config) {
+  if (charts[id]) charts[id].destroy();
+  config.options = Object.assign({ responsive: true, maintainAspectRatio: false, animation: false,
+    plugins: { legend: { labels: { color: css('--muted'), font: { family: 'IBM Plex Sans Arabic' } } } } }, config.options || {});
+  charts[id] = new Chart($(id), config);
+}
+const axis = extra => Object.assign({ ticks: { color: css('--muted') }, grid: { color: css('--line') } }, extra || {});
+
+function kpi(label, value, note) { return `<div class="kpi"><span>${label}</span><b>${value}</b>${note ? `<i>${note}</i>` : ''}</div>`; }
+const pct = v => Math.round(v * 100) + '%';
+
+// ---------- views ----------
+function renderAll(rows) {
+  const clients = [...byClient(rows).entries()].map(([phone, c]) => ({ phone, name: c.name, ...summarize(c.rows) }));
+  const s = summarize(rows);
+  $('kpis-all').innerHTML =
+    kpi('عدد العملاء', clients.length) +
+    kpi('الالتزام بالأكل', Math.round(s.food), 'من 100') +
+    kpi('البروتين', pct(s.protein), 'اللي اتاكل من المطلوب') +
+    kpi('التمارين', pct(s.workout), 'اللي اتعمل من المطلوب') +
+    kpi('تسجيل الوجبات', pct(s.logging), 'الوجبات اللي اتسجلت');
+  clients.sort((a, b) => b.food - a.food);
+  $('tbody').innerHTML = clients.map(c => `<tr data-phone="${c.phone}">
+      <td>${c.name}</td>
+      <td><span class="pill ${band(c.food)}">${Math.round(c.food)}</span></td>
+      <td><span class="pill ${band(c.protein * 100)}">${pct(c.protein)}</span></td>
+      <td><span class="pill ${band(c.workout * 100)}">${pct(c.workout)}</span></td>
+      <td><span class="pill ${band(c.logging * 100)}">${pct(c.logging)}</span></td>
+      <td>${c.attention}</td></tr>`).join('');
+  $('tbody').querySelectorAll('tr').forEach(tr => tr.addEventListener('click', () => { state.client = tr.dataset.phone; setView('one'); }));
+  const att = [...clients].sort((a, b) => b.attention - a.attention);
+  draw('c-attention', { type: 'bar',
+    data: { labels: att.map(c => c.name), datasets: [{ label: 'أيام محتاجة متابعة', data: att.map(c => c.attention), backgroundColor: css('--accent'), borderRadius: 4 }] },
+    options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: axis({ beginAtZero: true }), y: axis({ grid: { display: false } }) } } });
+}
+
+function renderOne(rows) {
+  const map = byClient(rows);
+  const list = [...map.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name, 'ar'));
+  // default: the client who needed attention the most in this period
+  if (!map.has(state.client)) {
+    const top = [...map.entries()].map(([p, c]) => [p, summarize(c.rows).attention]).sort((a, b) => b[1] - a[1])[0];
+    state.client = top ? top[0] : '';
+  }
+  $('f-client').innerHTML = list.map(([p, c]) => `<option value="${p}">${c.name}</option>`).join('');
+  $('f-client').value = state.client;
+  const mine = (map.get(state.client)?.rows || []).sort((a, b) => a.date.localeCompare(b.date));
+  const s = summarize(mine);
+  const w = mine.filter(r => r.weight !== null);
+  const wDiff = w.length > 1 ? Math.round((w[w.length - 1].weight - w[0].weight) * 10) / 10 : null;
+  const fmtPhone = p => p.startsWith('20') ? '0' + p.slice(2) : p;
+  $('who').innerHTML = mine.length ? `<b>${map.get(state.client).name}</b><span>📞 ${fmtPhone(state.client)}</span>` : '';
+  $('kpis-one').innerHTML =
+    kpi('الالتزام بالأكل', Math.round(s.food), 'من 100') +
+    kpi('البروتين', pct(s.protein), 'اللي اتاكل من المطلوب') +
+    kpi('التمارين', pct(s.workout), `${s.done} من ${Math.round(s.expected)} تمرين`) +
+    kpi('تسجيل الوجبات', pct(s.logging)) +
+    kpi('الوزن', w.length ? w[w.length - 1].weight : '—', wDiff === null ? '' : `${wDiff > 0 ? '+' : ''}${wDiff} كجم من أول الفترة`);
+
+  draw('c-weight', { type: 'line',
+    data: { labels: w.map(r => fmtDay(r.date)), datasets: [{ label: 'الوزن', data: w.map(r => r.weight), borderColor: css('--accent'), backgroundColor: css('--accent-soft'), fill: true, tension: .3, pointRadius: 3 }] },
+    options: { plugins: { legend: { display: false } }, scales: { x: axis(), y: axis() } } });
+
+  const weeks = new Map();
+  mine.forEach(r => { const k = weekStart(r.date); if (!weeks.has(k)) weeks.set(k, []); weeks.get(k).push(r); });
+  const wk = [...weeks.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  const labels = wk.map(([k]) => fmtDay(k));
+  draw('c-kcal', { type: 'line',
+    data: { labels, datasets: [
+      { label: 'أكل فعلاً', data: wk.map(([, rs]) => Math.round(rs.reduce((t, r) => t + r.eaten, 0) / rs.length)), borderColor: css('--accent'), tension: .3, pointRadius: 3 },
+      { label: 'الخطة', data: wk.map(([, rs]) => Math.round(rs.reduce((t, r) => t + r.plan, 0) / rs.length)), borderColor: css('--plan'), borderDash: [6, 4], pointRadius: 0 } ] },
+    options: { scales: { x: axis(), y: axis({ beginAtZero: true }) } } });
+  draw('c-protein', { type: 'line',
+    data: { labels, datasets: [
+      { label: 'اتاكل', data: wk.map(([, rs]) => Math.round(rs.reduce((t, r) => t + r.eatenP, 0) / rs.length)), borderColor: css('--accent'), tension: .3, pointRadius: 3 },
+      { label: 'الخطة', data: wk.map(([, rs]) => Math.round(rs.reduce((t, r) => t + r.planP, 0) / rs.length)), borderColor: css('--plan'), borderDash: [6, 4], pointRadius: 0 } ] },
+    options: { scales: { x: axis(), y: axis({ beginAtZero: true }) } } });
+
+  // lifts: sessions inside the same period as the rest of the page
+  const from = mine.length ? mine[0].date : '';
+  const sessions = liftSessions(state.client, from);
+  const exList = [...sessions.keys()].sort();
+  if (!exList.includes(state.exercise)) state.exercise = exList[0] || '';
+  $('f-exercise').innerHTML = exList.map(e => `<option value="${e}">${e}</option>`).join('') || '<option value="">مفيش تمارين</option>';
+  $('f-exercise').value = state.exercise;
+  const ss = sessions.get(state.exercise) || [];
+  draw('c-lift', { type: 'line',
+    data: { labels: ss.map(x => fmtDay(x.date)), datasets: [{ label: 'أعلى وزن (كجم)', data: ss.map(x => x.top), borderColor: css('--accent'), backgroundColor: css('--accent-soft'), fill: true, stepped: false, tension: .2, pointRadius: 3 }] },
+    options: { plugins: { legend: { display: false } }, scales: { x: axis(), y: axis() } } });
+  $('lifts').innerHTML = exList.map(e => {
+    const s2 = sessions.get(e), st = liftStatus(s2), first = s2[0].top, last = s2[s2.length - 1].top, d = Math.round((last - first) * 10) / 10;
+    return `<tr data-ex="${e}"><td>${e}</td><td>${last} كجم</td><td>${d > 0 ? '+' : ''}${d} كجم</td><td>${st.icon} ${st.text}</td></tr>`;
+  }).join('') || '<tr><td colspan="4">مفيش تمارين متسجلة في الفترة دي.</td></tr>';
+  $('lifts').querySelectorAll('tr[data-ex]').forEach(tr => tr.addEventListener('click', () => { state.exercise = tr.dataset.ex; render(); }));
+
+  draw('c-workouts', { type: 'bar',
+    data: { labels, datasets: [
+      { label: 'اتعمل', data: wk.map(([, rs]) => rs.reduce((t, r) => t + r.done, 0)), backgroundColor: css('--accent'), borderRadius: 4 },
+      { label: 'المطلوب', data: wk.map(([, rs]) => Math.round(rs.reduce((t, r) => t + r.target, 0) / rs.length)), backgroundColor: css('--plan'), borderRadius: 4 } ] },
+    options: { scales: { x: axis(), y: axis({ beginAtZero: true, ticks: { precision: 0, color: css('--muted') } }) } } });
+}
+
+function render() {
+  const rows = filtered();
+  const has = rows.length > 0;
+  $('empty').hidden = has;
+  $('view-all').hidden = !has || state.view !== 'all';
+  $('view-one').hidden = !has || state.view !== 'one';
+  $('client-wrap').hidden = state.view !== 'one';
+  if (has) state.view === 'all' ? renderAll(rows) : renderOne(rows);
+  const last = data.reduce((m, r) => r.date > m ? r.date : m, '');
+  $('foot').textContent = data.length
+    ? `البيانات من تاب Daily في الشيت، وبتتحدث كل يوم الساعة 11 بالليل. آخر يوم موجود: ${last}.`
+    : 'مفيش بيانات لسه في تاب Daily.';
+}
+function setView(v) {
+  state.view = v;
+  $('tab-all').setAttribute('aria-selected', v === 'all');
+  $('tab-one').setAttribute('aria-selected', v === 'one');
+  render();
+}
+$('tab-all').onclick = () => setView('all');
+$('tab-one').onclick = () => setView('one');
+$('f-source').onchange = e => { state.source = e.target.value; render(); };
+$('f-period').onchange = e => { state.period = e.target.value; render(); };
+$('f-client').onchange = e => { state.client = e.target.value; render(); };
+$('f-exercise').onchange = e => { state.exercise = e.target.value; render(); };
+render();
+</script>
+</body>
+</html>

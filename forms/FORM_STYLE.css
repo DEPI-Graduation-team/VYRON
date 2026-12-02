@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');
+:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-body:14px;--font-size-label:14px;--font-size-input:16px;--font-size-header:22px;--font-size-paragraph:14px;--font-size-html-h3:20px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--color-label:#C9CFCB;--color-input-border:#2F3532;--color-input-text:#F2F2F2;--color-input-bg:#1C201E;--color-focus-border:#4ADE80;--color-submit-btn-bg:#4ADE80;--color-submit-btn-text:#0B1A10;--color-error:#F87171;--color-required:#4ADE80;--color-html-text:#C9CFCB;--color-html-link:#4ADE80;--border-radius-card:16px;--border-radius-input:10px;--padding-card:20px;--submit-btn-height:52px;--container-width:min(448px,calc(100vw - 24px))}
+body{direction:rtl;color-scheme:dark;background:var(--color-background)}
+.card{position:relative;padding-top:52px}
+.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}
+.form-header,.form-group,label,p,h1,h3,h4{text-align:right}
+.form-header h1{font-weight:600}
+form label{text-align:right;font-weight:500}
+.inputs-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.inputs-wrapper>*{grid-column:1/-1;min-width:0}
+.inputs-wrapper>.form-group:has(>input[type=number]){grid-column:auto}
+.form-group.html h3{color:#F2F2F2;font-size:20px;font-weight:600;margin-bottom:2px}
+.form-group.html h4{color:#9AA19D;font-size:13px;font-weight:500;border-top:1px solid #262B28;padding-top:10px;margin-top:4px}
+.form-group.html p{color:#9AA19D;line-height:1.7}
+.form-group.html a{color:#4ADE80;text-decoration:none}
+.form-group.html>div:first-child{display:flex;gap:4px;height:6px;margin:0 0 14px}
+.form-group.html>div:first-child>b,.form-group.html>div:first-child>i{flex:1;border-radius:3px;background:#2A2E2C}
+.form-group.html>div:first-child>b{background:#4ADE80}
+.multiselect{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.multiselect-option{flex:1 1 0;min-width:30%;position:relative;margin:0}
+.multiselect-option input{position:absolute;opacity:0;pointer-events:none}
+form .multiselect-option label{display:block;text-align:center;padding:12px 14px;border:1px solid #2F3532;border-radius:10px;background:#1C201E;color:#F2F2F2;cursor:pointer;font-weight:500}
+form .multiselect-option input:checked+label{background:#13321F;border-color:#4ADE80;color:#4ADE80}
+form textarea.form-input{min-height:80px}
+#submit-btn{border-radius:12px;font-weight:600;font-size:16px;font-family:var(--font-family)}
+.n8n-link{display:none}
+form p.error-hidden:not(.error-show){display:none}
+form .form-group{margin-bottom:0}
+form .multiselect-option input:checked+label{pointer-events:none}
+form p.error-show{font-size:0}
+form p.error-show::after{content:'الخانة دي مطلوبة';font-size:12px}
+form input[type=file]::file-selector-button{background:#13321F;color:#4ADE80;border:1px solid #4ADE80;border-radius:8px;padding:8px 12px;margin-inline-end:8px;font-family:var(--font-family);cursor:pointer}
+@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}

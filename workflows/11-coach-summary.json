@@ -1,0 +1,1024 @@
+{
+  "name": "Coach summary",
+  "nodes": [
+    {
+      "id": "e644b8c0-9225-4790-b156-7a66c092cd5a",
+      "name": "Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        496
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "coach_phone"
+            },
+            {
+              "name": "text"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "f9829955-50b1-494b-9515-6df5156f0e2d",
+      "name": "Parse",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        496
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p-ph",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ (() => { const d = String($json.text || '').replace(/[٠-٩]/g, x => '٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\\D/g, ''); if (d.length === 11 && d.startsWith('0')) return '2' + d; if (d.length === 10 && d.startsWith('1')) return '20' + d; return d; })() }}"
+            },
+            {
+              "id": "p-ok",
+              "name": "is_number",
+              "type": "boolean",
+              "value": "={{ /^20\\d{10}$/.test((() => { const d = String($json.text || '').replace(/[٠-٩]/g, x => '٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/\\D/g, ''); if (d.length === 11 && d.startsWith('0')) return '2' + d; if (d.length === 10 && d.startsWith('1')) return '20' + d; return d; })()) }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "83c13621-0f0a-40f9-9d4f-e05368499fe9",
+      "name": "Is number?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        496
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "n1",
+              "leftValue": "={{ $json.is_number }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "a1f7a224-1d91-42db-92e4-b9d020179cab",
+      "name": "Get client",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        400
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Clients"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Parse').first().json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "63ddee0e-09ae-4aed-abd2-658fe4e76a55",
+      "name": "Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        896,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "f1",
+              "leftValue": "={{ String($json.phone || '') === $('Parse').first().json.phone }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "be90fb0f-284f-4a12-a779-f133ac5d0ded",
+      "name": "Get meal plan",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        304
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "MealPlan"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "6c9cf988-a95c-4e1a-862f-67cbe7105f56",
+      "name": "Plan list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        304
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "plan",
+        "options": {}
+      }
+    },
+    {
+      "id": "60300775-acb7-4c5d-8f2e-04872edbcead",
+      "name": "Get foods",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1568,
+        304
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Foods"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "00f98189-0891-43c1-8b91-24a93d0a42f5",
+      "name": "Foods list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1792,
+        304
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "foods",
+        "options": {}
+      }
+    },
+    {
+      "id": "8ece67cc-bed9-42c9-bc10-155e8662a2e0",
+      "name": "Get food log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2016,
+        304
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "FoodLog"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "940c64ae-a68a-4d30-99ab-bf20a21029e7",
+      "name": "Food list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2240,
+        304
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "food",
+        "options": {}
+      }
+    },
+    {
+      "id": "5e3e4c50-e26e-4386-9814-7f4a1d0d1661",
+      "name": "Get workout plan",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2464,
+        304
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "WorkoutPlan"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "30088e7d-834f-4ba0-8fb5-b766d0375840",
+      "name": "Workout plan list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2688,
+        304
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "wplan",
+        "options": {}
+      }
+    },
+    {
+      "id": "6d523fd1-fcf0-45e9-b19c-5ac99699750e",
+      "name": "Get workouts",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        544
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "WorkoutLog"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "5d38d51b-1228-4e39-83ac-c6d9a78932f4",
+      "name": "Workout list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1584,
+        544
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "wlog",
+        "options": {}
+      }
+    },
+    {
+      "id": "518a2733-f733-4b13-b8bf-f6ae3337077d",
+      "name": "Get measurements",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1808,
+        544
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Measurements"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "bc0130fd-f6b3-433b-a502-c42276f0e892",
+      "name": "Measure list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2032,
+        544
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "mlog",
+        "options": {}
+      }
+    },
+    {
+      "id": "edc46869-d78c-4f2a-961d-e8fb644d0f2c",
+      "name": "Get notes",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2256,
+        544
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Notes"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "872098ce-3e8d-4508-b7e2-2bb4a51ab778",
+      "name": "Notes list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2480,
+        544
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "notes",
+        "options": {}
+      }
+    },
+    {
+      "id": "831c5f08-8cfa-4e22-8071-93967346adb4",
+      "name": "Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2704,
+        544
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s-txt",
+              "name": "summary",
+              "type": "string",
+              "value": "={{ (() => { const ph = $('Parse').first().json.phone; const c = $('Get client').first().json; const today = $now.toFormat('yyyy-MM-dd'); const wsDt = $now.minus(($now.weekday + 1) % 7, 'days'); const ws = wsDt.toFormat('yyyy-MM-dd'); const elapsed = ($now.weekday + 1) % 7 + 1; const dn = ['الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت', 'الحد']; const inWeek = r => String(r.phone) === ph && String(r.date || '') >= ws && String(r.date || '') <= today; const food = $('Food list').first().json.food.filter(inWeek); const fdays = [...new Set(food.map(r => String(r.date)))]; const kcal = food.reduce((s, r) => s + (Number(r.kcal) || 0), 0); const prot = food.reduce((s, r) => s + (Number(r.protein_g) || 0), 0); const planK = Math.round(Number(c.plan_kcal_auto) || Number(c.daily_calories) || 0); const planP = Math.round($('Plan list').first().json.plan.filter(p => String(p.phone) === ph).reduce((s, p) => { const f = $('Foods list').first().json.foods.find(x => x.food === p.food); return s + (f ? Number(f.protein_g) * Number(p.qty) : 0); }, 0)); const notes = $('Notes list').first().json.notes.filter(inWeek); const sur = notes.filter(n => n.type === 'surplus').length; const def = notes.filter(n => n.type === 'deficit').length; const other = notes.filter(n => n.type !== 'surplus' && n.type !== 'deficit' && n.note).slice(-3).map(n => '«' + n.note + '»'); const wl = $('Workout list').first().json.wlog.filter(inWeek); const wdays = [...new Set(wl.map(r => String(r.date)))]; const wnames = [...new Set(wl.map(r => r.workout).filter(w => w))]; const plan = $('Workout plan list').first().json.wplan.filter(p => String(p.phone) === ph); const low = {}; wl.forEach(r => { const p = plan.find(x => x.exercise === r.exercise && x.workout === r.workout) || plan.find(x => x.exercise === r.exercise); const min = p ? Number(p.reps_min) || 0 : 0; const reps = Number(r.reps) || 0; if (reps === 0 || reps < min) low[r.exercise] = (low[r.exercise] || 0) + 1; }); const lowTxt = Object.entries(low).map(([e, n]) => e + ' (' + n + ')'); const ms = $('Measure list').first().json.mlog.filter(r => String(r.phone) === ph && Number(r.weight_kg) > 0 && String(r.date || '') <= today); const last = ms.slice(-1)[0]; const before = ms.filter(r => String(r.date) < ws).slice(-1)[0] || ms.filter(r => String(r.date) >= ws)[0]; const photos = $('Measure list').first().json.mlog.filter(r => String(r.phone) === ph && String(r.photo_link || '').includes('/d/')); const sg = n => (n > 0 ? '+' : '') + n; const L = []; L.push('📊 ' + String(c.name || ph).split(' ')[0] + ': الأسبوع ده (من ' + dn[wsDt.weekday - 1] + ' ' + wsDt.toFormat('d/M') + ' لحد ' + dn[$now.weekday - 1] + ' ' + $now.toFormat('d/M') + ')'); L.push(''); L.push(fdays.length ? '🍽️ الأكل: سجل ' + fdays.length + ' من ' + elapsed + ' أيام، متوسطه ' + Math.round(kcal / fdays.length) + ' من ' + planK + ' سعر، والبروتين ' + Math.round(prot / fdays.length) + ' من ' + planP + ' جم' : '🍽️ الأكل: مسجلش أي أكل الأسبوع ده'); if (sur || def) L.push('   أيام زيادة: ' + sur + '، أيام نقص: ' + def); L.push('💪 التمرين: ' + wdays.length + ' من ' + (Number(c.days_per_week) || 0) + (wnames.length ? ': ' + wnames.join('، ') : '')); if (lowTxt.length) L.push('   عدات أقل من المطلوب: ' + lowTxt.join('، ')); if (!last) L.push('⚖️ الوزن: مفيش وزن متسجل'); else if (before && before !== last) L.push('⚖️ الوزن: من ' + before.weight_kg + ' لـ ' + last.weight_kg + ' كجم (' + sg(Math.round((Number(last.weight_kg) - Number(before.weight_kg)) * 10) / 10) + ')'); else L.push('⚖️ الوزن: ' + last.weight_kg + ' كجم'); if (other.length) L.push('📝 ملاحظات: ' + other.join('، ')); L.push(photos.length ? '📸 آخر ' + Math.min(3, photos.length) + ' صور جاية في الرسايل اللي بعدها' : '📸 مفيش صور لسه'); return L.join('\\n'); })() }}"
+            },
+            {
+              "id": "s-ph",
+              "name": "photos",
+              "type": "array",
+              "value": "={{ $('Measure list').first().json.mlog.filter(r => String(r.phone) === $('Parse').first().json.phone && String(r.photo_link || '').includes('/d/')).sort((a, b) => Number(a.photo_no) - Number(b.photo_no)).slice(-3).map(r => ({ id: String(r.photo_link).split('/d/')[1].split('/')[0], caption: '#' + r.photo_no + ' · ' + r.date + ' · ' + r.weight_kg + ' كجم' })) }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "94fcc0f7-9887-4f20-90f6-a6a33dca592d",
+      "name": "Send summary",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        800
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "YOUR_INSTANCE",
+        "remoteJid": "={{ $('Start').first().json.coach_phone }}",
+        "messageText": "={{ $json.summary }}",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      }
+    },
+    {
+      "id": "66937782-4911-4367-bdea-0d3d11821f1e",
+      "name": "Photos",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1568,
+        800
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ph-list",
+              "name": "photos",
+              "type": "array",
+              "value": "={{ $('Summary').first().json.photos }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7abba9a1-57eb-4e36-af51-1df71b880ea0",
+      "name": "Split photos",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1792,
+        800
+      ],
+      "parameters": {
+        "fieldToSplitOut": "photos",
+        "options": {}
+      }
+    },
+    {
+      "id": "95154088-1355-4c8e-b60c-5f820ae68ad2",
+      "name": "Get photo",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2016,
+        800
+      ],
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        }
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "x8UBOUFQeq6TexHW",
+          "name": "Reminder Depi"
+        }
+      }
+    },
+    {
+      "id": "fd8242de-5d54-438a-94f8-c735af2f5ae8",
+      "name": "Make lighter",
+      "type": "n8n-nodes-base.editImage",
+      "typeVersion": 1,
+      "position": [
+        2240,
+        800
+      ],
+      "parameters": {
+        "operation": "resize",
+        "width": 1280,
+        "height": 1280,
+        "resizeOption": "onlyIfLarger",
+        "options": {
+          "format": "jpeg",
+          "quality": 85
+        }
+      }
+    },
+    {
+      "id": "60f79286-6555-43d9-8943-44b5bc135f3b",
+      "name": "Photo to text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        2464,
+        800
+      ],
+      "parameters": {
+        "operation": "binaryToPropery",
+        "destinationKey": "b64",
+        "options": {}
+      }
+    },
+    {
+      "id": "a5e3de3c-373c-4f4f-bb90-560ff50b024a",
+      "name": "Send photo",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        2688,
+        800
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "operation": "send-image",
+        "instanceName": "YOUR_INSTANCE",
+        "remoteJid": "={{ $('Start').first().json.coach_phone }}",
+        "media": "={{ $json.b64 }}",
+        "caption": "={{ $('Split photos').item.json.caption }}",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "e0d65e5e-7c5e-4681-92e6-2c94d73a040b",
+      "name": "Send not found",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        496
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "YOUR_INSTANCE",
+        "remoteJid": "={{ $('Start').first().json.coach_phone }}",
+        "messageText": "={{ 'الرقم ' + $('Parse').first().json.phone + ' مش في قائمة العملاء.' }}",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      }
+    },
+    {
+      "id": "fea1a5b2-84f2-4dea-b213-8280c5c0142a",
+      "name": "Send help",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        672,
+        592
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "YOUR_INSTANCE",
+        "remoteJid": "={{ $('Start').first().json.coach_phone }}",
+        "messageText": "ابعت رقم العميل (مثلاً 01012345678) عشان توصلك متابعة أسبوعه وآخر صوره 📊",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Parse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse": {
+      "main": [
+        [
+          {
+            "node": "Is number?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is number?": {
+      "main": [
+        [
+          {
+            "node": "Get client",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send help",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get client": {
+      "main": [
+        [
+          {
+            "node": "Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Found?": {
+      "main": [
+        [
+          {
+            "node": "Get meal plan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send not found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get meal plan": {
+      "main": [
+        [
+          {
+            "node": "Plan list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan list": {
+      "main": [
+        [
+          {
+            "node": "Get foods",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get foods": {
+      "main": [
+        [
+          {
+            "node": "Foods list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Foods list": {
+      "main": [
+        [
+          {
+            "node": "Get food log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get food log": {
+      "main": [
+        [
+          {
+            "node": "Food list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Food list": {
+      "main": [
+        [
+          {
+            "node": "Get workout plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get workout plan": {
+      "main": [
+        [
+          {
+            "node": "Workout plan list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workout plan list": {
+      "main": [
+        [
+          {
+            "node": "Get workouts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get workouts": {
+      "main": [
+        [
+          {
+            "node": "Workout list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workout list": {
+      "main": [
+        [
+          {
+            "node": "Get measurements",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get measurements": {
+      "main": [
+        [
+          {
+            "node": "Measure list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Measure list": {
+      "main": [
+        [
+          {
+            "node": "Get notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get notes": {
+      "main": [
+        [
+          {
+            "node": "Notes list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notes list": {
+      "main": [
+        [
+          {
+            "node": "Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summary": {
+      "main": [
+        [
+          {
+            "node": "Send summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send summary": {
+      "main": [
+        [
+          {
+            "node": "Photos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photos": {
+      "main": [
+        [
+          {
+            "node": "Split photos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split photos": {
+      "main": [
+        [
+          {
+            "node": "Get photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get photo": {
+      "main": [
+        [
+          {
+            "node": "Make lighter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make lighter": {
+      "main": [
+        [
+          {
+            "node": "Photo to text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo to text": {
+      "main": [
+        [
+          {
+            "node": "Send photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

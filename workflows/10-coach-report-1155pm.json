@@ -1,0 +1,1236 @@
+{
+  "name": "Coach report 11:55PM",
+  "nodes": [
+    {
+      "id": "61d1b499-a60c-4a1b-8a9b-365ae5c1947f",
+      "name": "Every day 11:55 PM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        224
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 23,
+              "triggerAtMinute": 55
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "f2e585e3-9ee5-4b7e-a1e1-aa677eb99dbd",
+      "name": "Coach",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        320
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "co-phone",
+              "name": "coach_phone",
+              "value": "201000000002",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ef1ad8b3-a309-4961-b169-cac0e4f1324d",
+      "name": "Get meal plan",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        320
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "MealPlan"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "6b1c24c7-5e62-48f3-ab92-78ca038e76a7",
+      "name": "Plan list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        672,
+        320
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "plan",
+        "options": {}
+      }
+    },
+    {
+      "id": "d3af3eb8-a21e-4019-a86e-c5f09f72b3d8",
+      "name": "Get foods",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        320
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Foods"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "1f65a55c-24a8-4b06-af4f-8a3f51b47507",
+      "name": "Foods list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        320
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "foods",
+        "options": {}
+      }
+    },
+    {
+      "id": "f9b493b6-7c38-4ce1-9c25-89bada4a195e",
+      "name": "Get food today",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        320
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "FoodLog"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "date",
+              "lookupValue": "={{ $now.toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "f39380c4-f796-40e8-a8d5-1cfe178afeb5",
+      "name": "Food list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        320
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "food",
+        "options": {}
+      }
+    },
+    {
+      "id": "4957480d-737e-4c37-b165-fb627d9bdede",
+      "name": "Get workout plan",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1792,
+        320
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "WorkoutPlan"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "a1b7809f-1a59-4605-aa78-654eabbaeb55",
+      "name": "Workout plan list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2016,
+        320
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "wplan",
+        "options": {}
+      }
+    },
+    {
+      "id": "7d49bb3c-d730-49ae-a99e-0744418d3bb3",
+      "name": "Get workouts",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2240,
+        320
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "WorkoutLog"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "c60ceb48-5efe-4ff5-b020-38b12b1b8003",
+      "name": "Workout list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2464,
+        320
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "wlog",
+        "options": {}
+      }
+    },
+    {
+      "id": "e2c4a7be-cba3-4db1-a845-451daab5f2ff",
+      "name": "Get measurements",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2688,
+        320
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Measurements"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "3470d281-a759-4f15-a9c0-aa68019d3fcb",
+      "name": "Measure list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2912,
+        320
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "mlog",
+        "options": {}
+      }
+    },
+    {
+      "id": "172e9935-52ae-401d-9fbc-fadebd482f86",
+      "name": "Get clients",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3584,
+        320
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Clients"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "4a4306c9-e685-401b-b5b1-e3893f3e162e",
+      "name": "Client numbers",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3808,
+        320
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "n-phone",
+              "name": "phone",
+              "value": "={{ String($json.phone) }}",
+              "type": "string"
+            },
+            {
+              "id": "n-name",
+              "name": "name",
+              "value": "={{ String($json.name || '').trim().split(/\\s+/).slice(0, 2).join(' ') }}",
+              "type": "string"
+            },
+            {
+              "id": "n-pk",
+              "name": "plan_kcal",
+              "value": "={{ Math.round(Number($json.plan_kcal_auto) || Number($json.daily_calories) || 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "n-pp",
+              "name": "plan_protein",
+              "value": "={{ Math.round($('Plan list').first().json.plan.filter(p => String(p.phone) === String($json.phone)).reduce((s, p) => { const f = $('Foods list').first().json.foods.find(x => x.food === p.food); return s + (f ? Number(f.protein_g) * Number(p.qty) : 0); }, 0)) }}",
+              "type": "number"
+            },
+            {
+              "id": "n-ek",
+              "name": "eaten_kcal",
+              "value": "={{ Math.round($('Food list').first().json.food.filter(r => String(r.phone) === String($json.phone) && String(r.date) === $now.toFormat('yyyy-MM-dd')).reduce((s, r) => s + (Number(r.kcal) || 0), 0)) }}",
+              "type": "number"
+            },
+            {
+              "id": "n-ep",
+              "name": "eaten_protein",
+              "value": "={{ Math.round($('Food list').first().json.food.filter(r => String(r.phone) === String($json.phone) && String(r.date) === $now.toFormat('yyyy-MM-dd')).reduce((s, r) => s + (Number(r.protein_g) || 0), 0)) }}",
+              "type": "number"
+            },
+            {
+              "id": "n-lf",
+              "name": "logged_food",
+              "value": "={{ $('Food list').first().json.food.filter(r => String(r.phone) === String($json.phone) && String(r.date) === $now.toFormat('yyyy-MM-dd')).length > 0 }}",
+              "type": "boolean"
+            },
+            {
+              "id": "n-mm",
+              "name": "missing_meals",
+              "type": "array",
+              "value": "={{ (() => { const food = $('Food list').first().json.food.filter(r => String(r.phone) === String($json.phone) && String(r.date) === $now.toFormat('yyyy-MM-dd')); const meals = []; $('Plan list').first().json.plan.filter(p => String(p.phone) === String($json.phone) && String(p.meal_no || '') !== '').forEach(p => { if (!meals.some(m => String(m.no) === String(p.meal_no))) meals.push({ no: p.meal_no, name: p.meal_name }); }); return meals.filter(m => !food.some(r => String(r.meal_no) === String(m.no))).map(m => m.name); })() }}"
+            },
+            {
+              "id": "n-wt",
+              "name": "workout_today",
+              "value": "={{ [...new Set($('Workout list').first().json.wlog.filter(r => String(r.phone) === String($json.phone) && String(r.date) === $now.toFormat('yyyy-MM-dd')).map(r => r.workout).filter(w => w))].join(' + ') || ($('Workout list').first().json.wlog.filter(r => String(r.phone) === String($json.phone) && String(r.date) === $now.toFormat('yyyy-MM-dd')).length ? 'تمرين' : '') }}",
+              "type": "string"
+            },
+            {
+              "id": "n-wd",
+              "name": "week_done",
+              "value": "={{ [...new Set($('Workout list').first().json.wlog.filter(r => String(r.phone) === String($json.phone) && String(r.date || '') >= $now.minus(($now.weekday + 1) % 7, 'days').toFormat('yyyy-MM-dd')).map(r => String(r.date)))].length }}",
+              "type": "number"
+            },
+            {
+              "id": "n-dpw",
+              "name": "days_per_week",
+              "value": "={{ Number($json.days_per_week) || 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "n-low",
+              "name": "low_sets",
+              "type": "array",
+              "value": "={{ (() => { const plan = $('Workout plan list').first().json.wplan.filter(p => String(p.phone) === String($json.phone)); const out = {}; $('Workout list').first().json.wlog.filter(r => String(r.phone) === String($json.phone) && String(r.date) === $now.toFormat('yyyy-MM-dd')).forEach(r => { const p = plan.find(x => x.exercise === r.exercise && x.workout === r.workout) || plan.find(x => x.exercise === r.exercise); const min = p ? Number(p.reps_min) || 0 : 0; const reps = Number(r.reps) || 0; if (reps === 0 || reps < min) out[r.exercise] = (out[r.exercise] || 0) + 1; }); return Object.entries(out).map(([e, n]) => e + ' (' + n + ')'); })() }}"
+            },
+            {
+              "id": "n-wtd",
+              "name": "weight_today",
+              "value": "={{ String(($('Measure list').first().json.mlog.filter(r => String(r.phone) === String($json.phone) && Number(r.weight_kg) > 0).filter(r => String(r.date) === $now.toFormat('yyyy-MM-dd')).slice(-1)[0] || {}).weight_kg || '') }}",
+              "type": "string"
+            },
+            {
+              "id": "n-wpr",
+              "name": "weight_prev",
+              "value": "={{ String(($('Measure list').first().json.mlog.filter(r => String(r.phone) === String($json.phone) && Number(r.weight_kg) > 0).filter(r => String(r.date) < $now.toFormat('yyyy-MM-dd')).slice(-1)[0] || {}).weight_kg || '') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "cefbdfb4-a7d2-431e-8b92-4aadf09d8539",
+      "name": "Client block",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4032,
+        320
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b-att",
+              "name": "attention",
+              "value": "={{ (!$json.logged_food && !$json.workout_today && !$json.weight_today) || ($json.logged_food && $json.missing_meals.length > 0) || $json.low_sets.length > 0 || ($json.logged_food && $json.plan_kcal > 0 && Math.abs($json.eaten_kcal - $json.plan_kcal) > $json.plan_kcal * 0.1) || $('Notes list').first().json.notes.some(n => String(n.phone) === String($json.phone) && String(n.level) === 'red') }}",
+              "type": "boolean"
+            },
+            {
+              "id": "b-nt",
+              "name": "note_type",
+              "value": "={{ $json.logged_food && $json.plan_kcal > 0 ? ($json.eaten_kcal - $json.plan_kcal > $json.plan_kcal * 0.1 ? 'surplus' : ($json.eaten_kcal - $json.plan_kcal < -$json.plan_kcal * 0.1 ? 'deficit' : '')) : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "b-nx",
+              "name": "note_text",
+              "value": "={{ 'اليوم كله: ' + $json.eaten_kcal + ' من ' + $json.plan_kcal + ' سعر (' + ($json.eaten_kcal - $json.plan_kcal > 0 ? '+' : '') + ($json.eaten_kcal - $json.plan_kcal) + ')، بروتين ' + $json.eaten_protein + ' من ' + $json.plan_protein + ' جم' }}",
+              "type": "string"
+            },
+            {
+              "id": "b-blk",
+              "name": "block",
+              "type": "string",
+              "value": "={{ (() => { const j = $json; const sg = n => (n > 0 ? '+' : '') + n; const notes = $('Notes list').first().json.notes.filter(n => String(n.phone) === String(j.phone) && n.note && !['surplus','deficit','less','more','swap'].includes(String(n.type))); const noteLines = notes.map(n => (String(n.level) === 'red' ? '🚨 ' : '📝 ') + n.note); const silent = !j.logged_food && !j.workout_today && !j.weight_today; const att = (!$json.logged_food && !$json.workout_today && !$json.weight_today) || ($json.logged_food && $json.missing_meals.length > 0) || $json.low_sets.length > 0 || ($json.logged_food && $json.plan_kcal > 0 && Math.abs($json.eaten_kcal - $json.plan_kcal) > $json.plan_kcal * 0.1) || notes.some(n => String(n.level) === 'red'); const L = []; const wk = j.week_done + ' من ' + j.days_per_week + ' الأسبوع ده'; if (silent) { L.push('🔕 ' + j.name + ': مسجلش أي حاجة النهارده'); L.push('💪 ' + wk); return L.concat(noteLines).join('\\n'); } L.push((att ? '⚠️ ' : '✅ ') + j.name); if (j.logged_food) { L.push('🍽️ ' + j.eaten_kcal + ' من ' + j.plan_kcal + ' سعر (' + sg(j.eaten_kcal - j.plan_kcal) + ')، بروتين ' + j.eaten_protein + ' من ' + j.plan_protein + ' جم'); if (j.missing_meals.length) L.push('   ناقص: ' + j.missing_meals.join('، ')); } else { L.push('🍽️ مسجلش أكل'); } L.push(j.workout_today ? '💪 ' + j.workout_today + ' (' + wk + ')' : '💪 متمرنش (' + wk + ')'); if (j.low_sets.length) L.push('   عدات أقل من المطلوب: ' + j.low_sets.join('، ')); if (j.weight_today) L.push('⚖️ ' + j.weight_today + ' كجم' + (j.weight_prev ? ' (' + sg(Math.round((Number(j.weight_today) - Number(j.weight_prev)) * 10) / 10) + ')' : '')); return L.concat(noteLines).join('\\n'); })() }}"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "9da34618-ec08-4280-a4b6-a4be245f17a8",
+      "name": "Needs note?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        4256,
+        128
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "nn",
+              "leftValue": "={{ $json.note_type }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ac00fb81-95cb-464e-a7ab-8ab46623e2c6",
+      "name": "Write day note",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4480,
+        128
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Notes"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "phone": "={{ $json.phone }}",
+            "type": "={{ $json.note_type }}",
+            "note": "={{ $json.note_text }}",
+            "level": "info"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "level",
+              "displayName": "level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "78551cb2-5112-4bc6-a966-704f54208ff4",
+      "name": "All clients",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        4256,
+        320
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "days",
+        "options": {}
+      }
+    },
+    {
+      "id": "9dc7f29d-d7d0-4340-829e-0a84aef4e6e6",
+      "name": "Report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4480,
+        320
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r-txt",
+              "name": "report",
+              "type": "string",
+              "value": "={{ (() => { const days = $json.days; const names = ['الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت', 'الحد']; const att = days.filter(d => d.attention); const ok = days.filter(d => !d.attention); return '📋 تقرير النهارده (' + names[$now.weekday - 1] + ' ' + $now.toFormat('d/M') + ')\\n' + att.length + ' من ' + days.length + ' محتاجين متابعة\\n\\n' + att.concat(ok).map(d => d.block).join('\\n\\n'); })() }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4bb3b5c3-1b67-4cae-8592-0bb2bdd3a2f8",
+      "name": "Send to coach",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        4704,
+        320
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "YOUR_INSTANCE",
+        "remoteJid": "={{ $('Coach').first().json.coach_phone }}",
+        "messageText": "={{ $json.report }}",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      }
+    },
+    {
+      "id": "27b8c240-3b3a-4bb4-a44e-b0ed383adc14",
+      "name": "Test run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        416
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "94b1210a-ade9-4aa7-9ae4-a332304a3f86",
+      "name": "Write daily row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4256,
+        512
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Daily"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "key": "={{ $now.toFormat('yyyy-MM-dd') + '|' + $json.phone }}",
+            "date": "={{ $now.toFormat('yyyy-MM-dd') }}",
+            "phone": "={{ \"'\" + $json.phone }}",
+            "name": "={{ String($('Get clients').item.json.name || $json.name).trim() }}",
+            "source": "REAL",
+            "plan_kcal": "={{ $json.plan_kcal }}",
+            "eaten_kcal": "={{ $json.eaten_kcal }}",
+            "kcal_pct": "={{ $json.plan_kcal > 0 ? Math.round($json.eaten_kcal / $json.plan_kcal * 100) : 0 }}",
+            "plan_protein": "={{ $json.plan_protein }}",
+            "eaten_protein": "={{ $json.eaten_protein }}",
+            "meals_planned": "={{ new Set($('Plan list').first().json.plan.filter(p => String(p.phone) === String($json.phone) && String(p.meal_no || '') !== '').map(p => String(p.meal_no))).size }}",
+            "meals_logged": "={{ Math.max(0, new Set($('Plan list').first().json.plan.filter(p => String(p.phone) === String($json.phone) && String(p.meal_no || '') !== '').map(p => String(p.meal_no))).size - $json.missing_meals.length) }}",
+            "workout_done": "={{ $json.workout_today ? 1 : 0 }}",
+            "week_target": "={{ $json.days_per_week }}",
+            "weight_kg": "={{ $json.weight_today }}",
+            "attention": "={{ $json.attention ? 1 : 0 }}"
+          },
+          "matchingColumns": [
+            "key"
+          ],
+          "schema": [
+            {
+              "id": "key",
+              "displayName": "key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "plan_kcal",
+              "displayName": "plan_kcal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "eaten_kcal",
+              "displayName": "eaten_kcal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "kcal_pct",
+              "displayName": "kcal_pct",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "plan_protein",
+              "displayName": "plan_protein",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "eaten_protein",
+              "displayName": "eaten_protein",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "meals_planned",
+              "displayName": "meals_planned",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "meals_logged",
+              "displayName": "meals_logged",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workout_done",
+              "displayName": "workout_done",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "week_target",
+              "displayName": "week_target",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "weight_kg",
+              "displayName": "weight_kg",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "attention",
+              "displayName": "attention",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "6fec0de3-aefd-4df1-8668-99f41953ec5a",
+      "name": "Get notes today",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3136,
+        320
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Notes"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "date",
+              "lookupValue": "={{ $now.toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "e575c999-6063-41f7-9df3-7cd6639f89b2",
+      "name": "Notes list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        3360,
+        320
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "notes",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Coach": {
+      "main": [
+        [
+          {
+            "node": "Get meal plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get meal plan": {
+      "main": [
+        [
+          {
+            "node": "Plan list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan list": {
+      "main": [
+        [
+          {
+            "node": "Get foods",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get foods": {
+      "main": [
+        [
+          {
+            "node": "Foods list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Foods list": {
+      "main": [
+        [
+          {
+            "node": "Get food today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get food today": {
+      "main": [
+        [
+          {
+            "node": "Food list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Food list": {
+      "main": [
+        [
+          {
+            "node": "Get workout plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get workout plan": {
+      "main": [
+        [
+          {
+            "node": "Workout plan list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workout plan list": {
+      "main": [
+        [
+          {
+            "node": "Get workouts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get workouts": {
+      "main": [
+        [
+          {
+            "node": "Workout list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workout list": {
+      "main": [
+        [
+          {
+            "node": "Get measurements",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get measurements": {
+      "main": [
+        [
+          {
+            "node": "Measure list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get clients": {
+      "main": [
+        [
+          {
+            "node": "Client numbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client numbers": {
+      "main": [
+        [
+          {
+            "node": "Client block",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client block": {
+      "main": [
+        [
+          {
+            "node": "Needs note?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "All clients",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Write daily row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs note?": {
+      "main": [
+        [
+          {
+            "node": "Write day note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All clients": {
+      "main": [
+        [
+          {
+            "node": "Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report": {
+      "main": [
+        [
+          {
+            "node": "Send to coach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test run": {
+      "main": [
+        [
+          {
+            "node": "Coach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day 11:55 PM": {
+      "main": [
+        [
+          {
+            "node": "Coach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Measure list": {
+      "main": [
+        [
+          {
+            "node": "Get notes today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get notes today": {
+      "main": [
+        [
+          {
+            "node": "Notes list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notes list": {
+      "main": [
+        [
+          {
+            "node": "Get clients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

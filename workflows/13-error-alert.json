@@ -1,0 +1,97 @@
+{
+  "name": "VYRON Error Alert",
+  "nodes": [
+    {
+      "id": "3d384451-efcc-4f52-9536-d51e4e01c177",
+      "name": "Any VYRON error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a6ac3ff6-5939-4a86-9b24-f091c54c48b2",
+      "name": "Alert text",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        200
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-to",
+              "name": "to",
+              "value": "201000000002",
+              "type": "string"
+            },
+            {
+              "id": "a-txt",
+              "name": "text",
+              "type": "string",
+              "value": "={{ '⚠️ VYRON: فيه workflow وقع\\n\\n' + '🔧 ' + ($json.workflow?.name || '?') + '\\n' + '📍 النود: ' + ($json.execution?.lastNodeExecuted || $json.trigger?.error?.node?.name || '?') + '\\n' + '❌ ' + String($json.execution?.error?.message || $json.trigger?.error?.message || 'خطأ غير معروف').slice(0, 300) + '\\n' + '🕒 ' + $now.toFormat('d/M HH:mm') + ($json.execution?.id ? '\\n' + '🆔 تشغيل رقم ' + $json.execution.id : '') }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "cf4c1842-6c51-4d7e-b2ca-5bd4b1876e27",
+      "name": "Send alert",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "YOUR_INSTANCE",
+        "remoteJid": "={{ $json.to }}",
+        "messageText": "={{ $json.text }}",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Any VYRON error": {
+      "main": [
+        [
+          {
+            "node": "Alert text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert text": {
+      "main": [
+        [
+          {
+            "node": "Send alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

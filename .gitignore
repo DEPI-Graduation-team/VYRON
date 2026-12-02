@@ -1,0 +1,17 @@
+# Real photos and private material (kept locally, never pushed)
+assets/private/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.claude/
+
+# Local secrets, if ever added
+.env
+*.local.json

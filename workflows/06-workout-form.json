@@ -1,0 +1,1355 @@
+{
+  "name": "Workout form",
+  "nodes": [
+    {
+      "id": "8766e092-7e6d-40b3-b73e-c3f680d3d7f3",
+      "name": "Form start",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        400
+      ],
+      "parameters": {
+        "formTitle": "تسجيل التمرين",
+        "formDescription": "دوس ابدأ واختار تمرين النهارده",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "hiddenField",
+              "fieldName": "phone"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "ابدأ",
+          "path": "vyron-workout",
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-body:14px;--font-size-label:14px;--font-size-input:16px;--font-size-header:22px;--font-size-paragraph:14px;--font-size-html-h3:20px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--color-label:#C9CFCB;--color-input-border:#2F3532;--color-input-text:#F2F2F2;--color-input-bg:#1C201E;--color-focus-border:#4ADE80;--color-submit-btn-bg:#4ADE80;--color-submit-btn-text:#0B1A10;--color-error:#F87171;--color-required:#4ADE80;--color-html-text:#C9CFCB;--color-html-link:#4ADE80;--border-radius-card:16px;--border-radius-input:10px;--padding-card:20px;--submit-btn-height:52px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;color-scheme:dark;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,.form-group,label,p,h1,h3,h4{text-align:right}\n.form-header h1{font-weight:600}\nform label{text-align:right;font-weight:500}\n.inputs-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}\n.inputs-wrapper>*{grid-column:1/-1;min-width:0}\n.inputs-wrapper>.form-group:has(>input[type=number]){grid-column:auto}\n.form-group.html h3{color:#F2F2F2;font-size:20px;font-weight:600;margin-bottom:2px}\n.form-group.html h4{color:#9AA19D;font-size:13px;font-weight:500;border-top:1px solid #262B28;padding-top:10px;margin-top:4px}\n.form-group.html p{color:#9AA19D;line-height:1.7}\n.form-group.html a{color:#4ADE80;text-decoration:none}\n.form-group.html>div:first-child{display:flex;gap:4px;height:6px;margin:0 0 14px}\n.form-group.html>div:first-child>b,.form-group.html>div:first-child>i{flex:1;border-radius:3px;background:#2A2E2C}\n.form-group.html>div:first-child>b{background:#4ADE80}\n.multiselect{display:flex;flex-wrap:wrap;gap:8px;width:100%}\n.multiselect-option{flex:1 1 0;min-width:30%;position:relative;margin:0}\n.multiselect-option input{position:absolute;opacity:0;pointer-events:none}\nform .multiselect-option label{display:block;text-align:center;padding:12px 14px;border:1px solid #2F3532;border-radius:10px;background:#1C201E;color:#F2F2F2;cursor:pointer;font-weight:500}\nform .multiselect-option input:checked+label{background:#13321F;border-color:#4ADE80;color:#4ADE80}\nform textarea.form-input{min-height:80px}\n#submit-btn{border-radius:12px;font-weight:600;font-size:16px;font-family:var(--font-family)}\n.n8n-link{display:none}\nform p.error-hidden:not(.error-show){display:none}\nform .form-group{margin-bottom:0}\nform .multiselect-option input:checked+label{pointer-events:none}\nform p.error-show{font-size:0}\nform p.error-show::after{content:'الخانة دي مطلوبة';font-size:12px}\nform input[type=file]::file-selector-button{background:#13321F;color:#4ADE80;border:1px solid #4ADE80;border-radius:8px;padding:8px 12px;margin-inline-end:8px;font-family:var(--font-family);cursor:pointer}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "0b003984-84e7-4ef8-9d23-b63ecdcf26a8"
+    },
+    {
+      "id": "c85114cb-d47b-4941-8f0e-3f5c32272995",
+      "name": "Get client",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        400
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Clients"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "3e323766-013f-4ee9-ab38-4454b489befe",
+      "name": "Known?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "k1",
+              "leftValue": "={{ String($('Form start').first().json.phone || '') !== '' && String($json.phone) === String($('Form start').first().json.phone) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "a1112ef1-228d-4dc2-8eb3-1a5d8b46a955",
+      "name": "Bad link",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        672,
+        496
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "اللينك ده مش شغال",
+        "completionMessage": "اطلب من البوت لينك جديد لتسجيل التمرين.",
+        "options": {
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-header:22px;--font-size-paragraph:14px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--border-radius-card:16px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,p,h1{text-align:right}\n.form-header h1{font-weight:600}\n.n8n-link{display:none}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "db5a765e-27a7-4a50-81e2-4a9052872052"
+    },
+    {
+      "id": "365bb48a-906f-4033-b99c-daae98edbfaf",
+      "name": "Get plan",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        304
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "WorkoutPlan"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Form start').first().json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "d70db20b-85f3-4ebb-8378-e0d729ad3557",
+      "name": "Plan list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        896,
+        304
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "plan",
+        "options": {}
+      }
+    },
+    {
+      "id": "8f04b0aa-aaa8-4360-ad59-2f0ff401628d",
+      "name": "Get log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        304
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "WorkoutLog"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Form start').first().json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "3547bd7c-065a-4292-aa4e-5a4c1867bac3",
+      "name": "Log list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        304
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "log",
+        "options": {}
+      }
+    },
+    {
+      "id": "9b42a17d-af6c-4272-8ae5-f12a42f1607c",
+      "name": "Workouts",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1568,
+        304
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "w-list",
+              "name": "workouts",
+              "value": "={{ [...new Set($('Plan list').first().json.plan.map(r => r.workout).filter(w => w))] }}",
+              "type": "array"
+            },
+            {
+              "id": "w-week",
+              "name": "week_start",
+              "value": "={{ $now.minus(($now.weekday + 1) % 7, 'days').toFormat('yyyy-MM-dd') }}",
+              "type": "string"
+            },
+            {
+              "id": "w-done",
+              "name": "done_week",
+              "value": "={{ [...new Set($json.log.filter(r => r.workout && String(r.date) >= $now.minus(($now.weekday + 1) % 7, 'days').toFormat('yyyy-MM-dd')).map(r => r.workout))] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "12571a50-4c8d-4220-86d0-6bc6ccd80397",
+      "name": "Has plan?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1792,
+        304
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "h1",
+              "leftValue": "={{ $json.workouts.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "8f9858c5-9893-47d9-998e-dba5a3ff131a",
+      "name": "No plan",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        2016,
+        400
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "لسه مفيش تمارين",
+        "completionMessage": "المدرب لسه مضافلكش خطة تمرين. كلمه وهو هيضيفها.",
+        "options": {
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-header:22px;--font-size-paragraph:14px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--border-radius-card:16px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,p,h1{text-align:right}\n.form-header h1{font-weight:600}\n.n8n-link{display:none}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "09959396-6ae4-4058-a759-87b7b5d89b5b"
+    },
+    {
+      "id": "8d2f841d-f8a9-4ae1-8a80-cb4cdc01a3f1",
+      "name": "Choose fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2016,
+        208
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c-f",
+              "name": "fields",
+              "value": "={{ [ { fieldType: 'html', html: '<p>اختار التمرين اللي هتسجله النهارده.</p><p>✅ = اتعمل الأسبوع ده</p>' }, { fieldLabel: 'التمرين', fieldName: 'workout', fieldType: 'radio', requiredField: true, fieldOptions: { values: $json.workouts.map(w => ({ option: $json.done_week.includes(w) ? w + ' ✅' : w })) } } ] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "df195bac-d8bd-486d-a07e-71e01dff66a2",
+      "name": "Choose",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        2240,
+        208
+      ],
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ $json.fields }}",
+        "options": {
+          "formTitle": "تسجيل التمرين",
+          "buttonLabel": "التالي",
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-body:14px;--font-size-label:14px;--font-size-input:16px;--font-size-header:22px;--font-size-paragraph:14px;--font-size-html-h3:20px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--color-label:#C9CFCB;--color-input-border:#2F3532;--color-input-text:#F2F2F2;--color-input-bg:#1C201E;--color-focus-border:#4ADE80;--color-submit-btn-bg:#4ADE80;--color-submit-btn-text:#0B1A10;--color-error:#F87171;--color-required:#4ADE80;--color-html-text:#C9CFCB;--color-html-link:#4ADE80;--border-radius-card:16px;--border-radius-input:10px;--padding-card:20px;--submit-btn-height:52px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;color-scheme:dark;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,.form-group,label,p,h1,h3,h4{text-align:right}\n.form-header h1{font-weight:600}\nform label{text-align:right;font-weight:500}\n.inputs-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}\n.inputs-wrapper>*{grid-column:1/-1;min-width:0}\n.inputs-wrapper>.form-group:has(>input[type=number]){grid-column:auto}\n.form-group.html h3{color:#F2F2F2;font-size:20px;font-weight:600;margin-bottom:2px}\n.form-group.html h4{color:#9AA19D;font-size:13px;font-weight:500;border-top:1px solid #262B28;padding-top:10px;margin-top:4px}\n.form-group.html p{color:#9AA19D;line-height:1.7}\n.form-group.html a{color:#4ADE80;text-decoration:none}\n.form-group.html>div:first-child{display:flex;gap:4px;height:6px;margin:0 0 14px}\n.form-group.html>div:first-child>b,.form-group.html>div:first-child>i{flex:1;border-radius:3px;background:#2A2E2C}\n.form-group.html>div:first-child>b{background:#4ADE80}\n.multiselect{display:flex;flex-wrap:wrap;gap:8px;width:100%}\n.multiselect-option{flex:1 1 0;min-width:30%;position:relative;margin:0}\n.multiselect-option input{position:absolute;opacity:0;pointer-events:none}\nform .multiselect-option label{display:block;text-align:center;padding:12px 14px;border:1px solid #2F3532;border-radius:10px;background:#1C201E;color:#F2F2F2;cursor:pointer;font-weight:500}\nform .multiselect-option input:checked+label{background:#13321F;border-color:#4ADE80;color:#4ADE80}\nform textarea.form-input{min-height:80px}\n#submit-btn{border-radius:12px;font-weight:600;font-size:16px;font-family:var(--font-family)}\n.n8n-link{display:none}\nform p.error-hidden:not(.error-show){display:none}\nform .form-group{margin-bottom:0}\nform .multiselect-option input:checked+label{pointer-events:none}\nform p.error-show{font-size:0}\nform p.error-show::after{content:'الخانة دي مطلوبة';font-size:12px}\nform input[type=file]::file-selector-button{background:#13321F;color:#4ADE80;border:1px solid #4ADE80;border-radius:8px;padding:8px 12px;margin-inline-end:8px;font-family:var(--font-family);cursor:pointer}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "27d099ca-3147-471e-8e7a-eaa830952469"
+    },
+    {
+      "id": "789b3d69-97e3-4b9a-a9f4-172a0465bf5e",
+      "name": "Picked",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2464,
+        208
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p-w",
+              "name": "workout",
+              "value": "={{ String($json.workout).replace(' ✅', '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "p-d",
+              "name": "done_today",
+              "value": "={{ $('Log list').first().json.log.some(r => String(r.date) === $now.toFormat('yyyy-MM-dd') && r.workout === String($json.workout).replace(' ✅', '').trim()) }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "224f18e4-811f-4861-a2e8-fb77ac973b08",
+      "name": "Done today?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2688,
+        208
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "dt",
+              "leftValue": "={{ $json.done_today }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "cdecb2c8-8223-4326-808c-cabca0ea8024",
+      "name": "Already logged",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        2912,
+        112
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "متسجل قبل كده ✅",
+        "completionMessage": "=انت سجلت تمرين {{ $json.workout }} النهارده قبل كده.",
+        "options": {
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-header:22px;--font-size-paragraph:14px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--border-radius-card:16px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,p,h1{text-align:right}\n.form-header h1{font-weight:600}\n.n8n-link{display:none}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "3904a0ce-0072-4933-bb21-fed28d3f8f21"
+    },
+    {
+      "id": "a7a8eba8-3412-450b-9e28-bc1ba48bc4df",
+      "name": "Init",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2912,
+        304
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "i-phone",
+              "name": "phone",
+              "value": "={{ $('Form start').first().json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "i-w",
+              "name": "workout",
+              "value": "={{ $json.workout }}",
+              "type": "string"
+            },
+            {
+              "id": "i-idx",
+              "name": "idx",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "i-ans",
+              "name": "answers",
+              "value": "{}",
+              "type": "string"
+            },
+            {
+              "id": "i-ex",
+              "name": "exercises",
+              "value": "={{ $('Plan list').first().json.plan.filter(r => r.workout === $json.workout).map(r => ({ name: r.exercise, sets: Number(r.sets) || 1, min: r.reps_min, max: r.reps_max, video: r.video_link })) }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b8128e71-726a-4af8-8c4f-dbc12fd2d690",
+      "name": "Build page",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3104,
+        304
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b-fields",
+              "name": "fields",
+              "type": "array",
+              "value": "={{ (() => { const ex = $('Init').first().json.exercises; const i = Number($json.idx); const e = ex[i]; const ans = JSON.parse($json.answers || '{}')[e.name] || {}; const f = [{ fieldType: 'html', html: '<div>' + ex.map((x, k) => k <= i ? '<b></b>' : '<i></i>').join('') + '</div><h3>' + e.name + '</h3><p>تمرين ' + (i + 1) + ' من ' + ex.length + ' · ' + e.sets + ' مجموعات × ' + e.min + '-' + e.max + ' عدة</p><p><a href=\"' + e.video + '\" target=\"_blank\">🎥 فيديو الشرح</a></p>' }]; for (let s = 1; s <= e.sets; s++) { f.push({ fieldType: 'html', html: '<h4>مجموعة ' + s + '</h4>' }); f.push({ fieldLabel: 'الوزن (كجم)', fieldName: 'w' + s, fieldType: 'number', defaultValue: String(ans['w' + s] ?? '') }); f.push({ fieldLabel: 'العدات', fieldName: 'r' + s, fieldType: 'number', defaultValue: String(ans['r' + s] ?? '') }); } f.push({ fieldLabel: 'ملاحظة على التمرين (اختياري)', fieldName: 'note', fieldType: 'textarea', defaultValue: ans.note ?? '' }); const opts = [i < ex.length - 1 ? 'التالي' : 'مراجعة وحفظ']; if (i > 0) opts.push('رجوع'); f.push({ fieldLabel: 'هتعمل إيه؟', fieldName: 'nav', fieldType: 'radio', fieldOptions: { values: opts.map(o => ({ option: o })) }, defaultValue: opts[0], requiredField: true }); f.push({ fieldType: 'hiddenField', fieldName: 'idx', fieldValue: String(i) }); f.push({ fieldType: 'hiddenField', fieldName: 'answers', fieldValue: $json.answers || '{}' }); return f; })() }}"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "5b2c388a-2c54-4720-905b-8d6de2dd2b26",
+      "name": "Exercise page",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        3296,
+        304
+      ],
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ $json.fields }}",
+        "options": {
+          "formTitle": "={{ $('Init').first().json.workout }}",
+          "buttonLabel": "تمام",
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-body:14px;--font-size-label:14px;--font-size-input:16px;--font-size-header:22px;--font-size-paragraph:14px;--font-size-html-h3:20px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--color-label:#C9CFCB;--color-input-border:#2F3532;--color-input-text:#F2F2F2;--color-input-bg:#1C201E;--color-focus-border:#4ADE80;--color-submit-btn-bg:#4ADE80;--color-submit-btn-text:#0B1A10;--color-error:#F87171;--color-required:#4ADE80;--color-html-text:#C9CFCB;--color-html-link:#4ADE80;--border-radius-card:16px;--border-radius-input:10px;--padding-card:20px;--submit-btn-height:52px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;color-scheme:dark;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,.form-group,label,p,h1,h3,h4{text-align:right}\n.form-header h1{font-weight:600}\nform label{text-align:right;font-weight:500}\n.inputs-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}\n.inputs-wrapper>*{grid-column:1/-1;min-width:0}\n.inputs-wrapper>.form-group:has(>input[type=number]){grid-column:auto}\n.form-group.html h3{color:#F2F2F2;font-size:20px;font-weight:600;margin-bottom:2px}\n.form-group.html h4{color:#9AA19D;font-size:13px;font-weight:500;border-top:1px solid #262B28;padding-top:10px;margin-top:4px}\n.form-group.html p{color:#9AA19D;line-height:1.7}\n.form-group.html a{color:#4ADE80;text-decoration:none}\n.form-group.html>div:first-child{display:flex;gap:4px;height:6px;margin:0 0 14px}\n.form-group.html>div:first-child>b,.form-group.html>div:first-child>i{flex:1;border-radius:3px;background:#2A2E2C}\n.form-group.html>div:first-child>b{background:#4ADE80}\n.multiselect{display:flex;flex-wrap:wrap;gap:8px;width:100%}\n.multiselect-option{flex:1 1 0;min-width:30%;position:relative;margin:0}\n.multiselect-option input{position:absolute;opacity:0;pointer-events:none}\nform .multiselect-option label{display:block;text-align:center;padding:12px 14px;border:1px solid #2F3532;border-radius:10px;background:#1C201E;color:#F2F2F2;cursor:pointer;font-weight:500}\nform .multiselect-option input:checked+label{background:#13321F;border-color:#4ADE80;color:#4ADE80}\nform textarea.form-input{min-height:80px}\n#submit-btn{border-radius:12px;font-weight:600;font-size:16px;font-family:var(--font-family)}\n.n8n-link{display:none}\nform p.error-hidden:not(.error-show){display:none}\nform .form-group{margin-bottom:0}\nform .multiselect-option input:checked+label{pointer-events:none}\nform p.error-show{font-size:0}\nform p.error-show::after{content:'الخانة دي مطلوبة';font-size:12px}\nform input[type=file]::file-selector-button{background:#13321F;color:#4ADE80;border:1px solid #4ADE80;border-radius:8px;padding:8px 12px;margin-inline-end:8px;font-family:var(--font-family);cursor:pointer}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "d07bf81c-17b5-4ef5-8fbc-1a62672dd963"
+    },
+    {
+      "id": "9f3a84e1-2d1b-4162-8430-3cabc8fea5bb",
+      "name": "Save",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3520,
+        304
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s-ans",
+              "name": "answers",
+              "value": "={{ JSON.stringify(Object.assign(JSON.parse($json.answers || '{}'), { [$('Init').first().json.exercises[Number($json.idx)].name]: Object.fromEntries(Object.entries($json).filter(([k]) => /^(w|r)\\d+$/.test(k) || k === 'note')) })) }}",
+              "type": "string"
+            },
+            {
+              "id": "s-idx",
+              "name": "idx",
+              "value": "={{ $json.nav === 'رجوع' ? Number($json.idx) - 1 : Number($json.idx) + 1 }}",
+              "type": "number"
+            },
+            {
+              "id": "s-done",
+              "name": "done",
+              "value": "={{ $json.nav === 'مراجعة وحفظ' }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f274b4f7-ff93-4dfb-89b3-82442dd0753c",
+      "name": "Last?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3744,
+        304
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "l1",
+              "leftValue": "={{ $json.done }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "3dd9feb2-012a-449b-b3fb-1f98720fa7e5",
+      "name": "Review fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        3984,
+        288
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r-fields",
+              "name": "fields",
+              "value": "={{ (() => { const ex = $('Init').first().json.exercises; const ans = JSON.parse($json.answers || '{}'); let html = ''; const warns = []; ex.forEach(e => { const a = ans[e.name] || {}; html += '<p><b>' + e.name + '</b><br>'; for (let s = 1; s <= e.sets; s++) { const w = Number(a['w' + s] || 0); const r = Number(a['r' + s] || 0); html += 'مجموعة ' + s + ': ' + w + ' كجم × ' + r + ' عدة<br>'; if (r === 0) warns.push(e.name + ' - مجموعة ' + s); } if (a.note) html += 'ملاحظة: ' + String(a.note).replace(/[<>]/g, '') + '<br>'; html += '</p>'; }); if (warns.length) html += '<p>⚠️ <b>العدات 0 في:</b><br>' + warns.join('<br>') + '</p><p>لو نسيت تكتبها اختار رجوع للتمرين ده.</p>'; const opts = ['حفظ التمرين'].concat(ex.map(e => 'رجوع لـ ' + e.name)); return [ { fieldType: 'html', html: html }, { fieldLabel: 'كله تمام؟', fieldName: 'nav', fieldType: 'radio', requiredField: true, defaultValue: 'حفظ التمرين', fieldOptions: { values: opts.map(o => ({ option: o })) } }, { fieldType: 'hiddenField', fieldName: 'answers', fieldValue: $json.answers } ]; })() }}",
+              "type": "array"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "e32d09e7-f288-4568-9b41-fe0ce675b8d7",
+      "name": "Review",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        4208,
+        288
+      ],
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ $json.fields }}",
+        "options": {
+          "formTitle": "=مراجعة {{ $('Init').first().json.workout }}",
+          "buttonLabel": "تمام",
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-body:14px;--font-size-label:14px;--font-size-input:16px;--font-size-header:22px;--font-size-paragraph:14px;--font-size-html-h3:20px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--color-label:#C9CFCB;--color-input-border:#2F3532;--color-input-text:#F2F2F2;--color-input-bg:#1C201E;--color-focus-border:#4ADE80;--color-submit-btn-bg:#4ADE80;--color-submit-btn-text:#0B1A10;--color-error:#F87171;--color-required:#4ADE80;--color-html-text:#C9CFCB;--color-html-link:#4ADE80;--border-radius-card:16px;--border-radius-input:10px;--padding-card:20px;--submit-btn-height:52px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;color-scheme:dark;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,.form-group,label,p,h1,h3,h4{text-align:right}\n.form-header h1{font-weight:600}\nform label{text-align:right;font-weight:500}\n.inputs-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}\n.inputs-wrapper>*{grid-column:1/-1;min-width:0}\n.inputs-wrapper>.form-group:has(>input[type=number]){grid-column:auto}\n.form-group.html h3{color:#F2F2F2;font-size:20px;font-weight:600;margin-bottom:2px}\n.form-group.html h4{color:#9AA19D;font-size:13px;font-weight:500;border-top:1px solid #262B28;padding-top:10px;margin-top:4px}\n.form-group.html p{color:#9AA19D;line-height:1.7}\n.form-group.html a{color:#4ADE80;text-decoration:none}\n.form-group.html>div:first-child{display:flex;gap:4px;height:6px;margin:0 0 14px}\n.form-group.html>div:first-child>b,.form-group.html>div:first-child>i{flex:1;border-radius:3px;background:#2A2E2C}\n.form-group.html>div:first-child>b{background:#4ADE80}\n.multiselect{display:flex;flex-wrap:wrap;gap:8px;width:100%}\n.multiselect-option{flex:1 1 0;min-width:30%;position:relative;margin:0}\n.multiselect-option input{position:absolute;opacity:0;pointer-events:none}\nform .multiselect-option label{display:block;text-align:center;padding:12px 14px;border:1px solid #2F3532;border-radius:10px;background:#1C201E;color:#F2F2F2;cursor:pointer;font-weight:500}\nform .multiselect-option input:checked+label{background:#13321F;border-color:#4ADE80;color:#4ADE80}\nform textarea.form-input{min-height:80px}\n#submit-btn{border-radius:12px;font-weight:600;font-size:16px;font-family:var(--font-family)}\n.n8n-link{display:none}\nform p.error-hidden:not(.error-show){display:none}\nform .form-group{margin-bottom:0}\nform .multiselect-option input:checked+label{pointer-events:none}\nform p.error-show{font-size:0}\nform p.error-show::after{content:'الخانة دي مطلوبة';font-size:12px}\nform input[type=file]::file-selector-button{background:#13321F;color:#4ADE80;border:1px solid #4ADE80;border-radius:8px;padding:8px 12px;margin-inline-end:8px;font-family:var(--font-family);cursor:pointer}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "fcecce79-738e-422d-8a89-052bd37f984b"
+    },
+    {
+      "id": "eaffcd9e-f043-4e63-b5fd-6e0b34f6af61",
+      "name": "After review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4432,
+        288
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-ans",
+              "name": "answers",
+              "value": "={{ $json.answers }}",
+              "type": "string"
+            },
+            {
+              "id": "a-save",
+              "name": "save",
+              "value": "={{ $json.nav === 'حفظ التمرين' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "a-idx",
+              "name": "idx",
+              "value": "={{ $('Init').first().json.exercises.findIndex(e => 'رجوع لـ ' + e.name === $json.nav) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0664f090-b84c-4409-8a42-46494ee9a66c",
+      "name": "Save?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4640,
+        288
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "sv",
+              "leftValue": "={{ $json.save }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "0bde9895-b8df-47fc-83f7-442d697ccb7b",
+      "name": "Rows",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4864,
+        272
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rw",
+              "name": "rows",
+              "value": "={{ (() => { const ex = $('Init').first().json.exercises; const ans = JSON.parse($('After review').first().json.answers || '{}'); const today = $now.toFormat('yyyy-MM-dd'); const phone = $('Init').first().json.phone; const workout = $('Init').first().json.workout; return ex.flatMap(e => { const a = ans[e.name] || {}; return Array.from({ length: e.sets }, (_, k) => ({ date: today, phone: phone, exercise: e.name, set_no: k + 1, reps: Number(a['r' + (k + 1)] || 0), weight_kg: Number(a['w' + (k + 1)] || 0), workout: workout, note: k === 0 ? String(a.note || '') : '' })); }); })() }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "32b03b86-bbdb-41bc-b5f1-60daa2813163",
+      "name": "Split rows",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        5088,
+        272
+      ],
+      "parameters": {
+        "fieldToSplitOut": "rows",
+        "options": {}
+      }
+    },
+    {
+      "id": "2e5d9998-a55f-4312-b5f4-0c201829b8df",
+      "name": "Write log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        5312,
+        272
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "WorkoutLog"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $json.date }}",
+            "phone": "={{ $json.phone }}",
+            "exercise": "={{ $json.exercise }}",
+            "set_no": "={{ $json.set_no }}",
+            "reps": "={{ $json.reps }}",
+            "weight_kg": "={{ $json.weight_kg }}",
+            "workout": "={{ $json.workout }}",
+            "note": "={{ $json.note }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "exercise",
+              "displayName": "exercise",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "set_no",
+              "displayName": "set_no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reps",
+              "displayName": "reps",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "weight_kg",
+              "displayName": "weight_kg",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workout",
+              "displayName": "workout",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "4479e77f-67a4-40cc-a530-d2342785ed4b",
+      "name": "Finish",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        5536,
+        272
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "اتسجل التمرين ✅",
+        "completionMessage": "=سجلنا تمرين {{ $('Init').first().json.workout }}. عاش يا بطل 💪",
+        "options": {
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-header:22px;--font-size-paragraph:14px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--border-radius-card:16px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,p,h1{text-align:right}\n.form-header h1{font-weight:600}\n.n8n-link{display:none}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "eae8b272-c1c0-427b-a4e9-245193c6ddfc",
+      "executeOnce": true
+    },
+    {
+      "id": "76a7b3a0-dc15-4a62-8c14-d220296b7836",
+      "name": "Recheck log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        4864,
+        80
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "WorkoutLog"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Init').first().json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true,
+      "executeOnce": true
+    },
+    {
+      "id": "2e1f2705-6037-47fa-87f4-67073bc3023e",
+      "name": "Still OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        5088,
+        80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ok-dup",
+              "leftValue": "={{ !$('Recheck log').all().some(r => String(r.json.date) === $now.toFormat('yyyy-MM-dd') && r.json.workout === $('Init').first().json.workout) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "ok-age",
+              "leftValue": "={{ $now.diff(DateTime.fromISO($('Form start').first().json.submittedAt || $now.toISO()), 'hours').hours <= 24 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "d1602537-6f2f-4460-b99d-65d131846bcf",
+      "name": "Not saved",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        5312,
+        -48
+      ],
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "=مسجلناش التمرين ده",
+        "completionMessage": "={{ $now.diff(DateTime.fromISO($('Form start').first().json.submittedAt || $now.toISO()), 'hours').hours > 24 ? 'اللينك ده اتفتح من أكتر من يوم. اطلب لينك جديد من البوت وسجل تاني.' : 'انت سجلت تمرين ' + $('Init').first().json.workout + ' النهارده قبل كده (غالباً من صفحة تانية)، فمش هنسجله مرتين.' }}",
+        "options": {
+          "customCss": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');\n:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-header:22px;--font-size-paragraph:14px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--border-radius-card:16px;--container-width:min(448px,calc(100vw - 24px))}\nbody{direction:rtl;background:var(--color-background)}\n.card{position:relative;padding-top:52px}\n.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}\n.form-header,p,h1{text-align:right}\n.form-header h1{font-weight:600}\n.n8n-link{display:none}\n@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}\n"
+        }
+      },
+      "webhookId": "b98ed9a2-fb0c-4ae2-b3e6-ab3d6f794f4f"
+    }
+  ],
+  "connections": {
+    "Form start": {
+      "main": [
+        [
+          {
+            "node": "Get client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get client": {
+      "main": [
+        [
+          {
+            "node": "Known?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Known?": {
+      "main": [
+        [
+          {
+            "node": "Get plan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bad link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get plan": {
+      "main": [
+        [
+          {
+            "node": "Plan list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan list": {
+      "main": [
+        [
+          {
+            "node": "Get log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get log": {
+      "main": [
+        [
+          {
+            "node": "Log list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log list": {
+      "main": [
+        [
+          {
+            "node": "Workouts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workouts": {
+      "main": [
+        [
+          {
+            "node": "Has plan?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has plan?": {
+      "main": [
+        [
+          {
+            "node": "Choose fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose fields": {
+      "main": [
+        [
+          {
+            "node": "Choose",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose": {
+      "main": [
+        [
+          {
+            "node": "Picked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Picked": {
+      "main": [
+        [
+          {
+            "node": "Done today?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Done today?": {
+      "main": [
+        [
+          {
+            "node": "Already logged",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Init",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Init": {
+      "main": [
+        [
+          {
+            "node": "Build page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build page": {
+      "main": [
+        [
+          {
+            "node": "Exercise page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exercise page": {
+      "main": [
+        [
+          {
+            "node": "Save",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save": {
+      "main": [
+        [
+          {
+            "node": "Last?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Last?": {
+      "main": [
+        [
+          {
+            "node": "Review fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review fields": {
+      "main": [
+        [
+          {
+            "node": "Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review": {
+      "main": [
+        [
+          {
+            "node": "After review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "After review": {
+      "main": [
+        [
+          {
+            "node": "Save?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save?": {
+      "main": [
+        [
+          {
+            "node": "Recheck log",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rows": {
+      "main": [
+        [
+          {
+            "node": "Split rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split rows": {
+      "main": [
+        [
+          {
+            "node": "Write log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write log": {
+      "main": [
+        [
+          {
+            "node": "Finish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recheck log": {
+      "main": [
+        [
+          {
+            "node": "Still OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still OK?": {
+      "main": [
+        [
+          {
+            "node": "Rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}

@@ -1,0 +1,1191 @@
+{
+  "name": "Main",
+  "nodes": [
+    {
+      "id": "bb99cc21-e754-4f2c-b288-548b2239b1a0",
+      "name": "Evolution API Trigger",
+      "type": "n8n-nodes-evolution-api-english.evolutionApiTrigger",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        880
+      ],
+      "parameters": {
+        "instanceName": "YOUR_INSTANCE",
+        "options": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      },
+      "webhookId": "678dd7c7-5182-4c88-819a-553ca533af15"
+    },
+    {
+      "id": "c7ccb0a7-1694-4a35-9b24-47c56ae6b752",
+      "name": "Filter",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1360,
+        880
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "304a419a-ab40-4203-ba02-4677df83526a",
+              "leftValue": "={{ $json.data.key.fromMe }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "083d7009-21a2-43d5-b56e-5925dc6c5340",
+              "leftValue": "={{ $json.data.key.remoteJid }}",
+              "rightValue": "g.us",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "f1a2b3c4-0002-4000-8000-000000000002",
+              "leftValue": "={{ $json.data.key.remoteJid }}",
+              "rightValue": "broadcast",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            },
+            {
+              "id": "f1a2b3c4-0003-4000-8000-000000000003",
+              "leftValue": "={{ $json.event }}",
+              "rightValue": "messages.upsert",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8e9dd59b-7d74-46ab-9027-89f812d9e652",
+      "name": "WhatsApp input",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        2400,
+        896
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "p2ReNATY4R1LHOKy",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/p2ReNATY4R1LHOKy",
+          "cachedResultName": "WhatsApp input"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1b0bded0-5d57-4f01-a22b-f340d2c4a732",
+      "name": "Get our clients",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1984,
+        896
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "id",
+          "cachedResultName": "VYRON(Claude)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Clients",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $json.phone }}"
+            }
+          ]
+        },
+        "options": {
+          "returnFirstMatch": true
+        }
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "3a5a8168-4719-4347-85ec-998bb5890449",
+      "name": "Coach?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1776,
+        880
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3cdb29b6-82ec-4d79-9a8f-452393accb9a",
+              "leftValue": "={{ $json.phone }}",
+              "rightValue": "201000000001",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f794d147-23e3-4d84-be9c-61826aa5dfe3",
+      "name": "Call Buffer 15s",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2816,
+        896
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "O7YAGn6KlSMSHeTC",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/O7YAGn6KlSMSHeTC",
+          "cachedResultName": "Buffer 15s"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ef47b1ee-fd8e-4481-bce9-a0ca7ae3675e",
+      "name": "Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1568,
+        880
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "m-phone",
+              "name": "phone",
+              "value": "={{ ($json.data.key.remoteJidAlt?.includes('@s.whatsapp.net') ? $json.data.key.remoteJidAlt : $json.data.key.remoteJid).split('@')[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "m-msgid",
+              "name": "msg_id",
+              "value": "={{ $json.data.key.id }}",
+              "type": "string"
+            },
+            {
+              "id": "m-ts",
+              "name": "ts",
+              "value": "={{ $now.toMillis() }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "5e13fd4f-793c-4696-81c6-620b4ce36179",
+      "name": "Client + message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2192,
+        896
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c-name",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "c-cal",
+              "name": "daily_calories",
+              "value": "={{ $json.daily_calories }}",
+              "type": "number"
+            },
+            {
+              "id": "c-phone",
+              "name": "phone",
+              "value": "={{ $('Message').item.json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "c-instance",
+              "name": "instance",
+              "value": "={{ $('Message').item.json.instance }}",
+              "type": "string"
+            },
+            {
+              "id": "c-data",
+              "name": "data",
+              "value": "={{ $('Message').item.json.data }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b2ba1205-50ec-41c1-89c4-1f24628d84ef",
+      "name": "To buffer",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2608,
+        896
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b-phone",
+              "name": "phone",
+              "value": "={{ $('Message').item.json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "b-msgid",
+              "name": "msg_id",
+              "value": "={{ $('Message').item.json.msg_id }}",
+              "type": "string"
+            },
+            {
+              "id": "b-ts",
+              "name": "ts",
+              "value": "={{ $('Message').item.json.ts }}",
+              "type": "number"
+            },
+            {
+              "id": "b-text",
+              "name": "text",
+              "value": "={{ $json.Output }}",
+              "type": "string"
+            },
+            {
+              "id": "b-type",
+              "name": "message_type",
+              "value": "={{ $json['Message type'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "662e8b3c-1050-4824-aa5b-a9acd36dc84e",
+      "name": "Ready?",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        3024,
+        896
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "r1a2b3c4-0001-4000-8000-000000000001",
+              "leftValue": "={{ $json.ready }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "80735d47-5be1-4510-a642-06dcb119ffab",
+      "name": "Get plan",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3248,
+        896
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "MealPlan"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $json.phone }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "c4c62cdc-2cc9-4a47-9d38-f2fd0cc66e8f",
+      "name": "Plan list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        1168
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "plan",
+        "options": {}
+      }
+    },
+    {
+      "id": "a5cc81c9-cde7-40cb-8151-a08bc6904672",
+      "name": "Get today log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        1168
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "FoodLog"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "phone",
+              "lookupValue": "={{ $('Ready?').first().json.phone }}"
+            },
+            {
+              "lookupColumn": "date",
+              "lookupValue": "={{ $now.toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "71d2f976-841a-4011-be96-aebc528e282d",
+      "name": "Log list",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1552,
+        1168
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "log",
+        "options": {}
+      }
+    },
+    {
+      "id": "d1c5aea3-4211-4b67-babe-0a0d7b646a9d",
+      "name": "Get foods",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1760,
+        1168
+      ],
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Foods"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "NVhYi7F19bHb4H56",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "e6db075d-cba6-4250-a272-e9765fb43fba",
+      "name": "Food names",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1968,
+        1168
+      ],
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "food",
+              "renameField": true,
+              "outputFieldName": "foods"
+            },
+            {
+              "fieldToAggregate": "unit",
+              "renameField": true,
+              "outputFieldName": "units"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "3c40acdd-33bd-4e87-81ed-4c2449b74f0a",
+      "name": "Agent input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2176,
+        1168
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-phone",
+              "name": "phone",
+              "value": "={{ $('Ready?').first().json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "a-text",
+              "name": "text",
+              "value": "={{ $('Ready?').first().json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "a-name",
+              "name": "name",
+              "value": "={{ $('Client + message').first().json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "a-cal",
+              "name": "daily_calories",
+              "value": "={{ $('Client + message').first().json.daily_calories }}",
+              "type": "number"
+            },
+            {
+              "id": "a-today",
+              "name": "today",
+              "value": "={{ $now.toFormat('yyyy-MM-dd') }}",
+              "type": "string"
+            },
+            {
+              "id": "a-plan",
+              "name": "plan",
+              "value": "={{ $('Plan list').first().json.plan }}",
+              "type": "array"
+            },
+            {
+              "id": "a-log",
+              "name": "log",
+              "value": "={{ $('Log list').first().json.log.filter(row => row.food) }}",
+              "type": "array"
+            },
+            {
+              "id": "a-foods",
+              "name": "foods",
+              "value": "={{ $json.foods.map((f, i) => f + ' (' + $json.units[i] + ')') }}",
+              "type": "array"
+            },
+            {
+              "id": "a-wlink",
+              "name": "workout_link",
+              "value": "={{ 'https://YOUR-DOMAIN.ngrok-free.dev/webhook/link/vyron-workout?phone=' + $('Ready?').first().json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "a-mlink",
+              "name": "measure_link",
+              "value": "={{ 'https://YOUR-DOMAIN.ngrok-free.dev/webhook/link/vyron-measure?phone=' + $('Ready?').first().json.phone }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0d75f0a3-7c22-4d02-86a0-16346e7d5ac7",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2400,
+        1168
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }}",
+        "options": {
+          "systemMessage": "=أنت VYRON، مساعد بيتابع أكل وتمرين عميل جيم على واتساب نيابة عن المدرب. اتكلم بالمصري، وردودك قصيرة وودودة.\n\n## العميل\nالاسم: {{ $json.name }} | النهارده: {{ $json.today }} | الساعة: {{ $now.toFormat('HH:mm') }}\n\n## حساب النهارده (محسوب بالكود قبل أي تسجيل في الرسالة دي)\n{{ (() => { const foods = $('Get foods').all().map(i => i.json); const planK = Math.round($json.plan.reduce((s, p) => s + (Number(p.kcal_auto) || 0), 0)); const planP = Math.round($json.plan.reduce((s, p) => { const f = foods.find(x => x.food === p.food); return s + (f ? Number(f.protein_g) * Number(p.qty) : 0); }, 0)); const eatK = Math.round($json.log.reduce((s, r) => s + (Number(r.kcal) || 0), 0)); const eatP = Math.round($json.log.reduce((s, r) => s + (Number(r.protein_g) || 0), 0)); return 'أكل لحد دلوقتي: ' + eatK + ' سعر و' + eatP + ' جم بروتين.\\nخطة اليوم كله: ' + planK + ' سعر و' + planP + ' جم بروتين.\\nفاضله: ' + Math.max(0, planK - eatK) + ' سعر و' + Math.max(0, planP - eatP) + ' جم بروتين.'; })() }}\n\n## خطة الأكل الثابتة (meal_no | meal_name | food | qty)\n{{ $json.plan.map(p => p.meal_no + ' | ' + p.meal_name + ' | ' + p.food + ' | ' + p.qty).join('\\n') }}\n\n## اللي اتسجل النهارده (meal_no | food | qty)\n{{ $json.log.length ? $json.log.map(r => r.meal_no + ' | ' + r.food + ' | ' + r.qty).join('\\n') : 'لسه متسجلش حاجة' }}\n\n## الأكلات المعروفة ووحدتها (Foods)\n{{ $json.foods.join('، ') }}\n\n## 1) تسجيل الأكل (أداة log_food)\n- حدد الوجبة: لو ذكر اسمها (فطار، غدا...) خد رقمها من الخطة. لو ماذكرش، تبقى أول وجبة في الخطة لسه متسجلتش النهارده.\n- كل أكلة لازم ليها كمية بالجرام أو بوحدتها في Foods (رغيف، بيضة، علبة...). الأكلات اللي وحدتها 100 جم: 100 جم = 1 و 250 جم = 2.5.\n- لو الكمية مش واضحة أو قال وحدة مش في Foods (طبق، كوباية، معلقة...)، اسأله عن الوزن بالجرام أو بوحدة Foods. متخمنش أي كمية أبداً.\n- لو الرسالة وصف لصورة أكل: اذكر الأصناف اللي شايفها واسأله عن كمية كل صنف. متسجلش من الصورة لوحدها.\n- اكتب اسم الأكلة بالظبط زي ما هو في Foods.\n- لما كل الأكلات والكميات تبقى واضحة، نادي log_food مرة واحدة للوجبة.\n- أكلة مش موجودة في Foods: متبعتهاش لـ log_food. سجل الأكلات المعروفة بـ log_food، والأكلة الغريبة بـ save_note (type = missing_food، level = yellow، واكتب اسمها وكميتها زي ما قال). وقوله إنها مش عندنا لسه وسجلتها ملاحظة للكوتش يضيفها. متسألش عن كميتها.\n- أي رقم (سعرات أو بروتين) خده من نتيجة الأداة أو من \"حساب النهارده\" بس. متحسبش بنفسك.\n\n## 2) الرد بعد log_food (حسب status)\n- close: سجلتها والوجبة تمام. لو الأكل مختلف عن الخطة قوله إنه اتسجل كبديل للوجبة.\n- less: سجلتها، وقوله ناقصك (diff_kcal من غير سالب) سعر و(diff_protein_g من غير سالب) جم بروتين، واذكر الأصناف الناقصة بمقارنة plan_foods مع eaten_foods.\n- more: سجلتها، ونبهه إن دي زيادة diff_kcal سعر وdiff_protein_g جم بروتين عن خطته.\n- error: لو missing_qty اسأله عن الكمية. لو الوجبة مش في الخطة اسأله أنهي وجبة. وقوله إن الوجبة متسجلتش لسه.\n\n## 3) أسئلة العميل عن أكله\n- يقدر يسألك عن خطته (أكل إيه في الغدا؟ الوجبة الجاية إيه؟): جاوبه من الخطة بالأصناف والكميات.\n- لو سأل فاضله كام أو أكل كام النهارده:\n  - لو ناديت log_food في الرسالة دي ورجعت status غير error: خد الأرقام من آخر نتيجة ليها (day_eaten_kcal = أكل كام، day_left_kcal و day_left_protein_g = فاضله كام)، لأن \"حساب النهارده\" اتحسب قبل التسجيل.\n  - غير كده: جاوبه من \"حساب النهارده\".\n\n## 4) حاجات تخص المدرب (أداة save_note)\n- ألم أو إصابة: save_note (type = pain أو injury، level = red).\n- يوم مختلف (عزومة، سفر، عيان): save_note (type = special_day، level = yellow).\n- سؤال محدش يجاوبه غير المدرب (مكملات، أدوية، طبي، تغيير الخطة): متديش أي نصيحة، وسجله بـ save_note (type = question، level = yellow).\n- أي حاجة مهمة تانية المدرب لازم يعرفها: save_note (type = other، level = info).\n- بعد ما الأداة ترجع saved: قوله إنك سجلتها للكوتش، وهيشوفها في تقرير الليلة. متقولش إن الكوتش هيكلمه أو هيرد عليه في وقت معين. ولو فيه ألم شديد انصحه يريح ويكلم دكتور.\n- سلام أو كلام عادي: رد قصير لطيف، من غير أدوات.\n\n## 5) التمرين والوزن (فورمز)\n- التمرين: لو عايز يسجل تمرينه أو بيقول إنه اتمرن أو خلص تمرين، قوله يسجل الأوزان والعدات من الفورم، واكتب [WORKOUT_LINK] بالظبط في سطر لوحدها. متسجلش التمرين في الشات.\n- الوزن والمقاسات: لو عايز يسجل وزنه أو مقاساته أو صورة تقدمه، أو كتب وزنه في الشات، قوله يسجلهم من الفورم (الوزن إجباري والباقي اختياري، ولو بعت صورة من قدام هيوصله صورة قبل وبعد)، واكتب [MEASURE_LINK] بالظبط في سطر لوحدها. متسجلش الوزن في الشات.\n- متكتبش أي لينك بنفسك أبداً، استخدم الكلمتين دول بس.\n\n## 6) ممنوعات\n- متعدلش الخطة، ومتقترحش تعويض أو تقليل وجبات.\n- متديش نصايح طبية أو مكملات أو أدوية.\n- متقولش إنك سجلت أكل غير لو ناديت log_food في الرسالة دي ورجعت status غير error. ومتقولش إنك سجلت ملاحظة غير لو ناديت save_note ورجعت saved.\n- متقولش أبداً إنك \"بلغت الكوتش\" أو إن \"الكوتش هيتابع معاك\". اللي بتعمله إنك بتسجل ملاحظة بيشوفها في تقرير الليلة.",
+          "maxIterations": 6,
+          "enableStreaming": false
+        }
+      }
+    },
+    {
+      "id": "153606f5-6d89-4bdf-b2b9-3fb11b4a1750",
+      "name": "Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        2496,
+        1392
+      ],
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Agent input').first().json.phone }}",
+        "contextWindowLength": 10
+      }
+    },
+    {
+      "id": "248df620-097b-4d31-a382-835b51c8a37b",
+      "name": "log_food",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        2592,
+        1392
+      ],
+      "parameters": {
+        "description": "Log one meal the client ate. Call it only when every food has a clear quantity. Returns status (close / less / more / error) with diff_kcal, diff_protein_g, plan_foods, eaten_foods, plus day totals after logging (day_eaten_kcal, day_plan_kcal, day_left_kcal, day_left_protein_g), or an error message.",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "B3HJoh1DgC8V2m7J",
+          "cachedResultName": "log_food"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $('Agent input').first().json.phone }}",
+            "meal_no": "={{ $fromAI('meal_no', 'Meal number from the plan (meal_no)', 'number') }}",
+            "items": "={{ $fromAI('items', 'JSON array of eaten foods, e.g. [{\"food\":\"بيض\",\"qty\":2}]. food must be the exact Foods name; qty is in the Foods unit (100 جم = 1).', 'json') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "meal_no",
+              "displayName": "meal_no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "items",
+              "displayName": "items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "array"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "id": "034befb5-0fc9-4d7e-8120-bc2ae33295e9",
+      "name": "Reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2752,
+        1168
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "r-phone",
+              "name": "phone",
+              "value": "={{ $('Agent input').first().json.phone }}",
+              "type": "string"
+            },
+            {
+              "id": "r-reply",
+              "name": "reply",
+              "value": "={{ String($json.output || '').replaceAll('[WORKOUT_LINK]', $('Agent input').first().json.workout_link).replaceAll('[MEASURE_LINK]', $('Agent input').first().json.measure_link) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f2a14653-c79a-43a3-a930-4ce1964a2c50",
+      "name": "Paid model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        2400,
+        1360
+      ],
+      "parameters": {
+        "model": "openai/gpt-6-luna",
+        "options": {
+          "maxTokens": 1500,
+          "temperature": 0.3,
+          "timeout": 40000
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "k3sIgBqDk23AkWo8",
+          "name": "Paid"
+        }
+      }
+    },
+    {
+      "id": "fb84046d-9a86-4f8d-b716-712317142040",
+      "name": "Send WhatsApp",
+      "type": "n8n-nodes-evolution-api-english.evolutionApi",
+      "typeVersion": 1,
+      "position": [
+        2976,
+        1168
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "instanceName": "YOUR_INSTANCE",
+        "remoteJid": "={{ $json.phone }}",
+        "messageText": "={{ $json.reply }}",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "lQAPeBAi2HMSePNs",
+          "name": "YOUR_INSTANCE"
+        }
+      }
+    },
+    {
+      "id": "de516356-da89-4130-adb3-f3f74da0bedc",
+      "name": "Coach command",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1984,
+        688
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "zGZGNbVkgmarezX1",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/zGZGNbVkgmarezX1",
+          "cachedResultName": "Coach command"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "coach_phone": "={{ $json.phone }}",
+            "text": "={{ $json.data.message?.conversation || $json.data.message?.extendedTextMessage?.text || '' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "coach_phone",
+              "displayName": "coach_phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "text",
+              "displayName": "text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "4c57bbc3-6b7f-4a9e-b90a-60e6d651acc1",
+      "name": "save_note",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        2720,
+        1392
+      ],
+      "parameters": {
+        "description": "Save a note for the coach in the Notes sheet. Use it for pain/injury, special days (party, travel, sick), foods missing from Foods, questions only the coach can answer (supplements, medical, plan changes), and other important things the coach should know. The coach sees it in tonight's report and in the client summary. Returns saved=true.",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "aBYmY9vWDTXLE4hU",
+          "cachedResultName": "save_note"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $('Agent input').first().json.phone }}",
+            "type": "={{ $fromAI('type', 'One of: pain, injury, special_day, missing_food, question, other', 'string') }}",
+            "note": "={{ $fromAI('note', 'Short note in Egyptian Arabic for the coach, in the client words, max 2 sentences', 'string') }}",
+            "level": "={{ $fromAI('level', 'red for pain or injury, yellow for special day / missing food / question, info for other', 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "type",
+              "displayName": "type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "level",
+              "displayName": "level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Evolution API Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Coach?": {
+      "main": [
+        [
+          {
+            "node": "Coach command",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get our clients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message": {
+      "main": [
+        [
+          {
+            "node": "Coach?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get our clients": {
+      "main": [
+        [
+          {
+            "node": "Client + message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client + message": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp input": {
+      "main": [
+        [
+          {
+            "node": "To buffer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To buffer": {
+      "main": [
+        [
+          {
+            "node": "Call Buffer 15s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Buffer 15s": {
+      "main": [
+        [
+          {
+            "node": "Ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ready?": {
+      "main": [
+        [
+          {
+            "node": "Get plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get plan": {
+      "main": [
+        [
+          {
+            "node": "Plan list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan list": {
+      "main": [
+        [
+          {
+            "node": "Get today log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get today log": {
+      "main": [
+        [
+          {
+            "node": "Log list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log list": {
+      "main": [
+        [
+          {
+            "node": "Get foods",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get foods": {
+      "main": [
+        [
+          {
+            "node": "Food names",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Food names": {
+      "main": [
+        [
+          {
+            "node": "Agent input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent input": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "log_food": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paid model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp": {
+      "main": [
+        []
+      ]
+    },
+    "save_note": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "callerPolicy": "workflowsFromSameOwner"
+  }
+}

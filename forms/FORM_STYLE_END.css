@@ -1,0 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap');
+:root{--font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--font-size-header:22px;--font-size-paragraph:14px;--color-background:#0E100F;--color-card-bg:#161917;--color-card-border:#262B28;--color-card-shadow:transparent;--color-link:#9AA19D;--color-header:#F2F2F2;--border-radius-card:16px;--container-width:min(448px,calc(100vw - 24px))}
+body{direction:rtl;background:var(--color-background)}
+.card{position:relative;padding-top:52px}
+.card::before{content:'VYRON';position:absolute;top:18px;right:20px;direction:ltr;letter-spacing:4px;font-weight:600;font-size:13px;color:#4ADE80}
+.form-header,p,h1{text-align:right}
+.form-header h1{font-weight:600}
+.n8n-link{display:none}
+@media only screen and (max-width:500px){.container{width:100%;padding:12px}.card{padding:52px 18px 20px;border:1px solid var(--color-card-border);border-radius:16px}}
