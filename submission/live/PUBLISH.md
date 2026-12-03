@@ -32,7 +32,7 @@ Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
 New-Item -ItemType Directory $tmp | Out-Null
 Copy-Item -Recurse -Force "$src\*" $tmp
 Copy-Item -Force "$src\.nojekyll" $tmp
-Copy-Item -Force "$src\..\..ideoyron-demo.mp4" $tmp   # الفيديو مش متخزن في site على الـmain
+Copy-Item -Force "$src\..\..\video\vyron-demo.mp4" $tmp   # الفيديو مش متخزن في site على الـmain
 git -C $tmp init -b gh-pages
 git -C $tmp add -A
 git -C $tmp commit -m "Publish VYRON site"
