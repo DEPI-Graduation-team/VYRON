@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRON · WhatsApp follow up assistant for gym coaches</title>
+<meta name="description" content="VYRON follows up with gym clients on WhatsApp for their coach: it logs meals by text, voice or photo, collects workouts through forms, and sends the coach one report every night. Try the coach dashboard with demo data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VYRON · WhatsApp follow up assistant for gym coaches">
+<meta property="og:description" content="Clients log food and training on WhatsApp. The coach gets one report every night. Try the live dashboard with demo data.">
+<meta property="og:url" content="https://depi-graduation-team.github.io/VYRON/">
+<meta property="og:image" content="https://depi-graduation-team.github.io/VYRON/assets/vyron-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+/* Tokens: spacing 2/4/8/12/16/24/32/40/48/64/80/96, Tailwind type scale, flat dark surfaces */
+:root{
+  --bg:#000000; --s1:#181818; --s2:#1F1F1F; --line:#272727; --line2:#313131;
+  --fg:#F2F2F2; --muted:#9B9B9B; --dim:#6B6B6B; --accent:#4ADE80; --on-accent:#000000;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --font:'Manrope','IBM Plex Sans Arabic',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+.zoom{display:block;border-radius:inherit;cursor:zoom-in}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.ar{font-family:'IBM Plex Sans Arabic',var(--font);direction:rtl;unicode-bidi:isolate}
+
+/* text styles */
+.heading-1{font-size:60px;line-height:60px;font-weight:600;letter-spacing:-0.02em}
+.heading-3{font-size:36px;line-height:40px;font-weight:600;letter-spacing:-0.01em}
+.heading-4{font-size:30px;line-height:36px;font-weight:600}
+.heading-5{font-size:24px;line-height:32px;font-weight:600}
+.heading-6{font-size:20px;line-height:28px;font-weight:600}
+.title-2{font-size:18px;line-height:28px;font-weight:500}
+.title-3{font-size:16px;line-height:24px;font-weight:500}
+.title-4{font-size:14px;line-height:20px;font-weight:500}
+.body-3{font-size:16px;line-height:24px;font-weight:400}
+.body-6{font-size:14px;line-height:20px;font-weight:400}
+.button-md{font-size:16px;line-height:24px;font-weight:600}
+.button-sm{font-size:14px;line-height:20px;font-weight:600}
+.caption-3{font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+.caption-5{font-size:12px;line-height:16px;font-weight:400}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.muted{color:var(--muted)}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding-block:96px}
+.eyebrow{color:var(--accent);margin-bottom:12px;display:block;text-wrap:balance}
+.sec-head{max-width:680px;margin-bottom:48px}
+.sec-head p{margin-top:16px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;text-decoration:none;border:1px solid transparent;
+  transition:transform .3s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease)}
+.btn:active{transform:scale(0.98)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:#6EE7A0;transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line2);color:var(--fg)}
+.btn-ghost:hover{background:var(--s2);transform:translateY(-2px)}
+.btn i{font-size:20px}
+
+/* nav */
+.skip{position:absolute;left:16px;top:-64px;background:var(--accent);color:var(--on-accent);padding:8px 12px;border-radius:8px;z-index:100;text-decoration:none}
+.skip:focus{top:16px}
+nav.bar{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:24px;
+  padding:8px 8px 8px 16px;border-radius:16px;background:rgba(24,24,24,0.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line)}
+.logo{font-weight:700;letter-spacing:0.3em;margin-right:-0.3em;text-decoration:none;font-size:16px;line-height:24px}
+.navlinks{display:flex;gap:4px;list-style:none}
+.navlinks a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);transition:color .3s var(--ease),background-color .3s var(--ease)}
+.navlinks a:hover,.navlinks a[aria-current="true"]{color:var(--fg);background:var(--s2)}
+.menu-btn{display:none;width:40px;height:40px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--fg);cursor:pointer;position:relative}
+.menu-btn span{position:absolute;left:12px;right:12px;height:2px;background:var(--fg);border-radius:2px;transition:transform .5s var(--ease),opacity .3s var(--ease)}
+.menu-btn span:nth-child(1){top:15px}.menu-btn span:nth-child(2){top:23px}
+.menu-open .menu-btn span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.menu-open .menu-btn span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+.panel{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,0.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  padding:96px 24px 32px;display:none;flex-direction:column;gap:8px}
+.panel a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;opacity:0;transform:translateY(24px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.menu-open .panel{display:flex}
+.menu-open .panel a.in{opacity:1;transform:none}
+
+/* hero */
+.hero{padding-block:160px 64px;text-align:center}
+.hero h1{max-width:680px;margin:0 auto;padding-bottom:8px;background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{max-width:680px;margin:24px auto 0}
+.hero .cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+.proof{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:32px;color:var(--muted)}
+.proof span{display:inline-flex;align-items:center;gap:8px}
+.proof i{color:var(--accent);font-size:20px}
+.shot{margin-top:64px;padding:8px;border-radius:24px;background:var(--s1);border:1px solid var(--line)}
+.shot img{border-radius:16px}
+.shot figcaption{padding:12px 8px 4px}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{margin:16px 0 8px}
+.ico{width:40px;height:40px;border-radius:12px;background:var(--s2);border:1px solid var(--line2);display:grid;place-items:center;color:var(--accent);font-size:20px}
+.list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.list li{display:flex;gap:12px}
+.list i{color:var(--accent);font-size:20px;flex:none;margin-top:2px}
+.list b{font-weight:600}
+
+/* video */
+.video{border-radius:24px;background:var(--s1);border:1px solid var(--line);padding:8px}
+.video .frame{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--s2);display:grid;place-items:center;text-align:center}
+.video iframe{width:100%;height:100%;border:0}
+.video .empty{padding:32px;max-width:480px}
+.video .empty i{font-size:40px;color:var(--accent)}
+.video .empty p{margin-top:12px}
+
+/* tagline reveal */
+.tagline{padding-block:128px}
+.tagline p{max-width:680px;margin:0 auto;text-align:center}
+.tagline .w{color:rgba(242,242,242,0.3);transition:color .6s var(--ease)}
+.tagline .w.on{color:var(--fg)}
+.tagline .w.acc.on{color:var(--accent)}
+
+/* steps */
+.steps{counter-reset:s}
+.step .n{width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--accent);font-weight:600}
+.diagram{margin-top:16px;padding:8px;border-radius:24px;background:#F8F8F4;border:1px solid var(--line)}
+.diagram img{border-radius:16px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.thumbs a{display:block;text-decoration:none;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:8px;transition:transform .5s var(--ease),border-color .3s var(--ease)}
+.thumbs a:hover{transform:translateY(-4px);border-color:var(--line2)}
+.thumbs img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#F8F8F4}
+.thumbs span{display:block;padding:8px 4px 0}
+
+/* try */
+.try a.card{text-decoration:none;display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .3s var(--ease)}
+.try a.card:hover{transform:translateY(-4px);border-color:var(--line2)}
+.try .go{margin-top:auto;padding-top:16px;color:var(--accent);display:inline-flex;align-items:center;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:8px;background:var(--s2);border:1px solid var(--line2);color:var(--muted);margin-left:8px;vertical-align:middle}
+
+/* faq */
+.faq{display:flex;flex-direction:column;gap:12px;max-width:800px}
+.faq details{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px 24px}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{transition:transform .5s var(--ease);color:var(--muted)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{margin-top:12px}
+
+/* final */
+.final{text-align:center}
+.final .card{padding:64px 24px}
+.final h2{max-width:680px;margin:0 auto}
+.final p{max-width:680px;margin:16px auto 0}
+.final .cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+footer{border-top:1px solid var(--line);padding:32px 0 48px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer ul{list-style:none;display:flex;gap:24px;flex-wrap:wrap}
+footer a{text-decoration:none;color:var(--muted);transition:color .3s var(--ease)}
+footer a:hover{color:var(--fg)}
+
+/* image viewer */
+dialog.lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:rgba(0,0,0,0.92);color:var(--fg);
+  opacity:0;transition:opacity .3s var(--ease)}
+dialog.lb[open]{opacity:1}
+dialog.lb::backdrop{background:transparent}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:rgba(24,24,24,0.85);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line)}
+.lb-actions{display:flex;gap:8px;align-items:center}
+.lb-close{width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--s2);color:var(--fg);display:grid;place-items:center;cursor:pointer;font-size:20px;
+  transition:background-color .3s var(--ease),transform .3s var(--ease)}
+.lb-close:hover{background:var(--line2)}
+.lb-close:active{transform:scale(0.98)}
+.lb-body{height:calc(100% - 66px);overflow:auto;display:grid;place-items:center;padding:16px}
+.lb-body img{max-width:calc(100vw - 32px);max-height:calc(100vh - 98px);max-height:calc(100dvh - 98px);width:auto;height:auto;border-radius:12px;background:#F8F8F4;cursor:zoom-in;
+  transform:scale(0.98);transition:transform .5s var(--ease)}
+dialog.lb[open] .lb-body img{transform:none}
+.lb-body.full{place-items:start}
+.lb-body.full img{max-width:none;max-height:none;cursor:zoom-out}
+.lb-hint{color:var(--muted)}
+@media (max-width:560px){ .lb-hint{display:none} }
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.shown{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{transform:none;transition:opacity .3s linear}
+  .tagline .w{transition:none;color:var(--fg)}
+  .tagline .w.acc{color:var(--accent)}
+  *{transition-duration:.01ms!important}
+}
+
+@media (max-width:860px){
+  .g3,.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .navlinks{display:none}
+  .menu-btn{display:block}
+  .heading-1{font-size:48px;line-height:48px}
+}
+@media (max-width:560px){
+  .g2,.g3{grid-template-columns:1fr}
+  .heading-1{font-size:36px;line-height:40px}
+  .heading-3{font-size:30px;line-height:36px}
+  .heading-4{font-size:24px;line-height:32px}
+  section{padding-block:64px}
+  .tagline{padding-block:80px}
+  .hero{padding-block:128px 48px}
+  nav.bar{left:16px;right:16px;transform:none;justify-content:space-between}
+  .nav-cta{display:none}
+}
+@media (max-width:360px){
+  .heading-1{font-size:30px;line-height:36px}
+  .hero{padding-block:96px 48px}
+  .wrap{padding-inline:16px}
+}
+</style>
+</head>
+<body>
+<a class="skip button-sm" href="#main">Skip to content</a>
+
+<nav class="bar" aria-label="Main">
+  <a class="logo" href="#top" aria-label="VYRON home">VYRON</a>
+  <ul class="navlinks">
+    <li><a class="title-4" href="#demo">Demo</a></li>
+    <li><a class="title-4" href="#features">Features</a></li>
+    <li><a class="title-4" href="#how">How it works</a></li>
+    <li><a class="title-4" href="#faq">FAQ</a></li>
+  </ul>
+  <a class="btn btn-primary button-sm nav-cta" href="dashboard/">Open the dashboard</a>
+  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="panel"><span></span><span></span></button>
+</nav>
+<div class="panel" id="panel">
+  <a class="heading-5" href="#demo">Demo</a>
+  <a class="heading-5" href="#features">Features</a>
+  <a class="heading-5" href="#how">How it works</a>
+  <a class="heading-5" href="#faq">FAQ</a>
+  <a class="heading-5" href="dashboard/">Open the dashboard</a>
+</div>
+
+<main id="main">
+
+<header class="hero wrap" id="top">
+  <span class="caption-3 eyebrow">DEPI graduation project · WhatsApp + n8n</span>
+  <h1 class="heading-1">Every meal logged.<br>One report a night.</h1>
+  <p class="sub body-3 muted">VYRON is a WhatsApp assistant that follows up with gym clients for their coach. Clients send food as text, voice or a photo and log training in a form. The coach gets the full picture at 11:55 every night.</p>
+  <div class="cta">
+    <a class="btn btn-primary button-md" href="dashboard/"><i class="ph ph-chart-line-up" aria-hidden="true"></i>Open the live dashboard</a>
+    <a class="btn btn-ghost button-md" href="#demo"><i class="ph ph-play-circle" aria-hidden="true"></i>Watch the demo</a>
+  </div>
+  <div class="proof body-6">
+    <span><i class="ph ph-flow-arrow" aria-hidden="true"></i>14 n8n workflows</span>
+    <span><i class="ph ph-calculator" aria-hidden="true"></i>Calories computed by code, not guessed</span>
+    <span><i class="ph ph-lock-key" aria-hidden="true"></i>Answers registered clients only</span>
+  </div>
+  <figure class="shot reveal">
+    <a class="zoom" href="view.html?i=dashboard" data-full="assets/dashboard-all.png" data-title="Coach dashboard (demo data)"><img src="assets/dashboard-all.png" width="1920" height="1144" alt="VYRON coach dashboard showing six demo clients, their food, protein, workout and logging scores, and who needs follow up"></a>
+    <figcaption class="caption-5 muted">The coach dashboard with demo data. <a href="dashboard/">Open it and click any client.</a></figcaption>
+  </figure>
+</header>
+
+<section id="demo" class="wrap reveal" aria-labelledby="demo-h">
+  <div class="sec-head">
+    <span class="caption-3 eyebrow">Video demo</span>
+    <h2 id="demo-h" class="heading-3">See the bot on WhatsApp</h2>
+    <p class="body-3 muted">The WhatsApp bot answers only clients the coach has added, so the full conversation is shown here: logging a meal, a voice note, a photo, the workout form and the nightly report.</p>
+  </div>
+  <div class="video"><div class="frame" id="video-frame"></div></div>
+</section>
+
+<section class="wrap reveal" aria-labelledby="problem-h">
+  <div class="sec-head">
+    <span class="caption-3 eyebrow">Why VYRON</span>
+    <h2 id="problem-h" class="heading-3">Online coaching breaks at follow up</h2>
+  </div>
+  <div class="grid g2">
+    <article class="card">
+      <div class="ico"><i class="ph ph-chats-circle" aria-hidden="true"></i></div>
+      <h3 class="heading-6">The problem</h3>
+      <p class="body-3 muted">A coach with 20 to 40 online clients cannot ask each one every day what they ate and whether they trained. Either the day disappears into chats, or clients drift without anyone noticing.</p>
+    </article>
+    <article class="card">
+      <div class="ico"><i class="ph ph-robot" aria-hidden="true"></i></div>
+      <h3 class="heading-6">The solution</h3>
+      <p class="body-3 muted">VYRON does the daily asking on WhatsApp, records everything in one Google Sheet, reminds clients only when something is missing, and hands the coach one report with who needs attention first.</p>
+    </article>
+  </div>
+</section>
+
+<section class="tagline" aria-label="Core idea">
+  <div class="wrap">
+    <p class="heading-3" id="tagline">The AI understands what the client said. The code does the math, so every calorie on the report is exact.</p>
+  </div>
+</section>
+
+<section id="features" class="wrap reveal" aria-labelledby="feat-h">
+  <div class="sec-head">
+    <span class="caption-3 eyebrow">Features</span>
+    <h2 id="feat-h" class="heading-3">Built for two people</h2>
+    <p class="body-3 muted">The client never leaves WhatsApp. The coach never leaves the sheet and the nightly report.</p>
+  </div>
+  <div class="grid g2">
+    <article class="card">
+      <div class="ico"><i class="ph ph-user" aria-hidden="true"></i></div>
+      <h3 class="heading-6">For the client</h3>
+      <ul class="list body-3">
+        <li><i class="ph ph-fork-knife" aria-hidden="true"></i><span><b>Log food any way.</b> <span class="muted">Text, a voice note or a photo of the plate. The bot asks for quantities instead of guessing.</span></span></li>
+        <li><i class="ph ph-target" aria-hidden="true"></i><span><b>Know what is missing.</b> <span class="muted">Each meal is compared with the plan: on track, short by X calories and which foods, or over.</span></span></li>
+        <li><i class="ph ph-barbell" aria-hidden="true"></i><span><b>Log training in a form.</b> <span class="muted">Weight and reps per set, the rep range and a video for every exercise.</span></span></li>
+        <li><i class="ph ph-images" aria-hidden="true"></i><span><b>See progress.</b> <span class="muted">Weigh in with a photo and receive a before and after card.</span></span></li>
+      </ul>
+    </article>
+    <article class="card">
+      <div class="ico"><i class="ph ph-clipboard-text" aria-hidden="true"></i></div>
+      <h3 class="heading-6">For the coach</h3>
+      <ul class="list body-3">
+        <li><i class="ph ph-moon" aria-hidden="true"></i><span><b>One report at 11:55 PM.</b> <span class="muted">Clients who need attention come first, with today's notes such as pain or questions.</span></span></li>
+        <li><i class="ph ph-magnifying-glass" aria-hidden="true"></i><span><b>Any client on demand.</b> <span class="muted">Send a number to the bot and get the week summary and the last three photos.</span></span></li>
+        <li><i class="ph ph-chart-bar" aria-hidden="true"></i><span><b>A dashboard.</b> <span class="muted">All clients or one client, with weight, food, protein and the status of every lift.</span></span></li>
+        <li><i class="ph ph-first-aid" aria-hidden="true"></i><span><b>No medical advice from the bot.</b> <span class="muted">Supplement and health questions become notes for the coach to answer.</span></span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="how" class="wrap reveal" aria-labelledby="how-h">
+  <div class="sec-head">
+    <span class="caption-3 eyebrow">How it works</span>
+    <h2 id="how-h" class="heading-3">Three steps, every day</h2>
+  </div>
+  <div class="grid g3 steps">
+    <article class="card step">
+      <div class="n title-3">1</div>
+      <h3 class="heading-6">The client messages</h3>
+      <p class="body-3 muted">Text, voice or photo on WhatsApp. Voice is transcribed and photos are described, then messages sent back to back are merged.</p>
+    </article>
+    <article class="card step">
+      <div class="n title-3">2</div>
+      <h3 class="heading-6">VYRON logs and replies</h3>
+      <p class="body-3 muted">An AI agent works out what was eaten and how much. A tool computes the numbers from the Foods table and writes them to the sheet.</p>
+    </article>
+    <article class="card step">
+      <div class="n title-3">3</div>
+      <h3 class="heading-6">The coach reads the report</h3>
+      <p class="body-3 muted">A reminder goes out at 9 PM only if something is missing. At 11:55 PM the coach gets the report and the dashboard gets a new day.</p>
+    </article>
+  </div>
+  <figure class="diagram">
+    <a class="zoom" href="view.html?i=architecture" data-full="assets/diagrams/1-architecture.png" data-title="Architecture"><img src="assets/diagrams/1-architecture-2240.png" width="2240" height="1484" loading="lazy" alt="Architecture: Evolution API, n8n with 14 workflows and ngrok run in Docker on one machine; Google Sheets and Drive hold the data; OpenRouter and Gemini provide the AI"></a>
+  </figure>
+  <div class="thumbs">
+    <a class="zoom" href="view.html?i=message-journey" data-full="assets/diagrams/2-message-journey.png" data-title="Message journey"><img src="assets/thumbs/2-message-journey.png" width="720" height="540" loading="lazy" alt="Diagram of a client message from WhatsApp to the reply"><span class="title-4">Message journey</span></a>
+    <a class="zoom" href="view.html?i=forms" data-full="assets/diagrams/3-forms.png" data-title="Forms"><img src="assets/thumbs/3-forms.png" width="720" height="540" loading="lazy" alt="Diagram of the workout and measurement forms"><span class="title-4">Forms</span></a>
+    <a class="zoom" href="view.html?i=coach-journey" data-full="assets/diagrams/4-coach-journey.png" data-title="Coach journey"><img src="assets/thumbs/4-coach-journey.png" width="720" height="540" loading="lazy" alt="Diagram of the coach journey"><span class="title-4">Coach journey</span></a>
+    <a class="zoom" href="view.html?i=data-map" data-full="assets/diagrams/6-data-map.png" data-title="Data map"><img src="assets/thumbs/6-data-map.png" width="720" height="540" loading="lazy" alt="Table of the Google Sheet tabs and who reads and writes them"><span class="title-4">Data map</span></a>
+  </div>
+</section>
+
+<section id="try" class="wrap reveal try" aria-labelledby="try-h">
+  <div class="sec-head">
+    <span class="caption-3 eyebrow">Try it</span>
+    <h2 id="try-h" class="heading-3">Everything here runs in your browser</h2>
+    <p class="body-3 muted">No login and no setup. The dashboard holds a snapshot of six demo clients over eight weeks.</p>
+  </div>
+  <div class="grid g3">
+    <a class="card" href="dashboard/">
+      <div class="ico"><i class="ph ph-chart-line-up" aria-hidden="true"></i></div>
+      <h3 class="heading-6">Coach dashboard <span class="badge caption-5">Demo data</span></h3>
+      <p class="body-3 muted">The same page the coach uses. Switch to one client to see weight, food against the plan and every lift.</p>
+      <span class="go button-sm">Open the dashboard <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="card" href="day/">
+      <div class="ico"><i class="ph ph-chat-teardrop-text" aria-hidden="true"></i></div>
+      <h3 class="heading-6">A day with VYRON</h3>
+      <p class="body-3 muted">A client's day from lunch to the coach's report, using real messages copied from the running bot. <span class="ar">بالعربي</span></p>
+      <span class="go button-sm">Read the day <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <a class="card" href="https://github.com/DEPI-Graduation-team/VYRON">
+      <div class="ico"><i class="ph ph-github-logo" aria-hidden="true"></i></div>
+      <h3 class="heading-6">Source and docs</h3>
+      <p class="body-3 muted">All 14 n8n workflows, the coach and client guides, diagrams and the import guide.</p>
+      <span class="go button-sm">Open on GitHub <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+    </a>
+  </div>
+</section>
+
+<section id="faq" class="wrap reveal" aria-labelledby="faq-h">
+  <div class="sec-head">
+    <span class="caption-3 eyebrow">FAQ</span>
+    <h2 id="faq-h" class="heading-3">Questions</h2>
+  </div>
+  <div class="faq">
+    <details><summary class="title-2">Can I chat with the bot myself?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+      <p class="body-3 muted">The bot replies only to numbers the coach has added to the Clients tab, so strangers cannot read or write anyone's data. That is why the WhatsApp side is shown in the video demo.</p></details>
+    <details><summary class="title-2">Is the dashboard on this site the real one?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+      <p class="body-3 muted">It is the same page the coach opens, with a snapshot of demo clients built in. The real one is served by n8n behind a login and reads the sheet live every time it opens.</p></details>
+    <details><summary class="title-2">Does the AI calculate the calories?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+      <p class="body-3 muted">No. The AI only extracts which foods and how much. The log_food tool computes calories and protein from the Foods table and compares them with the planned meal. When a quantity is unclear, the bot asks.</p></details>
+    <details><summary class="title-2">Where is the data stored?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+      <p class="body-3 muted">In one private Google Sheet, one row per client per record, keyed by phone number. Progress photos go to a private Google Drive folder and are only sent to the coach on WhatsApp.</p></details>
+    <details><summary class="title-2">What happens if an AI model fails?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+      <p class="body-3 muted">Photos go to Gemini first and to a second model through OpenRouter if it fails. If any workflow fails, an alert arrives on WhatsApp with the error.</p></details>
+    <details><summary class="title-2">What is it built with?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+      <p class="body-3 muted">n8n for all logic, Evolution API for WhatsApp, Google Sheets and Drive for data, OpenRouter and Gemini for the AI, and ngrok for the public form links. Everything runs in Docker.</p></details>
+  </div>
+</section>
+
+<section class="wrap final reveal" aria-labelledby="final-h">
+  <div class="card">
+    <h2 id="final-h" class="heading-3">See the coach's side for yourself</h2>
+    <p class="body-3 muted">Open the dashboard, pick a client and follow eight weeks of food, weight and training.</p>
+    <div class="cta">
+      <a class="btn btn-primary button-md" href="dashboard/"><i class="ph ph-chart-line-up" aria-hidden="true"></i>Open the live dashboard</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="caption-5 muted">VYRON · DEPI graduation project, 2026</span>
+    <ul class="caption-5">
+      <li><a href="https://github.com/DEPI-Graduation-team/VYRON">GitHub</a></li>
+      <li><a href="https://github.com/DEPI-Graduation-team/VYRON/blob/main/docs/pdf/COACH_GUIDE.pdf">Coach guide</a></li>
+      <li><a href="https://github.com/DEPI-Graduation-team/VYRON/blob/main/docs/pdf/CLIENT_GUIDE.pdf">Client guide</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-labelledby="lb-title">
+  <div class="lb-bar">
+    <span class="title-3" id="lb-title"></span>
+    <div class="lb-actions">
+      <span class="lb-hint caption-5">Click the image to zoom</span>
+      <a class="btn btn-ghost button-sm" id="lb-full" href="#"><i class="ph ph-arrow-square-out" aria-hidden="true"></i>Full size</a>
+      <button class="lb-close" type="button" id="lb-close" aria-label="Close and go back"><i class="ph ph-x" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <div class="lb-body" id="lb-body"><img id="lb-img" alt=""></div>
+</dialog>
+
+<script>
+/* ---- The video link: paste a YouTube or Google Drive link between the quotes ---- */
+const VIDEO_URL = "";
+
+(function video() {
+  const box = document.getElementById('video-frame');
+  const u = VIDEO_URL.trim();
+  let src = '';
+  let m;
+  if ((m = u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/))) src = 'https://www.youtube-nocookie.com/embed/' + m[1];
+  else if ((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) src = 'https://drive.google.com/file/d/' + m[1] + '/preview';
+  if (src) {
+    box.innerHTML = '<iframe src="' + src + '" title="VYRON video demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+  } else {
+    box.innerHTML = '<div class="empty"><i class="ph ph-video-camera" aria-hidden="true"></i><p class="title-2">The video demo is being added</p><p class="body-6 muted">Meanwhile, open the live dashboard or read a day with VYRON.</p></div>';
+  }
+})();
+
+/* ---- Mobile menu ---- */
+(function menu() {
+  const btn = document.querySelector('.menu-btn');
+  const links = [...document.querySelectorAll('.panel a')];
+  const set = open => {
+    document.body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    links.forEach((a, i) => { a.classList.remove('in'); if (open) setTimeout(() => a.classList.add('in'), Math.min(i * 60, 400)); });
+  };
+  btn.addEventListener('click', () => set(!document.body.classList.contains('menu-open')));
+  links.forEach(a => a.addEventListener('click', () => set(false)));
+})();
+
+/* ---- Section reveals and current nav item ---- */
+(function observe() {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  const nav = [...document.querySelectorAll('.navlinks a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) nav.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['demo', 'features', 'how', 'faq'].forEach(id => spy.observe(document.getElementById(id)));
+})();
+
+/* ---- Image viewer: opens inside the page; X, Esc, a click outside or the back button close it ---- */
+(function viewer() {
+  const lb = document.getElementById('lb'), body = document.getElementById('lb-body'), img = document.getElementById('lb-img');
+  const title = document.getElementById('lb-title'), full = document.getElementById('lb-full');
+  let opener = null;
+  const open = (a) => {
+    opener = a;
+    img.src = a.dataset.full;
+    img.alt = a.dataset.title || '';
+    title.textContent = a.dataset.title || '';
+    full.href = a.getAttribute('href');
+    body.classList.remove('full');
+    lb.showModal();
+    document.body.style.overflow = 'hidden';
+    history.pushState({ lb: 1 }, '');
+  };
+  const close = (fromHistory) => {
+    if (!lb.open) return;
+    lb.close();
+    document.body.style.overflow = '';
+    if (opener) opener.focus();
+    if (!fromHistory && history.state && history.state.lb) history.back();
+  };
+  document.querySelectorAll('a.zoom').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;  // let "open in new tab" work
+    e.preventDefault();
+    open(a);
+  }));
+  document.getElementById('lb-close').addEventListener('click', () => close(false));
+  lb.addEventListener('cancel', e => { e.preventDefault(); close(false); });          // Esc
+  lb.addEventListener('click', e => { if (e.target === lb || e.target === body) close(false); });  // outside the image
+  img.addEventListener('click', () => body.classList.toggle('full'));                 // zoom in and out
+  window.addEventListener('popstate', () => close(true));                             // phone back button
+})();
+
+/* ---- Tagline: words light up one at a time ---- */
+(function tagline() {
+  const p = document.getElementById('tagline');
+  const accent = new Set(['understands', 'math,', 'exact.']);
+  p.innerHTML = p.textContent.trim().split(/\s+/).map(w => '<span class="w' + (accent.has(w) ? ' acc' : '') + '">' + w + '</span>').join(' ');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -38% 0px', threshold: 1 });
+  p.querySelectorAll('.w').forEach(w => io.observe(w));
+})();
+</script>
+</body>
+</html>
