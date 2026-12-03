@@ -46,14 +46,6 @@ gh api -X POST repos/DEPI-Graduation-team/VYRON/pages -f "source[branch]=gh-page
 ```
 استنى دقيقة أو اتنين، وبعدين افتح https://depi-graduation-team.github.io/VYRON/ **من نافذة Incognito**، عشان تتأكد إنه بيفتح من غير تسجيل دخول.
 
-### 4. لما الفيديو يجهز
-في `site/index.html`، أول سطر في الـscript:
-```js
-const VIDEO_URL = "vyron-demo.mp4";
-```
-حط لينك YouTube (Unlisted) أو لينك Google Drive (Anyone with the link) بين علامتين التنصيص، وبعدين كرر خطوة 2. الصفحة بتحوّل اللينك لفيديو جواها لوحدها. ولحد ما يتحط لينك، المكان بيظهر فيه "The video demo is being added".
-
-### 5. ملحوظات
-- **ضيف اللينك ده** في الـREADME، وفي سلايد 7 (Live App) في البريزنتيشن، وفي خانة Live Application في الفورم.
-- **لو حبيت تبني الموقع تاني** ببيانات أحدث، استخدم `build_site.py`. السكريبت **بيشيل أي عميل حقيقي** ويسيب أرقام الديمو `2019000000xx` بس، وبعدين بيشيّك تاني. ولو لقى حاجة حقيقية بيقف ومبيكملش. (في البناء ده شال صف واحد حقيقي، صفك إنت من تقرير امبارح.)
-- `submission/live/` نفسه (السكريبت والموقع) ينفع يترفع على الـmain كمان، كمرجع.
+### 4. الفيديو
+الفيديو ملف `vyron-demo.mp4` جنب الصفحة على الموقع، وخطوة 2 بتنسخه من `submission/video/`. لو غيّرت الفيديو، بدّل الملف في `submission/video/` وكرر خطوة 2.
+لينكه المباشر: https://depi-graduation-team.github.io/VYRON/vyron-demo.mp4

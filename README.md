@@ -73,14 +73,14 @@ More diagrams: [message journey](assets/diagrams/2-message-journey.png) · [form
 
 ```
 ├── workflows/     14 n8n workflows (cleaned JSON exports) + import guide
-├── docs/          guides in Markdown, demo script, mentor page
+├── docs/          guides in Markdown and the demo script
 │   └── pdf/       the three guides as PDF
 ├── dashboard/     coach dashboard (single HTML page served by n8n)
 ├── forms/         custom CSS for the n8n forms
 ├── assets/
 │   ├── brand/     logo and link-preview image
 │   └── diagrams/  architecture and flow diagrams
-├── tools/         scripts that build the diagrams, logo, PDFs and the clean exports
+├── tools/         export_clean.py: cleans n8n exports before they are pushed
 ├── submission/    DEPI graduation deliverables: presentation, documentation, video, demo site
 ├── ROADMAP.md     next version
 └── TODO.md        open items

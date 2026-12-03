@@ -1,1 +1,0 @@
-VYRON follows up with a gym coach's clients on WhatsApp: they text, voice-note or photograph their meals, log every set in a form, and the coach gets one report at 11:55 PM instead of 30 chats. The AI understands the message; the code does the math from the coach's own food table. Built with n8n, Evolution API and Google Sheets as our DEPI graduation project.

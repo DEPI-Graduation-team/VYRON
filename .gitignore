@@ -17,14 +17,9 @@ desktop.ini
 *.local.json
 
 # Submission: keep the deliverables, not the working files
-submission/video/work/
-submission/video/brag-plan.md
-submission/docs/NOTES_FOR_MAIN.md
-submission/presentation/DEPI-template.pptx
 # the site's video copy is published to gh-pages only (same file as submission/video/vyron-demo.mp4)
 submission/live/site/vyron-demo.mp4
 
-# Source ZIP for the submission form (built from git, not tracked)
+# Local only: the source ZIP and the form answers for the submission
 submission/*.zip
-
 submission/FORM_ANSWERS.md
