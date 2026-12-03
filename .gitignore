@@ -15,3 +15,11 @@ desktop.ini
 # Local secrets, if ever added
 .env
 *.local.json
+
+# Submission: keep the deliverables, not the working files
+submission/video/work/
+submission/video/brag-plan.md
+submission/docs/NOTES_FOR_MAIN.md
+submission/presentation/DEPI-template.pptx
+# the site's video copy is published to gh-pages only (same file as submission/video/vyron-demo.mp4)
+submission/live/site/vyron-demo.mp4

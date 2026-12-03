@@ -8,6 +8,11 @@
 </p>
 
 <p align="center">
+  <a href="https://depi-graduation-team.github.io/VYRON/"><b>Live demo site</b></a> ·
+  <a href="https://depi-graduation-team.github.io/VYRON/vyron-demo.mp4"><b>Video demo (3:42)</b></a>
+</p>
+
+<p align="center">
   <a href="docs/pdf/COACH_GUIDE.pdf">Coach guide (PDF)</a> ·
   <a href="docs/pdf/CLIENT_GUIDE.pdf">Client guide (PDF)</a> ·
   <a href="docs/pdf/USER_FLOW.pdf">User flow &amp; architecture (PDF)</a> ·
@@ -76,6 +81,7 @@ More diagrams: [message journey](assets/diagrams/2-message-journey.png) · [form
 │   ├── brand/     logo and link-preview image
 │   └── diagrams/  architecture and flow diagrams
 ├── tools/         scripts that build the diagrams, logo, PDFs and the clean exports
+├── submission/    DEPI graduation deliverables: presentation, documentation, video, demo site
 ├── ROADMAP.md     next version
 └── TODO.md        open items
 ```
@@ -89,6 +95,8 @@ More diagrams: [message journey](assets/diagrams/2-message-journey.png) · [form
 | [User flow & architecture](docs/USER_FLOW.md) · [PDF](docs/pdf/USER_FLOW.pdf) | Everyone: diagrams and what each workflow does |
 | [Demo script](docs/DEMO.md) | Presenting the project |
 | [Workflows](workflows/README.md) | Developers: importing and configuring the n8n workflows |
+| [Project documentation (PDF)](submission/docs/VYRON_Documentation.pdf) · [Project description (PDF)](submission/docs/VYRON_Project_Description.pdf) | DEPI committee: the full graduation report and a 2-page summary |
+| [Final presentation](submission/presentation/VYRON_Final_Presentation.pptx) | DEPI committee: the defense slides |
 
 ## Tech stack
 

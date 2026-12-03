@@ -1,0 +1,410 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRON · يوم مع البوت</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column, RTL; a day-timeline of real bot messages is the spine of the page */
+:root{
+  --bg:#F4F5F1; --surface:#FFFFFF; --fg:#17211C; --muted:#5B6660; --line:#DCE0D9;
+  --accent:#1E6B50; --accent-soft:#E1EEE7; --warn:#B45309; --warn-soft:#FBEBD6;
+  --bubble-in:#FFFFFF; --bubble-out:#DCF0E4; --chat-bg:#E9ECE5;
+  --card-bg:#121413; --card-fg:#F2F2F2; --card-dim:#9AA19D; --card-up:#FBBF24;
+  --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#18201C; --fg:#E6ECE8; --muted:#97A39C; --line:#2A352F;
+  --accent:#5CC197; --accent-soft:#1D3229; --warn:#F0A54A; --warn-soft:#3A2A14;
+  --bubble-in:#1F2924; --bubble-out:#1E3A2C; --chat-bg:#151C18;
+  --card-bg:#0B0C0B; --card-fg:#F2F2F2; --card-dim:#8F9692; --card-up:#FBBF24; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#18201C; --fg:#E6ECE8; --muted:#97A39C; --line:#2A352F;
+  --accent:#5CC197; --accent-soft:#1D3229; --warn:#F0A54A; --warn-soft:#3A2A14;
+  --bubble-in:#1F2924; --bubble-out:#1E3A2C; --chat-bg:#151C18;
+  --card-bg:#0B0C0B; --card-fg:#F2F2F2; --card-dim:#8F9692; --card-up:#FBBF24; color-scheme:dark}
+
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:1rem;line-height:1.75;direction:rtl}
+.wrap{max-width:860px;margin:0 auto;padding-block:2.5rem 4rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:3.25rem}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(2.1rem,6vw,3rem);letter-spacing:.01em}
+h2{font-size:1.5rem}
+h3{font-size:1.1rem}
+p{margin:0}
+.eyebrow{font-size:.8rem;color:var(--accent);font-weight:600;letter-spacing:.04em}
+.lead{font-size:1.15rem;color:var(--muted);max-width:62ch}
+.mono,code{font-family:var(--f-mono);font-size:.88em;direction:ltr;unicode-bidi:isolate}
+section{display:flex;flex-direction:column;gap:1.25rem}
+.sec-head{display:flex;flex-direction:column;gap:.35rem}
+.sec-head p{color:var(--muted);max-width:62ch}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:1rem}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.fact{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.3rem .9rem;font-size:.9rem}
+.fact b{color:var(--accent);font-family:var(--f-display)}
+
+/* problem/solution */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.duo>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.duo .tag{font-size:.8rem;font-weight:600;color:var(--muted)}
+
+/* timeline */
+.timeline{display:flex;flex-direction:column;gap:0;border-right:2px solid var(--line);margin-right:.6rem}
+.step{position:relative;padding:0 1.6rem 2.2rem 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.25rem;align-items:start}
+.step::before{content:"";position:absolute;right:-.45rem;top:.45rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.step .when{font-family:var(--f-mono);font-size:.82rem;color:var(--accent);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.step .txt{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.step .txt p{color:var(--muted)}
+.who{font-size:.78rem;font-weight:600;padding:.1rem .55rem;border-radius:6px;background:var(--accent-soft);color:var(--accent);align-self:flex-start}
+.who.coach{background:var(--warn-soft);color:var(--warn)}
+.who.auto{background:transparent;border:1px solid var(--line);color:var(--muted)}
+
+/* chat mock */
+.chat{background:var(--chat-bg);border-radius:14px;padding:.8rem;display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.b{max-width:92%;padding:.5rem .75rem;border-radius:10px;font-size:.92rem;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
+.b.out{background:var(--bubble-out);align-self:flex-start;border-top-left-radius:3px}  /* client (sender) on the left in RTL */
+.b.in{background:var(--bubble-in);align-self:flex-end;border-top-right-radius:3px}     /* bot reply */
+.b .lbl{display:block;font-size:.72rem;color:var(--muted);font-weight:600}
+.b.voice{display:flex;align-items:center;gap:.5rem;white-space:normal}
+.wave{display:inline-flex;gap:2px;align-items:center;direction:ltr}
+.wave i{display:block;width:3px;border-radius:2px;background:var(--accent)}
+.link{color:var(--accent);text-decoration:underline;direction:ltr;unicode-bidi:isolate}
+
+/* progress card schematic */
+.pcard{background:var(--card-bg);color:var(--card-fg);border-radius:10px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;direction:ltr;max-width:100%}
+.pcard .top{display:flex;justify-content:space-between;padding:.55rem .8rem;font-weight:700;font-size:.95rem}
+.pcard .top span:last-child{color:var(--card-up)}
+.pcard .ph{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.pcard .ph div{aspect-ratio:3/4;background:repeating-linear-gradient(135deg,#2a2e2c 0 8px,#232725 8px 16px);display:grid;place-items:center;color:var(--card-dim);font-size:.75rem}
+.pcard .bot{display:grid;grid-template-columns:1fr 1fr;padding:.5rem .8rem .7rem}
+.pcard small{color:var(--card-dim);font-size:.7rem;display:block}
+.pcard b{font-size:1.05rem}
+.note{font-size:.85rem;color:var(--muted)}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:.9rem;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.col h3{font-size:.85rem;color:var(--muted);font-family:var(--f-body);font-weight:600}
+.local{border:1.5px dashed var(--line);border-radius:14px;padding:.8rem}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.55rem .75rem;display:flex;flex-direction:column}
+.node b{font-family:var(--f-mono);font-size:.9rem;direction:ltr;unicode-bidi:isolate;text-align:right}
+.node span{font-size:.82rem;color:var(--muted)}
+.node.hub{border-color:var(--accent);background:var(--accent-soft)}
+.node.hub b{color:var(--accent)}
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem}
+.flow ol{margin:0;padding-right:1.2rem;display:flex;flex-direction:column;gap:.3rem}
+
+/* workflows table */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:right;padding:.6rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--f-mono);font-size:.85rem;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+
+/* decisions */
+.qa{display:flex;flex-direction:column;gap:.7rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.85rem 1.1rem}
+summary{cursor:pointer;font-weight:600;font-family:var(--f-display)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+details p{margin-top:.5rem;color:var(--muted)}
+
+/* status */
+.status{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.status>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;min-width:0}
+.status ul{margin:.5rem 0 0;padding-right:1.1rem;display:flex;flex-direction:column;gap:.3rem}
+.pill{font-size:.75rem;font-weight:600;padding:.1rem .55rem;border-radius:999px}
+.pill.ok{background:var(--accent-soft);color:var(--accent)}
+.pill.next{background:var(--warn-soft);color:var(--warn)}
+
+/* talk track */
+.talk{background:var(--accent-soft);border-radius:14px;padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.talk ol{margin:0;padding-right:1.2rem;display:flex;flex-direction:column;gap:.45rem}
+
+@media (max-width:700px){
+  .duo,.status,.arch{grid-template-columns:1fr}
+  .step{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){details[open] p{animation:fade .25s ease}}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+</style>
+
+<div class="wrap"><a href="../" style="color:var(--accent);text-decoration:none;font-weight:600">→ الرجوع لـ VYRON</a>
+
+<header class="hero">
+  <span class="eyebrow">مشروع تخرج · بوت متابعة على الواتساب</span>
+  <h1>VYRON</h1>
+  <p class="lead">بوت واتساب بيتابع عملاء المدرب طول اليوم: أكلوا إيه، اتمرنوا ولا لأ، ووزنهم ماشي إزاي. العميل بيكلم البوت عادي، والمدرب بيوصله الخلاصة بس.</p>
+  <div class="facts">
+    <span class="fact"><b>14</b> workflow شغالين في n8n</span>
+    <span class="fact">رسالة نصية أو <b>فويس</b> أو صورة</span>
+    <span class="fact">تقرير للمدرب كل يوم <b>11:55</b> بالليل</span>
+    <span class="fact">بيرد على عملاء الشيت <b>بس</b></span>
+  </div>
+</header>
+
+<section>
+  <div class="duo">
+    <div>
+      <span class="tag">المشكلة</span>
+      <h3>المدرب الأونلاين مبيلحقش يتابع</h3>
+      <p>عنده 20 أو 40 عميل. كل واحد محتاج حد يسأله أكلت إيه واتمرنت ولا لأ. المدرب يا إما بيضيع يومه في الرسايل، يا إما العملاء بيقلّ التزامهم من غير ما ياخد باله.</p>
+    </div>
+    <div>
+      <span class="tag">الحل</span>
+      <h3>البوت يتابع، والمدرب يقرر</h3>
+      <p>البوت بيسجّل كل حاجة في Google Sheet، وبيفكّر العميل لو نسي، وبيبعت للمدرب تقرير واحد آخر اليوم فيه مين محتاج اهتمام. المدرب شغله الوحيد إنه يكتب الخطة في الشيت.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">يوم كامل</span>
+    <h2>يوم العميل مع البوت</h2>
+    <p>كل رسالة هنا طالعة من تشغيلة حقيقية للبوت، متنسخة زي ما هي.</p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="step">
+      <div class="txt">
+        <span class="when">01:00 PM</span>
+        <span class="who">العميل</span>
+        <h3>يسجل أكله بالكلام</h3>
+        <p>الـAI بيفهم أكل إيه وكام. السعرات نفسها بيحسبها الكود من شيت <code>Foods</code>، وبيقارنها بخطة الوجبة. لو فيه حاجة ناقصة، بيقوله هي إيه بالظبط.</p>
+      </div>
+      <div class="chat">
+        <div class="b out">أكلت فراخ 200 جرام وطبق سلطة للغدا</div>
+        <div class="b in"><span class="lbl">VYRON</span>سجلت الفراخ والسلطة يا أحمد. ناقصك 195 سعر و4.1 جم بروتين؛ الناقص 150 جم رز أبيض مطبوخ.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="when">04:00 PM</span>
+        <span class="who">العميل</span>
+        <h3>أو يبعت فويس أو صورة</h3>
+        <p>الفويس بيتفرّغ لكلام عن طريق OpenRouter، والصورة بيتوصف اللي فيها بـGemini، ولو وقع فيه موديل احتياطي. بعد كده بيكمّلوا نفس طريق الرسالة النصية بالظبط.</p>
+      </div>
+      <div class="chat">
+        <div class="b out voice"><span class="wave" aria-hidden="true"><i style="height:8px"></i><i style="height:14px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:12px"></i><i style="height:6px"></i><i style="height:15px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:7px"></i></span><span class="mono">0:06</span></div>
+        <div class="b in"><span class="lbl">VYRON</span>بيرد على اللي اتقال في الفويس، بنفس طريقة الرسالة النصية.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="when">07:00 PM</span>
+        <span class="who">العميل</span>
+        <h3>يخلص تمرينه، فيوصله فورم</h3>
+        <p>التمرين محتاج أرقام كتير (عدات ووزن لكل مجموعة)، فالكتابة على الواتساب مش مناسبة. بدلها البوت بيبعت لينك فورم فيه تمرين النهارده: صفحة لكل تمرين، وفيها رينج العدات وفيديو الشرح. وفي الآخر صفحة مراجعة بتنبّه لو فيه خانة فاضية.</p>
+      </div>
+      <div class="chat">
+        <div class="b out">انا خلصت تمرينى</div>
+        <div class="b in"><span class="lbl">VYRON</span>برافو عليك 💪 سجّل الأوزان والعدات من الفورم:
+<span class="link">…/form/vyron-workout?phone=…</span></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="when">FRI</span>
+        <span class="who">العميل</span>
+        <h3>القياسات وكارت قبل وبعد</h3>
+        <p>فورم تاني فيه الوزن والمقاسات وصورة. الصورة بتتحفظ في Google Drive في فولدر خاص. بعد كده n8n بيعمل كارت بيحط فيه أول صورة جنب آخر صورة وفرق الوزن، وبيبعته للعميل.</p>
+      </div>
+      <div class="chat">
+        <div class="pcard" role="img" aria-label="شكل كارت التقدم: صورة قبل وصورة دلوقتي وفرق الوزن">
+          <div class="top"><span>VYRON PROGRESS</span><span>+8.0 kg</span></div>
+          <div class="ph"><div>before photo</div><div>now photo</div></div>
+          <div class="bot">
+            <div><small>BEFORE &nbsp;2026-11-01</small><b>92 kg</b></div>
+            <div><small>NOW &nbsp;2026-11-25</small><b>100 kg</b></div>
+          </div>
+        </div>
+        <p class="note">ده رسم توضيحي للكارت. الكارت الحقيقي بالصور موجود في الموبايل، وفي ملف <code>vyron_before_after.jpg</code>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="when">09:00 PM</span>
+        <span class="who auto">تلقائي</span>
+        <h3>تذكير، بس لو فيه حاجة ناقصة</h3>
+        <p>رسالة واحدة في اليوم. بتتبعت بس لو فيه وجبات لسه متسجلتش، أو التمرين متأخر عن عدد أيام الأسبوع، أو الجمعة جت ولسه موزنش. لو العميل مسجّل كل حاجة، مبيوصلوش حاجة.</p>
+      </div>
+      <div class="chat">
+        <div class="b in"><span class="lbl">VYRON</span>مساء الخير يا أحمد 👋
+
+🍽️ لسه متسجلش: فطار، غدا، سناك، عشا. ابعتلي أكلت إيه.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="when">11:55 PM</span>
+        <span class="who coach">المدرب</span>
+        <h3>تقرير اليوم في رسالة واحدة</h3>
+        <p>العملاء اللي محتاجين متابعة بيظهروا الأول. لو حد أكل أكتر أو أقل من خطته بـ10%، بتتكتب له ملاحظة في تاب <code>Notes</code>.</p>
+      </div>
+      <div class="chat">
+        <div class="b in"><span class="lbl">VYRON → المدرب</span>📋 تقرير النهارده (الأربع 25/11)
+2 من 2 محتاجين متابعة
+
+⚠️ أحمد
+🍽️ مسجلش أكل
+💪 Full A (2 من 3 الأسبوع ده)
+   عدات أقل من المطلوب: Squat (3)، Bench press (4)، Lat pulldown (3)
+⚖️ 100 كجم (+9.5)</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="txt">
+        <span class="when">ANY TIME</span>
+        <span class="who coach">المدرب</span>
+        <h3>يبعت رقم عميل، فيوصله ملخص أسبوعه</h3>
+        <p>بيفهم الرقم بأي شكل يتكتب بيه (<span class="mono">010…</span> أو <span class="mono">+20…</span> أو بالأرقام العربي). بيبعت ملخص من السبت لحد النهارده، وبعده آخر 3 صور.</p>
+      </div>
+      <div class="chat">
+        <div class="b out">01012345678</div>
+        <div class="b in"><span class="lbl">VYRON → المدرب</span>📊 أحمد: الأسبوع ده (من السبت 21/11 لحد الأربع 25/11)
+
+🍽️ الأكل: سجل 2 من 5 أيام، متوسطه 1073 من 2185 سعر، والبروتين 76 من 161 جم
+💪 التمرين: 2 من 3: Full A
+⚖️ الوزن: من 90.5 لـ 100 كجم (+9.5)
+📸 آخر صور جاية في الرسايل اللي بعدها</div>
+      </div>
+    </div>
+
+  </div>
+  <p class="note">الأرقام اللي فوق جاية من بيانات تجربة، عشان كده الوزن طالع بيزيد.</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">من جوه</span>
+    <h2>بيشتغل إزاي</h2>
+    <p>كل حاجة شغالة على اللابتوب جوه Docker. Google بتشيل البيانات والصور، والـAI بيتنده عليه بس في الحتت اللي محتاجة فهم كلام.</p>
+  </div>
+
+  <div class="arch">
+    <div class="col">
+      <h3>المستخدمين</h3>
+      <div class="node"><b>WhatsApp</b><span>العميل</span></div>
+      <div class="node"><b>WhatsApp</b><span>المدرب</span></div>
+      <div class="node"><b>Browser</b><span>العميل وهو بيملا الفورمز</span></div>
+    </div>
+    <div class="col local">
+      <h3>على اللابتوب (Docker)</h3>
+      <div class="node"><b>Evolution API</b><span>بوابة الواتساب: بتستقبل الرسايل وتبعت الردود</span></div>
+      <div class="node hub"><b>n8n</b><span>المخ: الـworkflows والـAI Agent والفورمز والكارت</span></div>
+      <div class="node"><b>ngrok</b><span>بيدّي الفورمز لينك عام على النت</span></div>
+    </div>
+    <div class="col">
+      <h3>خدمات سحابية</h3>
+      <div class="node"><b>Google Sheets</b><span>قاعدة البيانات وشاشة المدرب</span></div>
+      <div class="node"><b>Google Drive</b><span>صور التقدم في فولدر خاص</span></div>
+      <div class="node"><b>OpenRouter</b><span>موديل الـAI Agent</span></div>
+      <div class="node"><b>Gemini</b><span>وصف الصور (مجاناً)</span></div>
+      <div class="node"><b>OpenRouter</b><span>تفريغ الفويس + وصف الصور لو Gemini وقع</span></div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <h3>الرسالة بتمشي إزاي</h3>
+    <ol>
+      <li>الرسالة بتوصل من Evolution لـn8n، وبيتشال منها الجروبات ورسايل البوت لنفسه.</li>
+      <li>لو الرسالة من رقم المدرب، بتروح لطريق الأوامر (ملخص عميل).</li>
+      <li>أي رقم تاني بيتدوّر عليه في <code>Clients</code>. لو مش موجود، البوت بيقف ومبيردش خالص.</li>
+      <li>الفويس بيتحوّل لكلام، والصورة بيتوصف اللي فيها.</li>
+      <li><b>Buffer لمدة 15 ثانية:</b> لو العميل بعت 3 رسايل ورا بعض، بيتجمعوا ويترد عليهم مرة واحدة.</li>
+      <li>الـAgent بياخد خطة العميل وأكل النهارده وقايمة Foods. بيستخدم tool اسمها <code>log_food</code>، وهي اللي بتحسب وتكتب في الشيت، وtool اسمها <code>save_note</code> بتكتب ملاحظة للمدرب. الـAI نفسه مبيحسبش سعرات.</li>
+    </ol>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Workflow</th><th>بيعمل إيه</th><th>بيشتغل إمتى</th></tr></thead>
+      <tbody>
+        <tr><td>Main</td><td>يستقبل الرسايل، ويعرف مين اللي باعت، والـAgent يرد</td><td>مع كل رسالة</td></tr>
+        <tr><td>Workout form</td><td>صفحة لكل تمرين، ومراجعة، وبعدين يكتب في <code>WorkoutLog</code></td><td>لما العميل يفتح اللينك</td></tr>
+        <tr><td>Measure form</td><td>قياسات وصورة، ويرفعها على Drive، ويعمل كارت قبل وبعد</td><td>لما العميل يفتح اللينك</td></tr>
+        <tr><td>Clients 9PM</td><td>تذكير بالحاجات الناقصة</td><td>كل يوم 9 بالليل</td></tr>
+        <tr><td>Coach report 11:55PM</td><td>تقرير اليوم للمدرب، ويكتب ملاحظات الزيادة أو النقص، وصف لكل عميل في <code>Daily</code></td><td>كل يوم 11:55 بالليل</td></tr>
+        <tr><td>Dashboard</td><td>صفحة للمدرب: كل العملاء أو عميل واحد، وحالة كل تمرين</td><td>لما المدرب يفتح اللينك</td></tr>
+        <tr><td>VYRON Error Alert</td><td>رسالة واتساب لو أي workflow وقع</td><td>عند أي غلطة</td></tr>
+        <tr><td>Coach summary</td><td>ملخص أسبوع عميل وآخر 3 صور</td><td>لما المدرب يبعت رقم</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">ليه كده؟</span>
+    <h2>قرارات التصميم</h2>
+  </div>
+  <div class="qa">
+    <details open><summary>ليه الـAI مش هو اللي بيحسب السعرات؟</summary>
+      <p>الموديلات بتغلط في الحساب، وبتخمّن الكميات. عشان كده الـAI بيفهم الكلام بس (أكل إيه وكام)، والرقم نفسه بيطلع من شيت Foods بالكود. ولو الكمية مش واضحة، البوت بيسأل العميل بدل ما يخمّن.</p></details>
+    <details><summary>ليه Google Sheets مش Database؟</summary>
+      <p>المدرب مش مبرمج. الشيت حاجة يعرفها، وبيكتب فيها الخطة ويضيف عملاء من غير ما نبني له لوحة تحكم. كل الجداول مشتركة، وكل صف فيه رقم العميل، فالتقرير اليومي بيقرا جدول واحد بدل صفحة لكل عميل.</p></details>
+    <details><summary>ليه فورم للتمرين والقياسات بدل الشات؟</summary>
+      <p>التمرين فيه 4 أو 5 تمارين، وكل تمرين 3 أو 4 مجموعات، وكل مجموعة ليها وزن وعدات. كتابة كل ده في رسالة بتطلع ملخبطة وصعب تتفهم صح. الفورم بيضمن إن الأرقام تتكتب في مكانها، وكمان بيسمح برفع صورة.</p></details>
+    <details><summary>البوت بيعوّض الأكل لو العميل زاد؟</summary>
+      <p>لأ، وده كان قرار مقصود. خطة المدرب ثابتة ومبتتغيرش. البوت بيقول للعميل ناقصه إيه، وآخر اليوم بيكتب ملاحظة بالزيادة أو النقص. وبعد كده المدرب هو اللي يقرر.</p></details>
+    <details><summary>الخصوصية؟</summary>
+      <p>البوت مبيردش على أي رقم مش في الشيت. الصور في فولدر Drive خاص ومش متشاركة بلينك عام. والمدرب بيشوف الصور على الواتساب بس.</p></details>
+    <details><summary>ليه كارت التقدم معمول بـtemplate مش AI؟</summary>
+      <p>الكارت لازم يطلع مظبوط كل مرة: نفس الأماكن، ونفس الأرقام الحقيقية. عشان كده بيتعمل جوه n8n بـEdit Image، وبيتظبط اتجاه الصورة وقصّها لوحده. التكلفة صفر، وتوليد الصور بالـAI ممكن يغيّر شكل جسم العميل.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">فين وصلنا</span>
+    <h2>اللي خلص واللي جاي</h2>
+  </div>
+  <div class="status">
+    <div>
+      <span class="pill ok">شغال ومتجرب</span>
+      <ul>
+        <li>تسجيل الأكل بالنص والفويس والصورة</li>
+        <li>فورم التمرين وفورم القياسات</li>
+        <li>كارت قبل وبعد</li>
+        <li>تذكير 9 بالليل وتقرير المدرب 11:55 بالليل</li>
+        <li>داشبورد للمدرب</li>
+        <li>ملخص أي عميل عند الطلب</li>
+        <li>تجاهل أي رقم غريب</li>
+      </ul>
+    </div>
+    <div>
+      <span class="pill next">الفيرجن الجاية</span>
+      <ul>
+        <li>كود سري في لينكات الفورم: دلوقتي أي حد يعرف رقم عميل يقدر يفتح الفورم بتاعه</li>
+        <li>تعديل وجبة اتسجلت غلط</li>
+        <li>نقل التشغيل من اللابتوب لسيرفر</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="talk">
+  <h2>لو عندك دقيقتين بس</h2>
+  <ol>
+    <li>المدرب الأونلاين مبيلحقش يتابع عملاءه كل يوم.</li>
+    <li>VYRON بوت واتساب بيتابع بدله: العميل بيكلمه عادي، بالكلام أو بالفويس.</li>
+    <li>الحسابات من الشيت بالكود، والـAI بيفهم الكلام بس. عشان كده الأرقام مظبوطة.</li>
+    <li>التمرين والقياسات بفورم، وبيوصل للعميل كارت قبل وبعد يحفّزه.</li>
+    <li>المدرب بيوصله تقرير واحد بالليل، ويقدر يطلب ملخص أي عميل برقمه.</li>
+    <li>كله n8n وحاجات مجانية، والتكلفة الوحيدة هي رسايل الـAI.</li>
+  </ol>
+</section>
+
+</div>
