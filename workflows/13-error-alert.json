@@ -8,7 +8,7 @@
       "typeVersion": 1,
       "position": [
         0,
-        200
+        208
       ],
       "parameters": {}
     },
@@ -18,12 +18,10 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        220,
-        200
+        224,
+        208
       ],
       "parameters": {
-        "mode": "manual",
-        "includeOtherFields": false,
         "assignments": {
           "assignments": [
             {
@@ -49,8 +47,8 @@
       "type": "n8n-nodes-evolution-api-english.evolutionApi",
       "typeVersion": 1,
       "position": [
-        440,
-        200
+        448,
+        208
       ],
       "parameters": {
         "resource": "messages-api",
@@ -92,6 +90,7 @@
     }
   },
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "binaryMode": "separate"
   }
 }
