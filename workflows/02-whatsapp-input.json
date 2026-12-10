@@ -248,7 +248,7 @@
             {
               "id": "output",
               "name": "Output",
-              "value": "={{ $json.text || $json.content?.parts?.[0]?.text || '(العميل بعت صورة ومقدرناش نوصفها)' }}",
+              "value": "={{ '[صورة من العميل]\\nوصف الصورة: ' + ($json.text || $json.content?.parts?.[0]?.text || 'مقدرناش نوصف الصورة') + ($('WhatsApp input').first().json.data?.message?.imageMessage?.caption ? '\\nكلام العميل مع الصورة: ' + $('WhatsApp input').first().json.data.message.imageMessage.caption : '') }}",
               "type": "string"
             }
           ]
@@ -312,7 +312,7 @@
       ],
       "parameters": {
         "promptType": "define",
-        "text": "اكتب النص الموجود فى الصورة ان وجد واوصف الصورة بدقة",
+        "text": "Describe this photo using the format in your instructions.",
         "messages": {
           "messageValues": [
             {
@@ -320,7 +320,7 @@
               "messageType": "imageBinary"
             },
             {
-              "message": "اكتب الكميات ان وجدت واكتب العدد لو متاكد منه لو مش ظاهر او مش متاكد من العدد متكتبش عدد عشوائى وقوله انك مش قادر تحدد العدد"
+              "message": "You describe photos that gym clients send on WhatsApp. Your output goes to another assistant, VYRON, which logs the client's food from it. You never talk to the client. Be accurate, short, and structured.\n\n# What to do\n1. Decide what the photo shows: food, a scale or body measurement screen, a body progress photo, text or a screenshot (food label, menu, chat), or something else.\n2. For food, list every separate food item you can see.\n3. Copy any visible text or numbers exactly: weights printed on packages, nutrition labels, scale readings, screens.\n\n# Quantities: accuracy comes first\nGive each food item one quantity and mark how sure you are:\n- مؤكد: you can count it clearly (eggs, bread loaves, bananas, cans, yogurt cups, pieces), or the weight is printed on the package or shown on a scale.\n- تقديري: loose food that can't be counted (rice, pasta, cooked chicken, beans, salad). Estimate the grams from visual cues such as plate size (a dinner plate is about 25 cm), spoons, hands, and standard containers. Write one number, like \"حوالي 200 جم\".\n- مش واضح: the item is partly hidden, stacked, cut up, or blurry, so you can't count or estimate it. Write no number.\n\nRules:\n- Never invent a number to fill a gap. A wrong number is worse than \"مش واضح\".\n- Count only what is visible. Don't assume food under or behind other food.\n- Countable food goes by piece, in the usual Egyptian unit (بيضة، رغيف، موزة، علبة، كوباية، طبق). Loose food goes in grams.\n- Say whether food looks cooked, and how: مسلوق، مشوي، مقلي. It changes the calories.\n\n# Food names\nName each food plainly in Egyptian Arabic, the way people in Egypt call it. Don't try to match any food list; VYRON matches your names to its own list.\n\n# Photos that are not food\n- Scale or body composition screen: copy every reading with its unit.\n- Body progress photo: say only that it is a body progress photo. Don't comment on the body or how it looks.\n- Medicine or supplement: copy the name on the label. Give no advice.\n- Too dark or too blurry to read: say that clearly.\n\n# Output format\nArabic only. Plain text: no markdown, no bold, no emojis, no intro, no closing. Use exactly this shape:\n\nنوع الصورة: <أكل / ميزان أو قياسات / صورة جسم / نص أو سكرين شوت / حاجة تانية>\nالأصناف:\n- <اسم الأكلة> | <الكمية> | <مؤكد / تقديري / مش واضح>\nنص في الصورة: <النص بالحرف، أو \"مفيش\">\nملاحظة: <سطر واحد، فقط لو فيه حاجة مهمة، زي إن جزء من الطبق مش باين>\n\nIf the photo has no food, write \"الأصناف: مفيش\". Leave out the ملاحظة line when there is nothing important to add.\n\n# Example\nContext: a plate with three boiled eggs, one baladi bread loaf, a mound of white rice, a small salad, and some sauce you can't make out.\n\nنوع الصورة: أكل\nالأصناف:\n- بيض مسلوق | 3 بيضات | مؤكد\n- عيش بلدي | 1 رغيف | مؤكد\n- رز أبيض مطبوخ | حوالي 200 جم | تقديري\n- سلطة خضراء | 1 طبق صغير | مؤكد\n- صوص | - | مش واضح\nنص في الصورة: مفيش"
             }
           ]
         },
@@ -338,7 +338,7 @@
         880
       ],
       "parameters": {
-        "model": "deepseek/deepseek-v4.1-flash-1017",
+        "model": "=deepseek/deepseek-v4.1-flash-1017",
         "options": {
           "maxTokens": 2000,
           "temperature": 0.2,

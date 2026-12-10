@@ -5,7 +5,7 @@ Clean exports of the 14 VYRON workflows (n8n 2.x). Credentials are **not** inclu
 | File | Workflow | Runs when | Does |
 |---|---|---|---|
 | `01-main.json` | Main | Every WhatsApp message | Checks the number is in `Clients`, routes coach vs client, runs the AI agent and replies |
-| `02-whatsapp-input.json` | WhatsApp input | Called by Main | Turns voice notes and images into text (Gemini, with an OpenRouter fallback) |
+| `02-whatsapp-input.json` | WhatsApp input | Called by Main | Turns voice notes into text (ElevenLabs Scribe v2) and food photos into a list of foods and amounts (DeepSeek v4.1 flash), both through OpenRouter |
 | `03-buffer-15s.json` | Buffer 15s | Called by Main | Merges messages sent back-to-back into one agent run |
 | `04-log-food.json` | log_food | AI tool | Computes calories/protein from `Foods`, compares with the plan, writes `FoodLog`, returns day totals |
 | `05-save-note.json` | save_note | AI tool | Writes a note for the coach in `Notes` |
@@ -24,7 +24,7 @@ Clean exports of the 14 VYRON workflows (n8n 2.x). Credentials are **not** inclu
 1. In n8n: **Workflows → Import from file**, one file at a time, starting with the sub-workflows (02–05) and ending with `01-main.json`.
 2. Create the credentials and select them in each node:
    - Google Sheets (service account), Google Drive (OAuth2)
-   - OpenRouter, Google Gemini
+   - OpenAI, OpenRouter
    - Evolution API
    - Basic auth for the dashboard webhook
 3. Re-select the sub-workflow in every **Execute Workflow** / **Call Workflow tool** node (IDs change on import).
@@ -38,7 +38,6 @@ Clean exports of the 14 VYRON workflows (n8n 2.x). Credentials are **not** inclu
 | `YOUR_DRIVE_FOLDER_ID` | Drive folder for progress photos |
 | `YOUR_LINK_IMAGE_FILE_ID` | Drive file of the link-preview image ([`assets/brand/vyron-og.jpg`](../assets/brand/vyron-og.jpg)) |
 | `YOUR_INSTANCE` | Evolution API instance name |
-| `201000000001` | Coach WhatsApp number (Main → `Coach?`) |
-| `201000000002` | Number that receives the nightly report and error alerts |
+| `201000000002` | Coach WhatsApp number (Main → `Coach?`); it also receives the nightly report and error alerts |
 
 The dashboard page itself is [`dashboard/index.html`](../dashboard/index.html). Copy it to `/home/node/.n8n-files/vyron-dashboard.html` inside the n8n container.

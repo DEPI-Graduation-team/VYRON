@@ -354,7 +354,7 @@ dialog.lb[open] .lb-body img{transform:none}
     </article>
   </div>
   <figure class="diagram">
-    <a class="zoom" href="view.html?i=architecture" data-full="assets/diagrams/1-architecture.png" data-title="Architecture"><img src="assets/diagrams/1-architecture-2240.png" width="2240" height="1484" loading="lazy" alt="Architecture: Evolution API, n8n with 14 workflows and ngrok run in Docker on one machine; Google Sheets and Drive hold the data; OpenRouter and Gemini provide the AI"></a>
+    <a class="zoom" href="view.html?i=architecture" data-full="assets/diagrams/1-architecture.png" data-title="Architecture"><img src="assets/diagrams/1-architecture-2240.png" width="2240" height="1484" loading="lazy" alt="Architecture: Evolution API, n8n with 14 workflows and ngrok run in Docker on one machine; Google Sheets and Drive hold the data; OpenAI and OpenRouter provide the AI"></a>
   </figure>
   <div class="thumbs">
     <a class="zoom" href="view.html?i=message-journey" data-full="assets/diagrams/2-message-journey.png" data-title="Message journey"><img src="assets/thumbs/2-message-journey.png" width="720" height="540" loading="lazy" alt="Diagram of a client message from WhatsApp to the reply"><span class="title-4">Message journey</span></a>
@@ -407,9 +407,9 @@ dialog.lb[open] .lb-body img{transform:none}
     <details><summary class="title-2">Where is the data stored?<i class="ph ph-plus" aria-hidden="true"></i></summary>
       <p class="body-3 muted">In one private Google Sheet, one row per client per record, keyed by phone number. Progress photos go to a private Google Drive folder and are only sent to the coach on WhatsApp.</p></details>
     <details><summary class="title-2">What happens if an AI model fails?<i class="ph ph-plus" aria-hidden="true"></i></summary>
-      <p class="body-3 muted">Photos go to Gemini first and to a second model through OpenRouter if it fails. If any workflow fails, an alert arrives on WhatsApp with the error.</p></details>
+      <p class="body-3 muted">The agent runs on OpenAI gpt-6-luna and switches to the same model through OpenRouter if OpenAI fails. Voice notes (ElevenLabs Scribe v2) and food photos (DeepSeek v4.1 flash) have no backup: if one fails, the bot carries on and tells the client it couldn't transcribe the voice note or describe the photo. If any workflow fails, an alert arrives on WhatsApp with the error.</p></details>
     <details><summary class="title-2">What is it built with?<i class="ph ph-plus" aria-hidden="true"></i></summary>
-      <p class="body-3 muted">n8n for all logic, Evolution API for WhatsApp, Google Sheets and Drive for data, OpenRouter and Gemini for the AI, and ngrok for the public form links. Everything runs in Docker.</p></details>
+      <p class="body-3 muted">n8n for all logic, Evolution API for WhatsApp, Google Sheets and Drive for data, OpenAI and OpenRouter for the AI, and ngrok for the public form links. Everything runs in Docker.</p></details>
   </div>
 </section>
 

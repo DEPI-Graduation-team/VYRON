@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>A WhatsApp coaching assistant that follows up with gym clients for their coach.</b><br>
-  Built with n8n · Evolution API · Google Sheets · OpenRouter · Gemini
+  Built with n8n · Evolution API · Google Sheets · OpenAI · OpenRouter
 </p>
 
 <p align="center">
@@ -66,7 +66,7 @@ More diagrams: [message journey](assets/diagrams/2-message-journey.png) · [form
 - **Google Sheets instead of a database.** The coach already knows sheets. Every tab is shared and keyed by phone number, so adding a client is one row.
 - **Forms for workouts and measurements.** Sets × reps × weight is too much structure for a chat message; forms put each number in its own field and allow photo upload.
 - **15-second buffer.** Messages sent back-to-back are merged into one agent run.
-- **Fallbacks.** Images go to Gemini first and to an OpenRouter model if it fails. Any failing workflow sends a WhatsApp alert.
+- **Fallbacks.** The agent runs on OpenAI gpt-6-luna and switches to the same model through OpenRouter if OpenAI fails. If a voice note or a photo can't be read, the bot carries on and tells the client it couldn't transcribe the voice note or describe the photo. Any failing workflow sends a WhatsApp alert.
 - **Template progress card, not generative AI.** n8n's Edit Image builds the before/after card with the real photos and numbers, so the body is never altered.
 
 ## Repository layout
@@ -105,8 +105,8 @@ More diagrams: [message journey](assets/diagrams/2-message-journey.png) · [form
 | [n8n](https://n8n.io) | All logic: agent, tools, forms, schedules, dashboard |
 | [Evolution API](https://github.com/EvolutionAPI/evolution-api) | Sending and receiving WhatsApp messages |
 | Google Sheets / Drive | Data and progress photos |
-| OpenRouter | Chat model for the agent, voice transcription, image fallback |
-| Google Gemini | Image description |
+| OpenAI | Agent model (gpt-6-luna) |
+| OpenRouter | Backup agent model (same gpt-6-luna), voice transcription (ElevenLabs Scribe v2), food photos (DeepSeek v4.1 flash) |
 | ngrok | Public HTTPS link for the forms |
 
 ## Roadmap
