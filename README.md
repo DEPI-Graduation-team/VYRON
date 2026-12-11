@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://depi-graduation-team.github.io/VYRON/"><b>Live demo site</b></a> ·
-  <a href="https://depi-graduation-team.github.io/VYRON/vyron-demo.mp4"><b>Video demo (3:42)</b></a>
+  <a href="https://depi-graduation-team.github.io/VYRON/vyron-demo.mp4"><b>Video demo (3:28)</b></a>
 </p>
 
 <p align="center">
