@@ -74,14 +74,15 @@ More diagrams: [message journey](assets/diagrams/2-message-journey.png) · [form
 ```
 ├── workflows/     14 n8n workflows (cleaned JSON exports) + import guide
 ├── docs/          guides in Markdown and the demo script
-│   └── pdf/       the three guides as PDF
+│   ├── pdf/       the three guides as PDF
+│   └── prompts/   the AI agent and photo-description prompts
 ├── dashboard/     coach dashboard (single HTML page served by n8n)
 ├── forms/         custom CSS for the n8n forms
 ├── assets/
 │   ├── brand/     logo and link-preview image
 │   └── diagrams/  architecture and flow diagrams
 ├── tools/         export_clean.py: cleans n8n exports before they are pushed
-├── submission/    DEPI graduation deliverables: presentation, documentation, video, demo site
+├── submission/    DEPI graduation deliverables: presentation, documentation, video, infographic, demo site
 ├── ROADMAP.md     next version
 └── TODO.md        open items
 ```
@@ -97,6 +98,8 @@ More diagrams: [message journey](assets/diagrams/2-message-journey.png) · [form
 | [Workflows](workflows/README.md) | Developers: importing and configuring the n8n workflows |
 | [Project documentation (PDF)](submission/docs/VYRON_Documentation.pdf) · [Project description (PDF)](submission/docs/VYRON_Project_Description.pdf) | DEPI committee: the full graduation report and a 2-page summary |
 | [Final presentation](submission/presentation/VYRON_Final_Presentation.pptx) | DEPI committee: the defense slides |
+| [Infographic](submission/infographic/VYRON_infographic.png) | Everyone: the whole project on one page |
+| [AI prompts](docs/prompts/) | Developers: the agent's system prompt and the photo-description prompt |
 
 ## Tech stack
 
